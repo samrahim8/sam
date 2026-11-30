@@ -20,14 +20,14 @@
   <meta name="theme-color" content="#1E3B2B">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     /* Racing green: deep green ground, cream ink, wheat marks. Single palette, no dark mode. */
     :root {
       --ground: #1E3B2B;
       --ink: #EDE7D4;
-      --soft: #BCC1AB;
-      --faint: #71866F;
+      --soft: #D6D9C6;
+      --faint: #84987F;
       --accent: #D6C38D;
       --line: rgba(237, 231, 212, 0.14);
       --wash: rgba(214, 195, 141, 0.08);
@@ -46,6 +46,7 @@
     body {
       font-family: 'Instrument Sans', sans-serif;
       font-size: 1.0625rem;
+      font-weight: 500;
       line-height: 1.7;
       background: var(--ground);
       color: var(--ink);
@@ -166,7 +167,7 @@
       border: 0;
       font-family: 'Instrument Sans', sans-serif;
       font-size: 1.1875rem;
-      font-weight: 500;
+      font-weight: 600;
       line-height: 1.5;
       color: var(--ink);
       text-align: left;
@@ -238,7 +239,7 @@
       gap: 0.35rem;
       margin-top: 0.9rem;
       font-size: 0.95rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--accent);
       text-decoration: none;
     }
@@ -257,7 +258,7 @@
     }
 
     .role-co {
-      font-weight: 600;
+      font-weight: 700;
       color: var(--ink);
     }
 
@@ -280,7 +281,7 @@
 
     .project-link {
       color: var(--ink);
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: underline;
       text-decoration-thickness: 1px;
       text-underline-offset: 3px;
@@ -318,7 +319,7 @@
       font-size: 0.95rem;
     }
 
-    .edu strong { font-weight: 600; color: var(--ink); }
+    .edu strong { font-weight: 700; color: var(--ink); }
 
     /* ── SIDE QUESTS ── */
     .quests { display: grid; gap: 1.2rem; }
@@ -327,7 +328,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--ink);
       text-decoration: none;
       transition: color 0.2s ease;
@@ -357,7 +358,7 @@
       border-radius: 100px;
       font-family: 'Instrument Sans', sans-serif;
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--ink);
       cursor: pointer;
       transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
@@ -386,7 +387,7 @@
 
     .ars-label {
       font-size: 0.875rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--ink);
       margin-bottom: 0.4rem;
     }
@@ -401,7 +402,7 @@
     }
 
     .pl th {
-      font-weight: 500;
+      font-weight: 600;
       font-size: 0.78rem;
       color: var(--soft);
       text-align: right;
@@ -419,7 +420,7 @@
     .pl th:nth-child(2), .pl td:nth-child(2) { text-align: left; }
     .pl th:nth-child(n+3), .pl td:nth-child(n+3) { width: 2.4rem; }
 
-    .pl tr.arsenal td { color: var(--accent); font-weight: 600; }
+    .pl tr.arsenal td { color: var(--accent); font-weight: 700; }
     .pl tr.clickable { cursor: pointer; }
     .pl tr.clickable:hover td { background: var(--wash); }
 
@@ -440,7 +441,7 @@
       padding: 0.3rem 0;
       font-family: 'Instrument Sans', sans-serif;
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--accent);
       cursor: pointer;
     }
@@ -448,9 +449,9 @@
     .text-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     .comp { padding: 0.35rem 0; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
-    .comp strong { display: block; font-weight: 600; color: var(--ink); }
+    .comp strong { display: block; font-weight: 700; color: var(--ink); }
     .ars-side > div + div { margin-top: 1.4rem; }
-    .next-teams { font-weight: 600; color: var(--ink); font-size: 0.95rem; }
+    .next-teams { font-weight: 700; color: var(--ink); font-size: 0.95rem; }
     .next-info { font-size: 0.875rem; }
     .loading { font-size: 0.875rem; color: var(--soft); }
 
@@ -473,7 +474,7 @@
       color: #E7E6D6;
       font-family: 'Instrument Sans', sans-serif;
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
       padding: 0.45rem 1.1rem;
       cursor: pointer;
     }
@@ -532,9 +533,9 @@
     #personal-effects .panel-body {padding-left:0;padding-top:1.5rem;}
     .collection-row {display:grid;grid-template-columns:8rem minmax(0,1fr);gap:1.5rem;padding-block:2rem;border-bottom:1px solid var(--line);}
     .collection-row:last-child {border-bottom:0;padding-bottom:0;}
-    .collection-row h3 {font:500 .85rem/1.55 'Instrument Sans',sans-serif;color:var(--accent);padding-top:.25rem;}
+    .collection-row h3 {font:600 .85rem/1.55 'Instrument Sans',sans-serif;color:var(--accent);padding-top:.25rem;}
     .collection-row h4 {font:400 1.65rem/1.2 'Instrument Serif',serif;color:var(--ink);margin-bottom:.55rem;}
-    .entry-meta {display:block;font-size:.75rem;color:var(--soft);line-height:1.6;}
+    .entry-meta {display:block;font-size:.8125rem;color:var(--soft);line-height:1.6;}
     .football-collection .ars-intro {margin-top:.75rem;gap:1rem;}
     .football-collection .ars-intro p {font-size:.95rem;}
     .fixture-preview {padding-block:1.2rem;margin-top:.75rem;border-top:1px solid var(--line);}
