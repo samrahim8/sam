@@ -63,7 +63,7 @@ The build enforces the starred ones; the rest are on you.
 
 Layout, CSS and JS live in `index.html`. Everything between `<!-- build:NAME -->` and `<!-- /build:NAME -->` markers is generated from `content.json` and gets overwritten on every build. Edit outside the markers, or change the matching renderer in `build.mjs`.
 
-- Palette "Olive" (since 2026-11-06, retuned 2026-11-30 to a sage-olive): ground `#BDBF9F`, ink `#1B1E12`, soft `#3F432B`, faint `#83866A`, accent `#465024`; dark mode ground `#15160E`, ink `#E7E6D6`, soft `#AEAD95`, accent `#B2B68A`. Tokens are the CSS variables at the top of `index.html`.
+- Palette "Racing green" (since 2026-11-30, replaced "Olive"): one palette, no dark mode, no toggle (Sam killed dark mode 2026-11-30). Ground `#1E3B2B`, ink (cream) `#EDE7D4`, soft `#BCC1AB`, faint `#71866F`, accent (wheat) `#D6C38D`. `theme-color` meta matches the ground. Tokens are the CSS variables at the top of `index.html`.
 - Fonts: Instrument Serif (headings) and Instrument Sans (body), from Google Fonts.
 - Phone first. Check 390px wide before shipping a layout change.
 - Section ids are deep-link targets: `#projects`, `#work`, `#personal-effects` (old `#arsenal` links are rewritten to `#personal-effects`).
