@@ -49,6 +49,7 @@ let galleries = 0;
   if (w.link) { lint(w.link.label, `work[${i}].link.label`); lintUrl(w.link.url, `work[${i}].link.url`); }
   if (w.gallery) { galleries++; w.gallery.forEach((g, j) => { lint(g.src, `work[${i}].gallery[${j}].src`); lint(g.alt, `work[${i}].gallery[${j}].alt`); }); }
 });
+(c.work || []).forEach((w, i) => (w.gallery || []).forEach((g, j) => { if (!/^video\/[\w-]+\.mp4$/.test(g.src)) problems.push(`work[${i}].gallery[${j}].src: must be an .mp4 in video/ with a matching .webp poster`); }));
 if (galleries > 1) problems.push('work: only one entry can have a gallery (the page has one montage slot).');
 if (c.featureImage) {
   const f = c.featureImage;
@@ -121,7 +122,8 @@ const regions = {
       if (w.link) out.push(`${pad(18)}<a class="more" href="${esc(w.link.url)}"${ext(w.link.url)}>${esc(w.link.label)} ${ARROW}</a>`);
       if (w.gallery) {
         out.push(`${pad(18)}<div class="montage" id="montage">`);
-        w.gallery.forEach((g, i) => out.push(`${pad(20)}<img data-src="${esc(g.src)}" alt="${esc(g.alt)}"${i === 0 ? ' class="active"' : ''}>`));
+        // Short muted loops; src and poster load only when Work opens (see the montage script in index.html)
+        w.gallery.forEach((g, i) => out.push(`${pad(20)}<video data-src="${esc(g.src)}" data-poster="${esc(g.src.replace(/\.mp4$/, '.webp'))}" aria-label="${esc(g.alt)}" muted loop playsinline preload="none"${i === 0 ? ' class="active"' : ''}></video>`));
         out.push(`${pad(18)}</div>`);
       }
       out.push(`${pad(16)}</div>`);
@@ -161,10 +163,8 @@ const regions = {
 
   contact: () => [
     `<nav class="links" aria-label="Contact">`,
-    `  <a href="mailto:${esc(c.contact.email)}" aria-label="Email ${esc(c.contact.email)}">`,
-    `    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>`,
-    `  </a>`,
-    `  <a href="${esc(c.contact.linkedin)}" target="_blank" rel="noopener" aria-label="LinkedIn">`,
+    `  <a class="email" href="mailto:${esc(c.contact.email)}">${esc(c.contact.email)}</a>`,
+    `  <a class="icon" href="${esc(c.contact.linkedin)}" target="_blank" rel="noopener" aria-label="LinkedIn">`,
     `    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M8 10.5V17M8 7.25v.01M12 17v-6.5M12 13.5c0-1.7 1-3 2.5-3S17 11.8 17 13.5V17"/></svg>`,
     `  </a>`,
     `</nav>`,
@@ -173,6 +173,18 @@ const regions = {
 
 const htmlPath = join(root, 'index.html');
 const before = readFileSync(htmlPath, 'utf8');
+
+// "Updated" line at the bottom: the date of the build that made the page, so on Vercel it is the
+// deploy date (Orlando time). --check keeps whatever date is already in index.html.
+const DATE_RE = /<!-- build:updated -->\n[ ]*<p class="updated">Updated <time datetime="([\d-]+)">/;
+function updatedLine() {
+  let iso = CHECK && before.match(DATE_RE)?.[1];
+  if (!iso) iso = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  const [y, m, d] = iso.split('-').map(Number);
+  const label = new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
+  return `<p class="updated">Updated <time datetime="${iso}">${label}</time></p>`;
+}
+regions.updated = updatedLine;
 let html = before;
 for (const [name, render] of Object.entries(regions)) {
   const re = new RegExp(`(<!-- build:${name} -->\\n)([ ]*)[\\s\\S]*?\\n([ ]*)(<!-- /build:${name} -->)`);

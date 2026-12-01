@@ -301,7 +301,7 @@
       background: var(--wash);
     }
 
-    .montage img {
+    .montage video {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -311,7 +311,7 @@
       transition: opacity 0.9s ease;
     }
 
-    .montage img.active { opacity: 1; }
+    .montage video.active { opacity: 1; }
 
     .edu {
       margin-top: 1.75rem;
@@ -483,9 +483,23 @@
     /* ── UPDATES ── */
 
     /* ── LINKS ── */
-    .links { display: flex; gap: 1.1rem; }
+    .links { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
 
-    .links a {
+    .links .email {
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--faint);
+      transition: color 0.2s ease, text-decoration-color 0.2s ease;
+    }
+
+    .links .email:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+    .updated { margin-top: 1.1rem; font-size: 0.8rem; color: var(--faint); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+    .links a.icon {
       display: grid;
       place-items: center;
       width: 36px;
@@ -496,8 +510,7 @@
       transition: color 0.2s ease;
     }
 
-    .links a:first-child { margin-left: -9px; }
-    .links a:hover { color: var(--accent); }
+    .links a.icon:hover { color: var(--accent); }
 
     /* ── FOOTER LINE ART: Southern California, the Belize dig, Orlando ── */
     .art {
@@ -526,7 +539,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .panel, .panel-body, .plus, .montage img { transition: none !important; }
+      .panel, .panel-body, .plus, .montage video { transition: none !important; }
       .audio-toggle.playing .bars span { animation: none; }
     }
 
@@ -648,11 +661,11 @@
                   <p class="role-title">Head of Operations</p>
                   <p class="role-desc">Venture-backed global football brand. Grew it to millions in revenue, with Nike, Adidas, and EA Sports as partners. Fundamentally changed the way soccer looks in the United States.</p>
                   <div class="montage" id="montage">
-                    <img data-src="streetfc-secreto.gif" alt="Secreto Maximus" class="active">
-                    <img data-src="streetfc-miami.gif" alt="Area Futbol 305 Miami">
-                    <img data-src="streetfc-rbl-drop.gif" alt="Red Bull Leipzig kit drop">
-                    <img data-src="streetfc-philly.gif" alt="EA FC Philadelphia">
-                    <img data-src="streetfc-rbl-kit.gif" alt="RBL kit drop">
+                    <video data-src="video/streetfc-secreto.mp4" data-poster="video/streetfc-secreto.webp" aria-label="Secreto Maximus" muted loop playsinline preload="none" class="active"></video>
+                    <video data-src="video/streetfc-miami.mp4" data-poster="video/streetfc-miami.webp" aria-label="Area Futbol 305 Miami" muted loop playsinline preload="none"></video>
+                    <video data-src="video/streetfc-rbl-drop.mp4" data-poster="video/streetfc-rbl-drop.webp" aria-label="Red Bull Leipzig kit drop" muted loop playsinline preload="none"></video>
+                    <video data-src="video/streetfc-philly.mp4" data-poster="video/streetfc-philly.webp" aria-label="EA FC Philadelphia" muted loop playsinline preload="none"></video>
+                    <video data-src="video/streetfc-rbl-kit.mp4" data-poster="video/streetfc-rbl-kit.webp" aria-label="RBL kit drop" muted loop playsinline preload="none"></video>
                   </div>
                 </div>
                 <div class="role">
@@ -761,14 +774,15 @@
 
     <!-- build:contact -->
 <nav class="links" aria-label="Contact">
-      <a href="mailto:sam@samrahim.com" aria-label="Email sam@samrahim.com">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>
-      </a>
-      <a href="https://www.linkedin.com/in/sam-rahim/" target="_blank" rel="noopener" aria-label="LinkedIn">
+      <a class="email" href="mailto:sam@samrahim.com">sam@samrahim.com</a>
+      <a class="icon" href="https://www.linkedin.com/in/sam-rahim/" target="_blank" rel="noopener" aria-label="LinkedIn">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M8 10.5V17M8 7.25v.01M12 17v-6.5M12 13.5c0-1.7 1-3 2.5-3S17 11.8 17 13.5V17"/></svg>
       </a>
     </nav>
     <!-- /build:contact -->
+    <!-- build:updated -->
+    <p class="updated">Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+    <!-- /build:updated -->
   </main>
 
   <footer class="printing-press" aria-label="Animated printing press">
@@ -843,20 +857,38 @@
       });
     });
 
-    // ── Street FC montage: gifs load only when Work opens ──
+    // ── Street FC montage: short video loops, loaded only when Work opens.
+    //    Only the clip on screen plays; reduced motion shows still posters. ──
     var montageTimer = null;
+    var stillMontage = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     openers.work = function() {
-      document.querySelectorAll('#montage img').forEach(function(img) { img.src = img.dataset.src; });
+      document.querySelectorAll('#montage video').forEach(function(v) {
+        v.poster = v.dataset.poster;
+        v.preload = 'auto';
+        v.src = v.dataset.src;
+      });
     };
+    function playClip(v) {
+      if (stillMontage) return;
+      var p = v.play();
+      if (p && p.catch) p.catch(function() {});
+    }
     function runMontage(on) {
       clearInterval(montageTimer);
-      if (!on) return;
-      var imgs = document.querySelectorAll('#montage img');
+      var clips = document.querySelectorAll('#montage video');
+      if (!clips.length) return;
+      if (!on) { clips.forEach(function(v) { v.pause(); }); return; }
       var i = 0;
+      clips.forEach(function(v, j) { if (v.classList.contains('active')) i = j; });
+      playClip(clips[i]);
       montageTimer = setInterval(function() {
-        imgs[i].classList.remove('active');
-        i = (i + 1) % imgs.length;
-        imgs[i].classList.add('active');
+        var prev = clips[i];
+        prev.classList.remove('active');
+        i = (i + 1) % clips.length;
+        clips[i].currentTime = 0;
+        playClip(clips[i]);
+        clips[i].classList.add('active');
+        setTimeout(function() { prev.pause(); }, 950);
       }, 4000);
     }
 

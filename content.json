@@ -55,23 +55,23 @@
       "description": "Venture-backed global football brand. Grew it to millions in revenue, with Nike, Adidas, and EA Sports as partners. Fundamentally changed the way soccer looks in the United States.",
       "gallery": [
         {
-          "src": "streetfc-secreto.gif",
+          "src": "video/streetfc-secreto.mp4",
           "alt": "Secreto Maximus"
         },
         {
-          "src": "streetfc-miami.gif",
+          "src": "video/streetfc-miami.mp4",
           "alt": "Area Futbol 305 Miami"
         },
         {
-          "src": "streetfc-rbl-drop.gif",
+          "src": "video/streetfc-rbl-drop.mp4",
           "alt": "Red Bull Leipzig kit drop"
         },
         {
-          "src": "streetfc-philly.gif",
+          "src": "video/streetfc-philly.mp4",
           "alt": "EA FC Philadelphia"
         },
         {
-          "src": "streetfc-rbl-kit.gif",
+          "src": "video/streetfc-rbl-kit.mp4",
           "alt": "RBL kit drop"
         }
       ]

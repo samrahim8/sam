@@ -241,7 +241,7 @@
       if (playing) { playing.remove(); playing = null; return; }
       playing = el('g', {}, clip);
       el('rect', { x: 166, y: 394, width: 208, height: 136, fill: '#0B1712' }, playing);
-      el('image', { href: '/streetfc-secreto.gif', x: 166, y: 394, width: 208, height: 136, preserveAspectRatio: 'xMidYMid slice', opacity: 0.92 }, playing);
+      el('image', { href: '/assets/streetfc-tv.gif', x: 166, y: 394, width: 208, height: 136, preserveAspectRatio: 'xMidYMid slice', opacity: 0.92 }, playing);
       el('rect', { x: 166, y: 394, width: 208, height: 136, fill: 'url(#hs-scan)' }, playing);
       el('rect', { x: 166, y: 394, width: 208, height: 136, fill: '#3A6CD0', opacity: 0.12 }, playing);
       el('text', { x: 182, y: 414, 'font-family': 'Instrument Sans', 'font-weight': 700, 'font-size': 11, fill: '#EDE7D4', 'letter-spacing': 1.5 }, playing).textContent = 'PLAY';

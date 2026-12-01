@@ -25,13 +25,15 @@ All homepage copy lives in **`content.json`**. Edit that file, never the copy in
 | `bio` | The paragraph under the name. Links are written `[text](https://url)` |
 | `featureImage` | Full-width photo under the bio: `src` (file in `images/`), `alt`, `width`, `height` in pixels. Remove the field to hide it. Save new photos as WebP about 1400px wide (`cwebp -q 80 -resize 1400 0 in.png -o images/name.webp`) |
 | `currentProjects[]` | "Current Projects" section, in order: `name`, `url`, `description` |
-| `work[]` | "Work" section, newest first: `company`, `years` (use an en dash: `2021–2025`, `2026–now`), `title`, `description`, optional `link` `{label, url}`, optional `gallery` (only Street FC has one; the page has one gallery slot) |
+| `work[]` | "Work" section, newest first: `company`, `years` (use an en dash: `2021–2025`, `2026–now`), `title`, `description`, optional `link` `{label, url}`, optional `gallery` (only Street FC has one; the page has one gallery slot). Gallery clips are short muted MP4 loops in `video/` (about 320px wide, `ffmpeg -i in.gif -vf "fps=30,scale=320:-2,format=yuv420p" -c:v libx264 -crf 24 -movflags +faststart -an video/name.mp4`) each with a same-name `.webp` poster; the build checks for that |
 | `education` | Line under Work |
 | `personalEffects.intro` | First line of "Personal Effects" |
 | `personalEffects.currently[]` | "Currently" list. Numbered automatically from 1 |
 | `personalEffects.next[]`, `nextNote` | "Next on the list". Numbering continues after Currently; `nextNote` is the small line under it (optional) |
 | `personalEffects.businessesAndProducts[]`, `watching[]` | Link lists: `name`, `url` |
-| `contact.email`, `contact.linkedin` | Icon links at the bottom |
+| `contact.email`, `contact.linkedin` | Bottom of the page: the email as a visible text link, LinkedIn as an icon |
+
+The "Updated December 1, 2026" line under the contact links is not in `content.json`. `node build.mjs` stamps the build date (Orlando time), so on Vercel it is the deploy date; `--check` ignores it.
 
 Text fields are plain text plus `[text](url)` links. No HTML, no markdown emphasis. Curly quotes and en dashes are fine as they are. A spaced ` + ` is kept on one line automatically.
 
@@ -81,6 +83,7 @@ Layout, CSS and JS live in `index.html`. Everything between `<!-- build:NAME -->
 | `og-image-holiday.png`, `og-image-holiday.html` | Holiday link-preview card and its source. `middleware.js` serves it at `/og-image.png` Dec 1 to Jan 6 (crawlers don't run page scripts, so the swap is server-side). Rebuild the PNG by rendering the HTML at 1200x630 in headless Chrome |
 | `vercel.json` | Build command, clean URLs, redirects for retired pages (`/v2`, `/orlando`, `/next`) |
 | `.vercelignore` | Repo-only files kept off the live site (this file, `CLAUDE.md`, `.claude/`) |
+| `streetfc-*.gif` | Original Street FC clips. The homepage uses `video/` instead; the archive still uses these. The holiday TV plays the small `assets/streetfc-tv.gif` |
 | `assets/holiday.css`, `assets/holiday.js` | Holiday layer (string of lights, warm glow, grain). Switched on Dec 1 to Jan 6 by a small script in the `<head>` of `index.html`; preview with `?holiday=on`, hide with `?holiday=off` |
 | `christmas.html` | Christmas living-room sketch at /christmas (unlinked, noindex) |
 | `llms.txt` | Generated. Plain-text summary of the site for AI tools. Don't edit by hand |
