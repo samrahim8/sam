@@ -159,6 +159,14 @@ const regions = {
     return out.join('\n' + pad(14));
   },
 
+  // One line under each closed row, built from the same content so it never drifts
+  'peek-projects': () => esc(c.currentProjects.map((p) => p.name).join(', ')),
+  'peek-work': () => esc(c.work.filter((w) => w.company !== 'Consulting').map((w) => w.company).join(', ')),
+  'peek-personal-effects': () => {
+    const cur = (pe.currently || [])[0];
+    return esc(cur ? `Currently: ${plain(cur)}` : plain(pe.intro));
+  },
+
   contact: () => [
     `<nav class="links" aria-label="Contact">`,
     `  <a href="mailto:${esc(c.contact.email)}" aria-label="Email ${esc(c.contact.email)}">`,
