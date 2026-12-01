@@ -43,6 +43,60 @@
   document.body.prepend(warm);
   document.body.appendChild(grain);
 
+  // Light that follows the mouse (or drifts on its own on touch screens)
+  var glow = document.createElement('div'); glow.className = 'hl-cursor'; glow.setAttribute('aria-hidden', 'true');
+  warm.after(glow);
+  (function () {
+    if (!/[?&]glow=1/.test(location.search)) return; // TEMP: testing gate
+    var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var tx = innerWidth * 0.5, ty = innerHeight * 0.38, x = tx, y = ty, t0 = performance.now(), moved = false;
+    var bulbsCache = [], cacheAt = 0;
+    function cacheBulbs() {
+      bulbsCache = [].map.call(document.querySelectorAll('.hl-bulb'), function (b) {
+        var r = b.getBoundingClientRect();
+        return { el: b, x: r.left + r.width / 2 + scrollX, y: r.top + r.height / 2 + scrollY,
+                 glow: b.querySelector('.hl-glow'), cast: b.querySelector('.hl-cast'), hot: false };
+      });
+      cacheAt = performance.now();
+    }
+    function set(name, v) { glow.style.setProperty(name, v.toFixed(1) + 'px'); }
+    function frame(now) {
+      if (document.hidden) { requestAnimationFrame(frame); return; }
+      var t = (now - t0) / 1000;
+      if (!fine && !moved) { // touch: slow drift around the page
+        tx = innerWidth * (0.5 + 0.32 * Math.sin(t * 0.21));
+        ty = innerHeight * (0.42 + 0.26 * Math.sin(t * 0.17 + 1.3));
+      }
+      x += (tx - x) * 0.12; y += (ty - y) * 0.12;
+      var a = t * 0.9, r = 120;
+      set('--x', x); set('--y', y);
+      set('--rx', x + Math.cos(a) * r); set('--ry', y + Math.sin(a) * r * 0.8);
+      set('--gx', x + Math.cos(a + Math.PI) * r); set('--gy', y + Math.sin(a + Math.PI) * r * 0.8);
+      // bulbs near the light brighten
+      if (fine) {
+        if (now - cacheAt > 1500) cacheBulbs();
+        var px = x + scrollX, py = y + scrollY;
+        for (var i = 0; i < bulbsCache.length; i++) {
+          var b = bulbsCache[i], d = Math.hypot(b.x - px, b.y - py), k = Math.max(0, 1 - d / 190);
+          if (k > 0 || b.hot) {
+            if (b.glow && !b.el.classList.contains('hl-twinkle')) b.glow.style.opacity = k > 0 ? (0.6 + 0.4 * k).toFixed(2) : '';
+            if (b.cast && !b.el.classList.contains('hl-twinkle')) b.cast.style.opacity = k > 0 ? (0.2 + 0.35 * k).toFixed(2) : '';
+            b.hot = k > 0;
+          }
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    if (reduced) { glow.classList.add('on'); return; }
+    addEventListener('pointermove', function (e) { tx = e.clientX; ty = e.clientY; if (fine) moved = true; glow.classList.add('on'); }, { passive: true });
+    addEventListener('touchmove', function (e) { var p = e.touches[0]; if (p) { tx = p.clientX; ty = p.clientY; moved = true; } }, { passive: true });
+    addEventListener('touchend', function () { moved = false; }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', function () { if (fine) glow.classList.remove('on'); });
+    addEventListener('resize', function () { cacheAt = 0; });
+    if (!fine) glow.classList.add('on');
+    requestAnimationFrame(frame);
+  })();
+
   // Top strand: draped swoops across the full width
   var wrap = document.createElement('div');
   wrap.className = 'hl-strand';

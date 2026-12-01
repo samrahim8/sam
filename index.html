@@ -157,22 +157,6 @@
 
     .item h2 { font: inherit; }
 
-    /* One faint line under each closed row: what's inside, pulled from content.json */
-    .peek {
-      padding-left: calc(11px + 0.9rem);
-      margin: -0.2rem 0 0.45rem;
-      font-size: 0.875rem;
-      line-height: 1.5;
-      color: var(--soft);
-      opacity: 0.78;
-      cursor: pointer;
-      max-height: 4.6em;
-      overflow: hidden;
-      text-wrap: pretty;
-      transition: opacity 0.3s ease, max-height 0.45s var(--ease), margin 0.45s var(--ease);
-    }
-    .peek:hover { opacity: 1; }
-    .item.open .peek { opacity: 0; max-height: 0; margin: 0; }
 
     .trigger {
       display: flex;
@@ -611,11 +595,6 @@
     <ul class="list">
       <li class="item" id="projects">
         <h2><button class="trigger" type="button" aria-expanded="false" aria-controls="p-projects"><span class="plus" aria-hidden="true"></span>Current Projects</button></h2>
-        <p class="peek" aria-hidden="true">
-          <!-- build:peek-projects -->
-          The Extra Times, The Performance Review, Newspaper Department
-          <!-- /build:peek-projects -->
-        </p>
         <div class="panel" id="p-projects">
           <div class="panel-inner">
             <div class="panel-body">
@@ -642,11 +621,6 @@
 
       <li class="item" id="work">
         <h2><button class="trigger" type="button" aria-expanded="false" aria-controls="p-work"><span class="plus" aria-hidden="true"></span>Work</button></h2>
-        <p class="peek" aria-hidden="true">
-          <!-- build:peek-work -->
-          Newspaper Department, Switchyards, Street FC, Guild Education, The Walt Disney Company, Lokal Travel
-          <!-- /build:peek-work -->
-        </p>
         <div class="panel" id="p-work">
           <div class="panel-inner">
             <div class="panel-body">
@@ -706,11 +680,6 @@
 
       <li class="item" id="personal-effects">
         <h2><button class="trigger" type="button" aria-expanded="false" aria-controls="p-personal-effects"><span class="plus" aria-hidden="true"></span>Personal Effects</button></h2>
-        <p class="peek" aria-hidden="true">
-          <!-- build:peek-personal-effects -->
-          Currently: Building a rhythm with a newborn.
-          <!-- /build:peek-personal-effects -->
-        </p>
         <div class="panel" id="p-personal-effects">
           <div class="panel-inner">
             <div class="panel-body">
@@ -867,10 +836,6 @@
         else if (location.hash === '#' + item.id) history.replaceState(null, '', location.pathname);
       }
     }
-
-    document.querySelectorAll('.peek').forEach(function(p) {
-      p.addEventListener('click', function() { p.closest('.item').querySelector('.trigger').click(); });
-    });
 
     document.querySelectorAll('.item').forEach(function(item) {
       item.querySelector('.trigger').addEventListener('click', function() {

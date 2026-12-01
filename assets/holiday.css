@@ -17,6 +17,23 @@
 }
 @keyframes hl-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.86; } }
 
+/* Light you carry: warm gold under the cursor with red and green lights circling it */
+.holiday .hl-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  mix-blend-mode: screen;
+  --x: 50vw; --y: 40vh; --rx: 50vw; --ry: 40vh; --gx: 50vw; --gy: 40vh;
+  background:
+    radial-gradient(600px circle at var(--x) var(--y), rgba(255, 192, 110, 0.38), rgba(255, 150, 70, 0.14) 40%, transparent 70%),
+    radial-gradient(380px circle at var(--rx) var(--ry), rgba(232, 72, 58, 0.26), transparent 70%),
+    radial-gradient(380px circle at var(--gx) var(--gy), rgba(80, 190, 115, 0.22), transparent 70%);
+}
+.holiday .hl-cursor.on { opacity: 1; }
+
 /* Home video grain */
 .holiday .hl-grain {
   position: fixed;
