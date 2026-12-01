@@ -153,13 +153,16 @@
 
     // VHS tapes, one per job
     var jobs = ['Newspaper Department', 'Consulting', 'Switchyards', 'Street FC', 'Guild', 'Disney', 'Lokal Travel'];
-    var cases = ['#1A1F1B', '#E7E2D0', '#1A1F1B', '#1A1F1B', '#E7E2D0', '#1A1F1B', '#1A1F1B'];
+    var light = [false, true, false, false, true, false, false];
     jobs.forEach(function (name, i) {
       var y = 720 - (i + 1) * 28, g = el('g', { transform: 'translate(' + [0, 4, -3, 2, -2, 5, -1][i] + ' 0)' }, $('tapes'));
-      el('rect', { x: 440, y: y, width: 124, height: 26, rx: 2, fill: cases[i], stroke: '#B9C2AC', 'stroke-width': 1.2 }, g);
-      el('rect', { x: 448, y: y + 5, width: 108, height: 17, fill: '#EDE7D4' }, g);
-      el('path', { d: 'M448 ' + (y + 10) + 'H556', stroke: '#C8423A', 'stroke-width': 0.8 }, g);
-      el('text', { x: 502, y: y + 19.5, 'text-anchor': 'middle', class: 'hs-hand', 'font-size': name.length > 14 ? 12.5 : 14.5 }, g).textContent = name;
+      el('rect', { x: 440, y: y, width: 124, height: 5, fill: light[i] ? '#F3EEDF' : '#3A4640' }, g);
+      el('rect', { x: 440, y: y + 5, width: 124, height: 22, fill: light[i] ? 'url(#hs-tapeLight)' : 'url(#hs-tapeDark)' }, g);
+      el('rect', { x: 440, y: y + 25, width: 124, height: 2, fill: '#000', opacity: 0.45 }, g);
+      el('rect', { x: 448, y: y + 8, width: 108, height: 15, fill: '#EEE8D6' }, g);
+      el('path', { d: 'M448 ' + (y + 12) + 'H556', stroke: '#C8423A', 'stroke-width': 0.8 }, g);
+      el('rect', { x: 561, y: y, width: 3, height: 27, fill: '#F6BE6A', opacity: 0.45 }, g);
+      el('text', { x: 502, y: y + 21, 'text-anchor': 'middle', class: 'hs-hand', 'font-size': name.length > 14 ? 12.5 : 14 }, g).textContent = name;
     });
 
     // Objects open their section
