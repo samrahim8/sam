@@ -59,6 +59,8 @@
 
 /* Christmas room replaces the printing press */
 .holiday .printing-press { display: none; }
+/* Let the room follow the links directly so the window and tree peek above the fold */
+.holiday .page { flex: none; padding-bottom: 1rem; }
 .hl-scene { position: relative; z-index: 1; width: min(100%, 900px); margin: 1.5rem auto 0; padding: 0 16px 28px; }
 .hl-scene svg { display: block; width: 100%; height: auto; overflow: visible; }
 .hl-scene .hsl { fill: none; stroke: #B9C2AC; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -76,7 +78,9 @@
 @keyframes hs-blink { 50% { opacity: 0; } }
 .hl-scene .hs-flicker { animation: hs-flicker 6s linear infinite; }
 @keyframes hs-flicker { 0%, 96%, 100% { opacity: 1; } 97% { opacity: .85; } 99% { opacity: .9; } }
-@media (prefers-reduced-motion: reduce) { .hl-scene .hs-clock, .hl-scene .hs-flicker { animation: none; } }
+.hl-scene .hs-track { animation: hs-track 5.5s linear infinite; }
+@keyframes hs-track { from { transform: translateY(0); } to { transform: translateY(150px); } }
+@media (prefers-reduced-motion: reduce) { .hl-scene .hs-clock, .hl-scene .hs-flicker, .hl-scene .hs-track { animation: none; } }
 @media (hover: none) { .hl-scene .hs-label { opacity: .85; } }
 @media print { .hl-scene { display: none; } }
 
