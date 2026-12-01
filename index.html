@@ -560,6 +560,17 @@
     @media(max-width:520px){.list-note{grid-column:1;}}
   </style>
   <link rel="stylesheet" href="/assets/printing-press.css">
+  <script>
+    // Holiday layer: on from Dec 1 to Jan 6. Preview with ?holiday=on, hide with ?holiday=off.
+    (function () {
+      var d = new Date(), m = d.getMonth(), on = m === 11 || (m === 0 && d.getDate() <= 6);
+      var q = location.search.match(/[?&]holiday=(on|off)/);
+      if (q) on = q[1] === 'on';
+      if (on) document.documentElement.classList.add('holiday');
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/holiday.css">
+  <script defer src="/assets/holiday.js"></script>
   <script defer src="/assets/printing-press.js"></script>
 </head>
 <body>
