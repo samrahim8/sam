@@ -57,8 +57,28 @@
 .hl-twinkle .hl-glow, .hl-twinkle .hl-cast { animation: hl-twinkle 3.4s ease-in-out infinite; }
 @keyframes hl-twinkle { 0%, 100% { opacity: var(--o, 1); } 50% { opacity: 0.25; } }
 
-/* Small strand over the printing press */
-.holiday .hl-footer-strand { display: block; width: min(100%, 560px); height: 46px; margin: 0 auto -6px; overflow: visible; }
+/* Christmas room replaces the printing press */
+.holiday .printing-press { display: none; }
+.hl-scene { position: relative; z-index: 1; width: min(100%, 900px); margin: 1.5rem auto 0; padding: 0 16px 28px; }
+.hl-scene svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hl-scene .hsl { fill: none; stroke: #B9C2AC; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.hl-scene .hsf { fill: #234530; stroke: #B9C2AC; stroke-width: 2.4; stroke-linejoin: round; }
+.hl-scene .hsf2 { fill: #2A5038; stroke: #B9C2AC; stroke-width: 2.4; stroke-linejoin: round; }
+.hl-scene .thin { stroke-width: 1.5; opacity: .6; }
+.hl-scene .hs-hand { font-family: 'Caveat', cursive; font-weight: 700; fill: #1E3B2B; }
+.hl-scene .hs-hot { cursor: pointer; }
+.hl-scene .hs-hot:focus { outline: none; }
+.hl-scene .hs-halo { opacity: 0; transition: opacity .25s ease; }
+.hl-scene .hs-hot:hover .hs-halo, .hl-scene .hs-hot:focus-visible .hs-halo { opacity: 1; }
+.hl-scene .hs-label { font: 700 26px 'Instrument Sans', sans-serif; fill: var(--accent); opacity: 0; transition: opacity .25s ease; }
+.hl-scene .hs-hot:hover .hs-label, .hl-scene .hs-hot:focus-visible .hs-label { opacity: 1; }
+.hl-scene .hs-clock { animation: hs-blink 1s steps(1) infinite; }
+@keyframes hs-blink { 50% { opacity: 0; } }
+.hl-scene .hs-flicker { animation: hs-flicker 6s linear infinite; }
+@keyframes hs-flicker { 0%, 96%, 100% { opacity: 1; } 97% { opacity: .85; } 99% { opacity: .9; } }
+@media (prefers-reduced-motion: reduce) { .hl-scene .hs-clock, .hl-scene .hs-flicker { animation: none; } }
+@media (hover: none) { .hl-scene .hs-label { opacity: .85; } }
+@media print { .hl-scene { display: none; } }
 
 /* Warm type */
 .holiday .name { text-shadow: 0 0 22px rgba(243, 190, 90, 0.35), 0 0 2px rgba(243, 200, 120, 0.25); }
@@ -70,4 +90,4 @@
 @media (prefers-reduced-motion: reduce) {
   .holiday .hl-warm, .holiday .hl-grain, .hl-twinkle .hl-glow, .hl-twinkle .hl-cast { animation: none; }
 }
-@media print { .hl-warm, .hl-grain, .hl-strand, .hl-footer-strand { display: none !important; } }
+@media print { .hl-warm, .hl-grain, .hl-strand { display: none !important; } }
