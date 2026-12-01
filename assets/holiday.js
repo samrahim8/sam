@@ -47,7 +47,6 @@
   var glow = document.createElement('div'); glow.className = 'hl-cursor'; glow.setAttribute('aria-hidden', 'true');
   warm.after(glow);
   (function () {
-    if (!/[?&]glow=1/.test(location.search)) return; // TEMP: testing gate
     var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
     var tx = innerWidth * 0.5, ty = innerHeight * 0.38, x = tx, y = ty, t0 = performance.now(), moved = false;
     var bulbsCache = [], cacheAt = 0;
