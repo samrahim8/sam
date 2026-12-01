@@ -76,7 +76,7 @@ Layout, CSS and JS live in `index.html`. Everything between `<!-- build:NAME -->
 | `updates.html`, `updates/*.html` | Updates list and posts. Hand-edited, still in the old cream design. A new post is a new file in `updates/` plus a card in `updates.html` |
 | `archive.html`, `archive/` | Old designs, password-protected by `middleware.js` |
 | `middleware.js` | Archive password, plus the holiday link-preview swap |
-| `og-image.png` | Link-preview image (old design; `og-image.html` is its source). Tags point at `og-image.png?v=2` |
+| `og-image.png` | Link-preview image (old design; `og-image.html` is its source). Tags point at `og-image.png?v=3` |
 | `og-image-holiday.png`, `og-image-holiday.html` | Holiday link-preview card and its source. `middleware.js` serves it at `/og-image.png` Dec 1 to Jan 6 (crawlers don't run page scripts, so the swap is server-side). Rebuild the PNG by rendering the HTML at 1200x630 in headless Chrome |
 | `vercel.json` | Build command, clean URLs, redirects for retired pages (`/v2`, `/orlando`, `/next`) |
 | `.vercelignore` | Repo-only files kept off the live site (this file, `CLAUDE.md`, `.claude/`) |
