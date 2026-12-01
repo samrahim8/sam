@@ -105,9 +105,9 @@
     .name {
       font-family: 'Instrument Serif', serif;
       font-weight: 400;
-      font-size: clamp(2rem, 5vw, 2.5rem);
-      line-height: 1;
-      letter-spacing: -0.01em;
+      font-size: clamp(2.9rem, 11vw, 4.25rem);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
       color: var(--ink);
     }
 
@@ -121,6 +121,7 @@
     }
 
     .bio {
+      margin-top: 1.6rem;
       color: var(--soft);
       font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
       line-height: 1.75;
@@ -163,13 +164,14 @@
       align-items: center;
       gap: 0.9rem;
       width: 100%;
-      padding-block: 0.4rem;
+      padding-block: 0.35rem;
       background: none;
       border: 0;
-      font-family: 'Instrument Sans', sans-serif;
-      font-size: 1.1875rem;
-      font-weight: 600;
-      line-height: 1.5;
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.75rem;
+      font-weight: 400;
+      letter-spacing: -0.005em;
+      line-height: 1.3;
       color: var(--ink);
       text-align: left;
       cursor: pointer;
@@ -177,6 +179,19 @@
     }
 
     .trigger:hover { color: var(--accent); }
+
+    /* Small fact at the right of each section title (filled in by the script at the bottom) */
+    .trigger .meta {
+      margin-left: auto;
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--faint);
+      font-variant-numeric: tabular-nums;
+      transition: color 0.2s ease;
+    }
+    .trigger .meta:empty { display: none; }
+    .trigger:hover .meta, .item.open .trigger .meta { color: var(--soft); }
 
     /* The + is drawn, not typed, so it can turn into a close mark */
     .plus {
@@ -483,9 +498,9 @@
     /* ── UPDATES ── */
 
     /* ── LINKS ── */
-    .links { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
+    .links { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
 
-    .links .email {
+    .links a {
       color: var(--ink);
       font-weight: 700;
       text-decoration: underline;
@@ -495,22 +510,9 @@
       transition: color 0.2s ease, text-decoration-color 0.2s ease;
     }
 
-    .links .email:hover { color: var(--accent); text-decoration-color: var(--accent); }
+    .links a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
-    .updated { margin-top: 1.1rem; font-size: 0.8rem; color: var(--faint); font-weight: 500; font-variant-numeric: tabular-nums; }
-
-    .links a.icon {
-      display: grid;
-      place-items: center;
-      width: 36px;
-      height: 36px;
-      margin-left: -8px;
-      margin-right: -8px;
-      color: var(--soft);
-      transition: color 0.2s ease;
-    }
-
-    .links a.icon:hover { color: var(--accent); }
+    .updated { margin-top: 1rem; font-size: 0.8rem; color: var(--faint); font-weight: 500; font-variant-numeric: tabular-nums; }
 
     /* ── FOOTER LINE ART: Southern California, the Belize dig, Orlando ── */
     .art {
@@ -531,7 +533,7 @@
       body { font-size: 1.0625rem; }
       .page { padding-inline: 1.25rem; }
       .rule { margin-block: 2rem; }
-      .trigger { font-size: 1.125rem; padding-block: 0.5rem; }
+      .trigger { font-size: 1.5rem; padding-block: 0.4rem; }
       .panel-body { padding-left: 1.6rem; }
       .ars-grid { grid-template-columns: 1fr; gap: 1.5rem; }
       .ars-side { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
@@ -594,8 +596,6 @@
       <h1 class="name">Sam Rahim</h1>
     </header>
 
-    <div class="rule" role="presentation"></div>
-
     <!-- build:bio -->
 <p class="bio">I grow businesses and build things you can hold, visit, or experience. For the last decade I ran operations and growth at startups like <a href="https://instagram.com/streetfc" target="_blank" rel="noopener">Street FC</a>, <a href="https://instagram.com/switchyards" target="_blank" rel="noopener">Switchyards</a> and <a href="https://guild.com" target="_blank" rel="noopener">Guild</a>.</p>
     <!-- /build:bio -->
@@ -607,7 +607,7 @@
 
     <ul class="list">
       <li class="item" id="projects">
-        <h2><button class="trigger" type="button" aria-expanded="false" aria-controls="p-projects"><span class="plus" aria-hidden="true"></span>Current Projects</button></h2>
+        <h2><button class="trigger" type="button" aria-expanded="false" aria-controls="p-projects"><span class="plus" aria-hidden="true"></span>Current Projects<span class="meta" aria-hidden="true"></span></button></h2>
         <div class="panel" id="p-projects">
           <div class="panel-inner">
             <div class="panel-body">
@@ -633,7 +633,7 @@
       </li>
 
       <li class="item" id="work">
-        <h2><button class="trigger" type="button" aria-expanded="false" aria-controls="p-work"><span class="plus" aria-hidden="true"></span>Work</button></h2>
+        <h2><button class="trigger" type="button" aria-expanded="false" aria-controls="p-work"><span class="plus" aria-hidden="true"></span>Work<span class="meta" aria-hidden="true"></span></button></h2>
         <div class="panel" id="p-work">
           <div class="panel-inner">
             <div class="panel-body">
@@ -692,7 +692,7 @@
       </li>
 
       <li class="item" id="personal-effects">
-        <h2><button class="trigger" type="button" aria-expanded="false" aria-controls="p-personal-effects"><span class="plus" aria-hidden="true"></span>Personal Effects</button></h2>
+        <h2><button class="trigger" type="button" aria-expanded="false" aria-controls="p-personal-effects"><span class="plus" aria-hidden="true"></span>Personal Effects<span class="meta" aria-hidden="true"></span></button></h2>
         <div class="panel" id="p-personal-effects">
           <div class="panel-inner">
             <div class="panel-body">
@@ -774,10 +774,8 @@
 
     <!-- build:contact -->
 <nav class="links" aria-label="Contact">
-      <a class="email" href="mailto:sam@samrahim.com">sam@samrahim.com</a>
-      <a class="icon" href="https://www.linkedin.com/in/sam-rahim/" target="_blank" rel="noopener" aria-label="LinkedIn">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M8 10.5V17M8 7.25v.01M12 17v-6.5M12 13.5c0-1.7 1-3 2.5-3S17 11.8 17 13.5V17"/></svg>
-      </a>
+      <a href="mailto:sam@samrahim.com">sam@samrahim.com</a>
+      <a href="https://www.linkedin.com/in/sam-rahim/" target="_blank" rel="noopener">LinkedIn</a>
     </nav>
     <!-- /build:contact -->
     <!-- build:updated -->
@@ -856,6 +854,17 @@
         setOpen(item, !item.classList.contains('open'), true);
       });
     });
+
+    // ── Section title facts: project count and the span of the work history ──
+    (function() {
+      var n = document.querySelectorAll('#p-projects .roles > .role').length;
+      var pm = document.querySelector('#projects .meta');
+      if (pm && n) pm.textContent = n;
+      var years = [].map.call(document.querySelectorAll('#p-work .role-years'), function(el) { return el.textContent; });
+      var starts = years.map(function(y) { return parseInt(y, 10); }).filter(function(y) { return y > 1900; });
+      var wm = document.querySelector('#work .meta');
+      if (wm && starts.length) wm.textContent = Math.min.apply(null, starts) + '\u2013' + (years.some(function(y) { return /now/.test(y); }) ? 'now' : Math.max.apply(null, years.map(function(y) { return parseInt(y.slice(-4), 10) || 0; })));
+    })();
 
     // ── Street FC montage: short video loops, loaded only when Work opens.
     //    Only the clip on screen plays; reduced motion shows still posters. ──
