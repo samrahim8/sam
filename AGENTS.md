@@ -78,6 +78,8 @@ Layout, CSS and JS live in `index.html`. Everything between `<!-- build:NAME -->
 | `og-image.png` | Link-preview image (old design; `og-image.html` is its source) |
 | `vercel.json` | Build command, clean URLs, redirects for retired pages (`/v2`, `/orlando`, `/next`) |
 | `.vercelignore` | Repo-only files kept off the live site (this file, `CLAUDE.md`, `.claude/`) |
+| `assets/holiday.css`, `assets/holiday.js` | Holiday layer (string of lights, warm glow, grain). Switched on Dec 1 to Jan 6 by a small script in the `<head>` of `index.html`; preview with `?holiday=on`, hide with `?holiday=off` |
+| `christmas.html` | Christmas living-room sketch at /christmas (unlinked, noindex) |
 | `llms.txt` | Generated. Plain-text summary of the site for AI tools. Don't edit by hand |
 
 ## Don't
