@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Sam Rahim</title>
+  <meta name="theme-color" content="#1E3B2B">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Christmas room sketch. Same racing green palette as the homepage. */
+    :root {
+      --ground: #1E3B2B;
+      --ink: #EDE7D4;
+      --soft: #D6D9C6;
+      --accent: #D6C38D;
+      --line: #B9C2AC;
+      --fill: #234530;
+      --fill-2: #2A5038;
+      --night: #0F2318;
+      color-scheme: dark;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      background: var(--ground);
+      color: var(--ink);
+      font-family: 'Instrument Sans', sans-serif;
+      font-weight: 500;
+      overflow: hidden;
+    }
+    .scene { position: fixed; inset: 0; }
+    .scene svg { width: 100%; height: 100%; display: block; }
+
+    .corner {
+      position: fixed;
+      top: clamp(1rem, 3vw, 2rem);
+      left: clamp(1rem, 3vw, 2.25rem);
+      z-index: 2;
+      max-width: 22rem;
+    }
+    .corner h1 {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      line-height: 1;
+    }
+    .corner p { margin-top: .6rem; font-size: .95rem; line-height: 1.55; color: var(--soft); }
+
+    .plain {
+      position: fixed;
+      right: clamp(1rem, 3vw, 2rem);
+      bottom: clamp(1rem, 3vw, 1.5rem);
+      z-index: 2;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      border: 1px solid rgba(237,231,212,.35);
+      border-radius: 999px;
+      padding: .45rem .95rem;
+      background: rgba(15,35,24,.55);
+      backdrop-filter: blur(6px);
+    }
+    .plain:hover { border-color: var(--accent); color: var(--accent); }
+
+    .sketch-note {
+      position: fixed;
+      left: 50%;
+      bottom: clamp(1rem, 3vw, 1.5rem);
+      transform: translateX(-50%);
+      z-index: 2;
+      font-size: .8rem;
+      color: var(--soft);
+      background: rgba(15,35,24,.7);
+      border-radius: 999px;
+      padding: .4rem .9rem;
+      white-space: nowrap;
+    }
+
+    /* line art */
+    .ln { fill: none; stroke: var(--line); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .ln-f { fill: var(--fill); stroke: var(--line); stroke-width: 1.6; stroke-linejoin: round; }
+    .ln-f2 { fill: var(--fill-2); stroke: var(--line); stroke-width: 1.6; stroke-linejoin: round; }
+    .thin { stroke-width: 1; opacity: .6; }
+    .hand { font-family: 'Caveat', cursive; font-weight: 700; fill: var(--ground); }
+    .hand-ink { font-family: 'Caveat', cursive; font-weight: 700; fill: var(--ink); }
+
+    /* hotspots */
+    .hot { cursor: pointer; }
+    .hot .halo { opacity: 0; transition: opacity .25s ease; }
+    .hot:hover .halo, .hot:focus-visible .halo { opacity: 1; }
+    .hot:focus { outline: none; }
+    .tag-label {
+      font-family: 'Instrument Sans', sans-serif; font-weight: 700; font-size: 15px;
+      fill: var(--accent); opacity: 0; transition: opacity .25s ease; letter-spacing: .02em;
+    }
+    .hot:hover .tag-label, .hot:focus-visible .tag-label { opacity: 1; }
+
+    /* bulbs */
+    .bulb { transform-box: fill-box; transform-origin: 50% 0; }
+    .twinkle { animation: twinkle 3.2s ease-in-out infinite; }
+    @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+    .vcr-clock { animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .screen-flicker { animation: flicker 6s linear infinite; }
+    @keyframes flicker { 0%, 96%, 100% { opacity: 1; } 97% { opacity: .85; } 98% { opacity: 1; } 99% { opacity: .9; } }
+    @media (prefers-reduced-motion: reduce) {
+      .twinkle, .vcr-clock, .screen-flicker { animation: none; }
+    }
+    @media (max-width: 700px) {
+      .corner p { display: none; }
+      .sketch-note { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="corner">
+    <h1>Sam Rahim</h1>
+    <p>I help businesses grow and build things you can hold, visit, or experience.</p>
+  </div>
+
+  <div class="scene">
+    <svg id="room" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A living room on Christmas Eve: a CRT TV with a stack of VHS tapes, a window with a palm tree wrapped in lights, a Christmas list taped to the wall, and a lit tree with presents underneath.">
+      <defs>
+        <filter id="glow" x="-200%" y="-200%" width="500%" height="500%">
+          <feGaussianBlur stdDeviation="7"/>
+        </filter>
+        <filter id="glow-sm" x="-200%" y="-200%" width="500%" height="500%">
+          <feGaussianBlur stdDeviation="3.5"/>
+        </filter>
+        <radialGradient id="treeWarm" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#F3C84B" stop-opacity=".22"/>
+          <stop offset=".55" stop-color="#F08A2C" stop-opacity=".07"/>
+          <stop offset="1" stop-color="#F08A2C" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="tvCool" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#5B8BE8" stop-opacity=".22"/>
+          <stop offset="1" stop-color="#5B8BE8" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3A6CD0"/>
+          <stop offset="1" stop-color="#244E9E"/>
+        </linearGradient>
+        <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0B1B13"/>
+          <stop offset="1" stop-color="#16301F"/>
+        </linearGradient>
+        <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+          <rect width="4" height="2" fill="#000" opacity=".12"/>
+        </pattern>
+        <clipPath id="winClip"><rect x="612" y="182" width="276" height="326"/></clipPath>
+        <clipPath id="screenClip"><rect x="166" y="394" width="208" height="136" rx="18"/></clipPath>
+      </defs>
+
+      <!-- wall + floor -->
+      <rect width="1600" height="900" fill="var(--ground)"/>
+      <path class="ln thin" d="M0 610H1600"/>
+      <path class="ln" d="M0 720H1600"/>
+      <path class="ln thin" d="M0 734H1600"/>
+      <g class="ln thin">
+        <path d="M0 790H1600M0 860H1600"/>
+        <path d="M120 734V790M420 734V790M760 734V790M1080 734V790M1390 734V790"/>
+        <path d="M260 790V860M600 790V860M930 790V860M1240 790V860M1530 790V860"/>
+      </g>
+
+      <!-- light pools -->
+      <ellipse cx="1300" cy="430" rx="420" ry="360" fill="url(#treeWarm)"/>
+      <ellipse cx="270" cy="470" rx="260" ry="200" fill="url(#tvCool)"/>
+
+      <!-- rug -->
+      <ellipse cx="820" cy="800" rx="430" ry="52" fill="#3A2A22" stroke="var(--line)" stroke-width="1.2" opacity=".9"/>
+      <ellipse cx="820" cy="800" rx="390" ry="40" fill="none" stroke="#C9A23A" stroke-width="1.2" stroke-dasharray="2 5" opacity=".7"/>
+      <ellipse cx="820" cy="800" rx="340" ry="30" fill="none" stroke="#8E2F2A" stroke-width="2" opacity=".7"/>
+
+      <!-- ===== WINDOW ===== -->
+      <g>
+        <rect x="612" y="182" width="276" height="326" fill="url(#nightSky)"/>
+        <g clip-path="url(#winClip)">
+          <g id="stars" fill="#EDE7D4"></g>
+          <circle cx="842" cy="226" r="16" fill="#EDE7D4" opacity=".9"/>
+          <circle cx="836" cy="221" r="15" fill="#0B1B13"/>
+          <!-- neighbor roofline -->
+          <path d="M600 470L660 438L720 470V520H600Z" fill="#0A1A11" stroke="#2F4A38" stroke-width="1.2"/>
+          <path d="M760 480L830 446L900 480V520H760Z" fill="#0A1A11" stroke="#2F4A38" stroke-width="1.2"/>
+          <path id="roofLights1" d="M604 470L660 440L718 470" fill="none" stroke="#2F4A38" stroke-width="1"/>
+          <path id="roofLights2" d="M764 480L830 448L898 480" fill="none" stroke="#2F4A38" stroke-width="1"/>
+          <rect x="676" y="482" width="14" height="16" fill="#F3C84B" opacity=".55"/>
+          <!-- palm -->
+          <path id="palmTrunk" d="M770 520C772 470 760 400 742 318" fill="none" stroke="#3B5A46" stroke-width="9" stroke-linecap="round"/>
+          <g fill="none" stroke="#3B5A46" stroke-width="3.5" stroke-linecap="round">
+            <path d="M742 318C716 296 684 296 656 312"/>
+            <path d="M742 318C726 284 700 270 672 268"/>
+            <path d="M742 318C750 282 772 266 800 262"/>
+            <path d="M742 318C772 300 806 304 830 324"/>
+            <path d="M742 318C764 322 790 340 800 366"/>
+            <path d="M742 318C720 326 700 346 694 372"/>
+          </g>
+          <path id="palmSpiral" d="" fill="none"/>
+        </g>
+        <!-- frame -->
+        <rect class="ln" x="604" y="174" width="292" height="342" rx="2"/>
+        <rect class="ln" x="612" y="182" width="276" height="326"/>
+        <path class="ln" d="M750 182V508M612 345H888"/>
+        <rect class="ln-f" x="590" y="516" width="320" height="14" rx="2"/>
+        <!-- curtains -->
+        <path class="ln-f" d="M566 150C580 250 572 420 590 540L620 540C606 420 612 250 600 150Z"/>
+        <path class="ln-f" d="M934 150C920 250 928 420 910 540L880 540C894 420 888 250 900 150Z"/>
+        <path class="ln" d="M548 150H952"/>
+        <circle class="ln-f" cx="548" cy="150" r="6"/><circle class="ln-f" cx="952" cy="150" r="6"/>
+        <!-- poinsettia on sill -->
+        <path class="ln-f2" d="M732 516L738 494H762L768 516Z"/>
+        <g fill="#C8423A" stroke="#7E2722" stroke-width="1" transform="translate(750 492) scale(1.6) translate(-750 -492)">
+          <path d="M750 492L736 476L752 482Z"/><path d="M750 492L766 474L756 484Z"/>
+          <path d="M750 492L732 490L746 498Z"/><path d="M750 492L770 492L756 498Z"/>
+          <path d="M750 492L748 470L754 484Z"/>
+        </g>
+        <circle cx="750" cy="490" r="3.5" fill="#F3C84B"/>
+      </g>
+
+      <!-- ===== TV + VCR (Work) ===== -->
+      <g class="hot" id="hot-tv" tabindex="0" role="button" aria-label="TV">
+        <rect class="halo" x="128" y="356" width="284" height="220" rx="26" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 6"/>
+        <!-- stand -->
+        <rect class="ln-f" x="110" y="572" width="320" height="148" rx="4"/>
+        <path class="ln thin" d="M110 646H430M270 646V720"/>
+        <circle class="ln" cx="250" cy="683" r="3"/><circle class="ln" cx="290" cy="683" r="3"/>
+        <path class="ln" d="M126 720V732M414 720V732"/>
+        <!-- VCR -->
+        <rect class="ln-f2" x="138" y="588" width="264" height="40" rx="3"/>
+        <rect x="160" y="600" width="120" height="8" rx="2" fill="#0F2318" stroke="var(--line)" stroke-width="1"/>
+        <rect x="318" y="598" width="68" height="20" rx="2" fill="#0B1712"/>
+        <text class="vcr-clock" x="352" y="614" text-anchor="middle" font-family="Instrument Sans" font-weight="700" font-size="15" fill="#6CF08E" letter-spacing="1">12:00</text>
+        <circle cx="298" cy="608" r="2.5" fill="#C8423A"/>
+        <!-- CRT -->
+        <rect class="ln-f" x="140" y="370" width="260" height="198" rx="22"/>
+        <rect class="ln-f2" x="150" y="380" width="240" height="166" rx="20"/>
+        <g class="screen-flicker">
+          <rect x="166" y="394" width="208" height="136" rx="18" fill="url(#screen)"/>
+          <rect x="166" y="394" width="208" height="136" rx="18" fill="url(#scan)"/>
+          <rect x="166" y="394" width="208" height="136" rx="18" fill="#5B8BE8" opacity=".25" filter="url(#glow)"/>
+          <g clip-path="url(#screenClip)">
+            <text x="184" y="420" font-family="Instrument Sans" font-weight="700" font-size="11" fill="#EDE7D4" letter-spacing="1.5">PLAY</text>
+            <text x="356" y="420" text-anchor="end" font-family="Instrument Sans" font-weight="700" font-size="11" fill="#EDE7D4" letter-spacing="1.5">CH 03</text>
+            <text x="270" y="470" text-anchor="middle" font-family="Instrument Serif" font-size="26" fill="#EDE7D4">Click to enter</text>
+            <rect x="214" y="492" width="112" height="5" rx="2.5" fill="#EDE7D4" opacity=".35"/>
+            <rect x="214" y="492" width="70" height="5" rx="2.5" fill="#EDE7D4"/>
+          </g>
+        </g>
+        <circle class="ln" cx="362" cy="556" r="3"/><circle class="ln" cx="376" cy="556" r="3"/>
+        <path class="ln thin" d="M170 556H250"/>
+        <!-- rabbit ears -->
+        <path class="ln" d="M262 370L236 300M278 370L312 296"/>
+        <circle class="ln-f" cx="236" cy="300" r="3"/><circle class="ln-f" cx="312" cy="296" r="3"/>
+        <path class="ln-f2" d="M254 370Q270 356 286 370Z"/>
+        <text class="tag-label" x="270" y="344" text-anchor="middle">North London Forever</text>
+      </g>
+
+      <!-- ===== VHS stack (Work) ===== -->
+      <g class="hot" id="hot-tapes" tabindex="0" role="button" aria-label="Work">
+        <rect class="halo" x="430" y="514" width="146" height="212" rx="10" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 6"/>
+        <g id="tapes"></g>
+        <text class="tag-label" x="501" y="500" text-anchor="middle">Work</text>
+      </g>
+
+      <!-- ===== Christmas list (Personal Effects) ===== -->
+      <g class="hot" id="hot-list" tabindex="0" role="button" aria-label="Personal Effects">
+        <g transform="rotate(-3 1020 390)">
+          <rect class="halo" x="944" y="290" width="152" height="196" rx="8" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 6"/>
+          <rect x="954" y="300" width="132" height="176" fill="#EDE7D4"/>
+          <path d="M954 300H1086V476H954Z" fill="none" stroke="#C9C2AA" stroke-width="1"/>
+          <g stroke="#9DB3C9" stroke-width=".8" opacity=".7">
+            <path d="M960 346H1080M960 368H1080M960 390H1080M960 412H1080M960 434H1080M960 456H1080"/>
+          </g>
+          <path d="M972 300V476" stroke="#D9938B" stroke-width=".9" opacity=".8"/>
+          <text class="hand" x="1020" y="332" font-size="21" text-anchor="middle">Christmas list</text>
+          <g fill="none" stroke="#1E3B2B" stroke-width="1.5" stroke-linecap="round" opacity=".6">
+            <path d="M994 361C1012 356 1030 364 1050 358S1070 360 1076 357"/>
+            <path d="M994 383C1010 378 1026 386 1044 380"/>
+            <path d="M994 405C1014 400 1034 408 1056 402S1068 404 1074 402"/>
+          </g>
+          <text class="hand" x="978" y="366" font-size="17">1</text>
+          <text class="hand" x="978" y="388" font-size="17">2</text>
+          <text class="hand" x="978" y="410" font-size="17">3</text>
+          <rect x="992" y="292" width="56" height="16" fill="#E8DFBE" opacity=".75" transform="rotate(4 1020 300)"/>
+        </g>
+        <text class="tag-label" x="1020" y="276" text-anchor="middle">Personal Effects</text>
+      </g>
+
+      <!-- ===== TREE ===== -->
+      <g id="tree">
+        <!-- stand -->
+        <path class="ln-f2" d="M1262 648H1338L1346 700H1254Z"/>
+        <path class="ln thin" d="M1258 674H1342"/>
+        <rect class="ln-f" x="1290" y="626" width="20" height="24"/>
+        <!-- tiers -->
+        <path class="ln-f" d="M1300 470L1110 640Q1150 628 1180 642Q1215 626 1245 644Q1272 628 1300 644Q1328 628 1355 644Q1385 626 1420 642Q1450 628 1490 640Z"/>
+        <path class="ln-f2" d="M1300 360L1150 520Q1185 508 1212 522Q1240 506 1270 524Q1300 508 1330 524Q1360 506 1388 522Q1415 508 1450 520Z"/>
+        <path class="ln-f" d="M1300 260L1190 400Q1220 390 1244 402Q1270 388 1300 404Q1330 388 1356 402Q1380 390 1410 400Z"/>
+        <path class="ln-f2" d="M1300 172L1226 290Q1250 282 1270 292Q1300 278 1330 292Q1350 282 1374 290Z"/>
+        <!-- tinsel garland -->
+        <g fill="none" stroke="#D6C38D" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1 6" opacity=".9">
+          <path d="M1250 262Q1300 300 1352 262"/>
+          <path d="M1214 372Q1300 420 1390 368"/>
+          <path d="M1170 492Q1300 552 1432 486"/>
+          <path d="M1136 608Q1300 676 1466 604"/>
+        </g>
+        <!-- light strands (bulbs placed by script) -->
+        <path id="strand1" d="M1262 238Q1300 262 1340 236" fill="none" stroke="#0E2117" stroke-width="1.2"/>
+        <path id="strand2" d="M1226 330Q1300 372 1376 326" fill="none" stroke="#0E2117" stroke-width="1.2"/>
+        <path id="strand3" d="M1186 440Q1300 494 1418 436" fill="none" stroke="#0E2117" stroke-width="1.2"/>
+        <path id="strand4" d="M1150 560Q1300 620 1452 556" fill="none" stroke="#0E2117" stroke-width="1.2"/>
+        <!-- star -->
+        <g transform="translate(1300 168)">
+          <path d="M0-30L8.8-9.3L31-9.3L13.1 3.6L19.8 25L0 12.2L-19.8 25L-13.1 3.6L-31-9.3L-8.8-9.3Z" fill="#F3C84B" opacity=".55" filter="url(#glow)"/>
+          <path d="M0-24L7-7.4L24.8-7.4L10.5 2.9L15.8 20L0 9.8L-15.8 20L-10.5 2.9L-24.8-7.4L-7-7.4Z" fill="#F3C84B" stroke="#B88A1E" stroke-width="1"/>
+        </g>
+        <g id="bulbs"></g>
+      </g>
+
+      <!-- ===== PRESENTS (Current Projects) ===== -->
+      <g class="hot" id="hot-presents" tabindex="0" role="button" aria-label="Current Projects">
+        <rect class="halo" x="1106" y="604" width="390" height="124" rx="12" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 6"/>
+        <!-- box 1 -->
+        <g>
+          <rect x="1124" y="642" width="112" height="78" fill="#8E2F2A" stroke="var(--line)" stroke-width="1.6"/>
+          <rect x="1172" y="642" width="16" height="78" fill="#D6C38D"/>
+          <rect x="1124" y="672" width="112" height="14" fill="#D6C38D"/>
+          <path d="M1180 642C1160 618 1144 628 1160 640M1180 642C1200 618 1216 628 1200 640" fill="none" stroke="#D6C38D" stroke-width="5" stroke-linecap="round"/>
+          
+        </g>
+        <!-- box 2 -->
+        <g>
+          <rect x="1262" y="666" width="148" height="54" fill="#2E5E8C" stroke="var(--line)" stroke-width="1.6"/>
+          <rect x="1328" y="666" width="16" height="54" fill="#EDE7D4"/>
+          <path d="M1336 666C1314 646 1298 656 1316 664M1336 666C1358 646 1374 656 1356 664" fill="none" stroke="#EDE7D4" stroke-width="5" stroke-linecap="round"/>
+          <g transform="rotate(3 1334 698)">
+            <rect x="1270" y="688" width="128" height="22" rx="3" fill="#EDE7D4"/>
+            <text class="hand" x="1334" y="704" font-size="13" text-anchor="middle">The Performance Review</text>
+          </g>
+        </g>
+        <!-- box 3 -->
+        <g>
+          <rect x="1426" y="626" width="86" height="94" fill="#C9A23A" stroke="var(--line)" stroke-width="1.6"/>
+          <rect x="1462" y="626" width="14" height="94" fill="#1E3B2B"/>
+          <rect x="1426" y="664" width="86" height="14" fill="#1E3B2B"/>
+          <path d="M1469 626C1452 604 1438 614 1452 624M1469 626C1486 604 1500 614 1486 624" fill="none" stroke="#1E3B2B" stroke-width="5" stroke-linecap="round"/>
+          <g transform="rotate(-5 1457 700)">
+            <rect x="1398" y="690" width="118" height="22" rx="3" fill="#EDE7D4"/>
+            <text class="hand" x="1457" y="706" font-size="13" text-anchor="middle">Newspaper Department</text>
+          </g>
+        </g>
+        <g transform="rotate(-7 1168 704)">
+            <rect x="1132" y="694" width="92" height="22" rx="3" fill="#EDE7D4"/>
+            <text class="hand" x="1178" y="710" font-size="13" text-anchor="middle">The Extra Times</text>
+          </g>
+        <text class="tag-label" x="1310" y="756" text-anchor="middle">Current Projects</text>
+      </g>
+    </svg>
+  </div>
+
+  <a class="plain" href="/">Plain version</a>
+  <div class="sketch-note">Sketch: hover the TV, tapes, list and presents</div>
+
+  <script>
+    (function () {
+      var NS = 'http://www.w3.org/2000/svg';
+      var COLORS = ['#E0463A', '#49B36B', '#3D7BE0', '#F08A2C', '#F3C84B'];
+      var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function el(tag, attrs, parent) {
+        var n = document.createElementNS(NS, tag);
+        for (var k in attrs) n.setAttribute(k, attrs[k]);
+        if (parent) parent.appendChild(n);
+        return n;
+      }
+
+      // C9 bulb: socket + teardrop + glow, hanging from a point on a strand
+      var bulbCount = 0;
+      function bulb(parent, x, y, color, scale, dead) {
+        var g = el('g', { transform: 'translate(' + x + ' ' + y + ') scale(' + scale + ')' }, parent);
+        if (!dead) el('ellipse', { cx: 0, cy: 12, rx: 10, ry: 13, fill: color, opacity: .55, filter: 'url(#glow)' }, g);
+        el('rect', { x: -3, y: -1, width: 6, height: 6, rx: 1, fill: '#1A2A20' }, g);
+        el('path', { d: 'M-4.5 5C-7 9 -6.5 16 0 20C6.5 16 7 9 4.5 5Z', fill: dead ? '#55604F' : color }, g);
+        if (!dead) el('path', { d: 'M-2 8C-3 11 -2.5 14 -1 16', stroke: '#fff', 'stroke-width': 1.2, fill: 'none', opacity: .55, 'stroke-linecap': 'round' }, g);
+        bulbCount++;
+        if (!dead && !reduced && bulbCount % 7 === 3) {
+          g.classList.add('twinkle');
+          g.style.animationDelay = (bulbCount % 5) * 0.6 + 's';
+        }
+        return g;
+      }
+
+      function along(pathId, n, parent, scale, deadIndex, offset) {
+        var p = document.getElementById(pathId), len = p.getTotalLength();
+        for (var i = 0; i < n; i++) {
+          var pt = p.getPointAtLength(len * (i + .5) / n);
+          bulb(parent, pt.x, pt.y, COLORS[(i + (offset || 0)) % COLORS.length], scale, i === deadIndex);
+        }
+      }
+
+      var bulbs = document.getElementById('bulbs');
+      along('strand1', 4, bulbs, .9, -1, 0);
+      along('strand2', 6, bulbs, 1, -1, 2);
+      along('strand3', 8, bulbs, 1.05, 5, 1);   // the one dead bulb
+      along('strand4', 10, bulbs, 1.1, -1, 3);
+
+      // Palm trunk wrapped in a spiral of small lights
+      var trunk = document.getElementById('palmTrunk'), tl = trunk.getTotalLength();
+      var win = trunk.parentNode, d = '';
+      for (var i = 0; i <= 60; i++) {
+        var t = i / 60, pt = trunk.getPointAtLength(tl * t);
+        var x = pt.x + Math.sin(t * Math.PI * 14) * 6;
+        d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + pt.y.toFixed(1);
+        if (i % 2 === 0 && Math.cos(t * Math.PI * 14) > -0.2) {
+          var c = COLORS[(i / 2) % COLORS.length];
+          el('circle', { cx: x, cy: pt.y, r: 5, fill: c, opacity: .5, filter: 'url(#glow-sm)' }, win);
+          el('circle', { cx: x, cy: pt.y, r: 2, fill: c }, win);
+        }
+      }
+      document.getElementById('palmSpiral').setAttribute('d', d);
+
+      // Neighbor roof lights
+      ['roofLights1', 'roofLights2'].forEach(function (id, k) {
+        var r = document.getElementById(id), rl = r.getTotalLength(), parent = r.parentNode;
+        for (var j = 0; j < 11; j++) {
+          var q = r.getPointAtLength(rl * (j + .5) / 11), c = k ? '#F3C84B' : COLORS[j % COLORS.length];
+          el('circle', { cx: q.x, cy: q.y + 2, r: 4, fill: c, opacity: .45, filter: 'url(#glow-sm)' }, parent);
+          el('circle', { cx: q.x, cy: q.y + 2, r: 1.6, fill: c }, parent);
+        }
+      });
+
+      // Stars
+      var stars = document.getElementById('stars');
+      [[640,210],[690,236],[718,198],[790,214],[872,268],[662,292],[808,296],[860,190],[700,330],[650,392],[876,382]].forEach(function (s, i) {
+        el('circle', { cx: s[0], cy: s[1], r: i % 3 ? 1 : 1.6, opacity: i % 2 ? .6 : .9 }, stars);
+      });
+
+      // VHS tapes, handwritten labels, stacked on the floor
+      var jobs = ['Newspaper Department', 'Consulting', 'Switchyards', 'Street FC', 'Guild', 'Disney', 'Lokal Travel'];
+      var cases = ['#1A1F1B', '#E7E2D0', '#1A1F1B', '#1A1F1B', '#E7E2D0', '#1A1F1B', '#1A1F1B'];
+      var tapes = document.getElementById('tapes');
+      jobs.forEach(function (name, i) {
+        var y = 720 - (i + 1) * 28, nudge = [0, 4, -3, 2, -2, 5, -1][i];
+        var g = el('g', { transform: 'translate(' + nudge + ' 0)' }, tapes);
+        el('rect', { x: 440, y: y, width: 124, height: 26, rx: 2, fill: cases[i], stroke: '#B9C2AC', 'stroke-width': 1.2 }, g);
+        el('rect', { x: 448, y: y + 5, width: 108, height: 17, fill: '#EDE7D4' }, g);
+        el('path', { d: 'M448 ' + (y + 10) + 'H556', stroke: '#C8423A', 'stroke-width': .8 }, g);
+        var t = el('text', { x: 502, y: y + 19.5, 'text-anchor': 'middle', class: 'hand', 'font-size': name.length > 14 ? 12.5 : 14.5 }, g);
+        t.textContent = name;
+      });
+    })();
+  </script>
+</body>
+</html>
