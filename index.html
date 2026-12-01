@@ -180,19 +180,6 @@
 
     .trigger:hover { color: var(--accent); }
 
-    /* Small fact at the right of each section title (filled in by the script at the bottom) */
-    .trigger .meta {
-      margin-left: auto;
-      font-family: 'Instrument Sans', sans-serif;
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--faint);
-      font-variant-numeric: tabular-nums;
-      transition: color 0.2s ease;
-    }
-    .trigger .meta:empty { display: none; }
-    .trigger:hover .meta, .item.open .trigger .meta { color: var(--soft); }
-
     /* The + is drawn, not typed, so it can turn into a close mark */
     .plus {
       position: relative;
@@ -607,7 +594,7 @@
 
     <ul class="list">
       <li class="item" id="projects">
-        <h2><button class="trigger" type="button" aria-expanded="false" aria-controls="p-projects"><span class="plus" aria-hidden="true"></span>Current Projects<span class="meta" aria-hidden="true"></span></button></h2>
+        <h2><button class="trigger" type="button" aria-expanded="false" aria-controls="p-projects"><span class="plus" aria-hidden="true"></span>Current Projects</button></h2>
         <div class="panel" id="p-projects">
           <div class="panel-inner">
             <div class="panel-body">
@@ -633,7 +620,7 @@
       </li>
 
       <li class="item" id="work">
-        <h2><button class="trigger" type="button" aria-expanded="false" aria-controls="p-work"><span class="plus" aria-hidden="true"></span>Work<span class="meta" aria-hidden="true"></span></button></h2>
+        <h2><button class="trigger" type="button" aria-expanded="false" aria-controls="p-work"><span class="plus" aria-hidden="true"></span>Work</button></h2>
         <div class="panel" id="p-work">
           <div class="panel-inner">
             <div class="panel-body">
@@ -692,7 +679,7 @@
       </li>
 
       <li class="item" id="personal-effects">
-        <h2><button class="trigger" type="button" aria-expanded="false" aria-controls="p-personal-effects"><span class="plus" aria-hidden="true"></span>Personal Effects<span class="meta" aria-hidden="true"></span></button></h2>
+        <h2><button class="trigger" type="button" aria-expanded="false" aria-controls="p-personal-effects"><span class="plus" aria-hidden="true"></span>Personal Effects</button></h2>
         <div class="panel" id="p-personal-effects">
           <div class="panel-inner">
             <div class="panel-body">
@@ -854,17 +841,6 @@
         setOpen(item, !item.classList.contains('open'), true);
       });
     });
-
-    // ── Section title facts: project count and the span of the work history ──
-    (function() {
-      var n = document.querySelectorAll('#p-projects .roles > .role').length;
-      var pm = document.querySelector('#projects .meta');
-      if (pm && n) pm.textContent = n;
-      var years = [].map.call(document.querySelectorAll('#p-work .role-years'), function(el) { return el.textContent; });
-      var starts = years.map(function(y) { return parseInt(y, 10); }).filter(function(y) { return y > 1900; });
-      var wm = document.querySelector('#work .meta');
-      if (wm && starts.length) wm.textContent = Math.min.apply(null, starts) + '\u2013' + (years.some(function(y) { return /now/.test(y); }) ? 'now' : Math.max.apply(null, years.map(function(y) { return parseInt(y.slice(-4), 10) || 0; })));
-    })();
 
     // ── Street FC montage: short video loops, loaded only when Work opens.
     //    Only the clip on screen plays; reduced motion shows still posters. ──

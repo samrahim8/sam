@@ -68,7 +68,7 @@ Layout, CSS and JS live in `index.html`. Everything between `<!-- build:NAME -->
 
 - Palette "Racing green" (since 2026-11-30, replaced "Olive"): one palette, no dark mode, no toggle (Sam killed dark mode 2026-11-30). Ground `#1E3B2B`, ink (cream) `#EDE7D4`, soft `#D6D9C6`, faint `#84987F`, accent (wheat) `#D6C38D`. `theme-color` meta matches the ground. Text runs heavy on purpose (Sam 2026-11-30, "readable and bold"): body 500, labels 600, names 700; soft text is 8.5:1 on the ground. Tokens are the CSS variables at the top of `index.html`.
 - Fonts: Instrument Serif (headings) and Instrument Sans (body), from Google Fonts.
-- Hierarchy (Sam approved 2026-12-01): the name is the biggest thing on the page (Instrument Serif, up to 4.25rem) and sits directly on the bio with no rule between them. Section titles are Instrument Serif at 1.75rem (1.5rem on phones) and read like a table of contents, with a small faint fact on the right: the project count and the Work span ("2017–now"). A script at the bottom of `index.html` reads both from the page, so they stay right when content changes. Personal Effects has none. Contact is two matching text links.
+- Hierarchy (Sam approved 2026-12-01): the name is the biggest thing on the page (Instrument Serif, up to 4.25rem) and sits directly on the bio with no rule between them. Section titles are Instrument Serif at 1.75rem (1.5rem on phones) with nothing on the right (Sam removed the project count and "2017–now" 2026-12-01; don't re-add). Contact is two matching text links.
 - Phone first. Check 390px wide before shipping a layout change.
 - Section ids are deep-link targets: `#projects`, `#work`, `#personal-effects` (old `#arsenal` links are rewritten to `#personal-effects`).
 
