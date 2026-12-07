@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+<title>Racing green (Dec 2026) | Sam Rahim</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="I grow businesses and build things you can hold, visit, or experience.">
+  <meta property="og:title" content="Sam Rahim">
+  <meta property="og:description" content="I grow businesses and build things you can hold, visit, or experience.">
+  
+  <meta property="og:image" content="https://www.samrahim.com/og-image.png?v=3">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.samrahim.com/og-image.png?v=3">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#1E3B2B">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Racing green: deep green ground, cream ink, wheat marks. Single palette, no dark mode. */
+    :root {
+      --ground: #1E3B2B;
+      --ink: #EDE7D4;
+      --soft: #D6D9C6;
+      --faint: #84987F;
+      --accent: #D6C38D;
+      --line: rgba(237, 231, 212, 0.14);
+      --wash: rgba(214, 195, 141, 0.08);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      color-scheme: dark;
+    }
+
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scrollbar-color: var(--faint) var(--ground);
+    }
+
+    body {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 1.0625rem;
+      font-weight: 500;
+      line-height: 1.7;
+      background: var(--ground);
+      color: var(--ink);
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      caret-color: var(--accent);
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* Same fine grid texture as the current site, re-inked for the new ground */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cline x1='0' y1='3' x2='6' y2='3' stroke='%23EDE7D4' stroke-width='0.35' opacity='0.12'/%3E%3Cline x1='3' y1='0' x2='3' y2='6' stroke='%23EDE7D4' stroke-width='0.35' opacity='0.08'/%3E%3C/svg%3E");
+    }
+
+
+    body > * { position: relative; z-index: 1; }
+
+    ::selection { background: var(--accent); color: var(--ground); }
+
+    a { color: inherit; }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    /* ── PAGE ── */
+    .page {
+      flex: 1;
+      width: 100%;
+      max-width: 40rem;
+      margin: 0 auto;
+      padding-inline: 1.5rem;
+      padding-block: clamp(4.5rem, 15vh, 9.5rem) 3.5rem;
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .name {
+      font-family: 'Instrument Serif', serif;
+      font-weight: 400;
+      font-size: clamp(2.9rem, 11vw, 4.25rem);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+
+
+    .rule {
+      width: 18px;
+      height: 1px;
+      background: var(--faint);
+      margin-block: 2.4rem;
+    }
+
+    .bio {
+      margin-top: 1.6rem;
+      color: var(--soft);
+      font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
+      line-height: 1.75;
+      text-wrap: pretty;
+    }
+
+    .bio a,
+    .panel a.inline {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--faint);
+      transition: text-decoration-color 0.2s ease, color 0.2s ease;
+    }
+
+    .bio a:hover,
+    .panel a.inline:hover { text-decoration-color: var(--accent); color: var(--accent); }
+
+    .feature {
+      margin-top: 2.4rem;
+    }
+
+    .feature img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 3px;
+      background: var(--wash);
+    }
+
+    /* ── + LIST ── */
+    .list { list-style: none; }
+
+    .item h2 { font: inherit; }
+
+
+    .trigger {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      width: 100%;
+      padding-block: 0.35rem;
+      background: none;
+      border: 0;
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.75rem;
+      font-weight: 400;
+      letter-spacing: -0.005em;
+      line-height: 1.3;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .trigger:hover { color: var(--accent); }
+
+    /* The + is drawn, not typed, so it can turn into a close mark */
+    .plus {
+      position: relative;
+      width: 11px;
+      height: 11px;
+      flex: none;
+      transition: transform 0.5s var(--ease);
+    }
+
+    .plus::before,
+    .plus::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 5px;
+      width: 11px;
+      height: 1.5px;
+      background: var(--accent);
+    }
+
+    .plus::after { transform: rotate(90deg); }
+    .item.open .plus { transform: rotate(135deg); }
+
+    .panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.55s var(--ease);
+    }
+
+    .item.open .panel { grid-template-rows: 1fr; }
+
+    .panel-inner {
+      min-height: 0;
+      overflow: hidden;
+      visibility: hidden;
+      transition: visibility 0s linear 0.55s;
+    }
+
+    .item.open .panel-inner { visibility: visible; transition-delay: 0s; }
+
+    .panel-body {
+      padding: 0.6rem 0 1.9rem 1.7rem;
+      color: var(--soft);
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 0.3s ease, transform 0.5s var(--ease);
+    }
+
+    .item.open .panel-body {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.45s ease 0.08s, transform 0.6s var(--ease) 0.04s;
+    }
+
+    .panel p + p { margin-top: 0.8rem; }
+
+    .more {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.9rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .more svg { transition: transform 0.3s var(--ease); }
+    .more:hover svg { transform: translateX(3px); }
+
+    /* ── WORK ── */
+    .roles { display: grid; gap: 1.5rem; }
+
+    .role-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    .role-co {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .role-years {
+      flex: none;
+      font-size: 0.875rem;
+      color: var(--soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .role-title { font-size: 0.95rem; color: var(--soft); }
+
+    .role-desc {
+      font-size: 0.95rem;
+      margin-top: 0.3rem;
+      max-width: 34rem;
+    }
+
+    .role .more { margin-top: 0.4rem; }
+
+    .project-link {
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--faint);
+    }
+
+    .project-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+    .montage {
+      position: relative;
+      width: 150px;
+      aspect-ratio: 9 / 16;
+      max-width: 100%;
+      margin-top: 0.9rem;
+      overflow: hidden;
+      background: var(--wash);
+    }
+
+    .montage video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+
+    .montage video.active { opacity: 1; }
+
+    .edu {
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.95rem;
+    }
+
+    .edu strong { font-weight: 700; color: var(--ink); }
+
+    /* ── SIDE QUESTS ── */
+    .quests { display: grid; gap: 1.2rem; }
+
+    .quest a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .quest a:hover { color: var(--accent); }
+    .quest a svg { color: var(--accent); transition: transform 0.3s var(--ease); }
+    .quest a:hover svg { transform: translate(2px, -2px); }
+    .quest p { font-size: 0.95rem; }
+
+    /* ── ARSENAL ── */
+    .ars-intro {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem 1rem;
+    }
+
+    .audio-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 36px;
+      padding: 0.35rem 0.9rem;
+      background: none;
+      border: 1px solid var(--faint);
+      border-radius: 100px;
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .audio-toggle:hover { border-color: var(--accent); }
+    .audio-toggle.playing { background: var(--accent); border-color: var(--accent); color: var(--ground); }
+
+    .bars { display: flex; align-items: flex-end; gap: 2px; height: 11px; }
+    .bars span { width: 2.5px; height: 100%; background: currentColor; border-radius: 1px; transform-origin: bottom; transform: scaleY(0.45); }
+    .audio-toggle.playing .bars span { animation: bar 0.8s ease-in-out infinite; }
+    .audio-toggle.playing .bars span:nth-child(2) { animation-delay: 0.2s; }
+    .audio-toggle.playing .bars span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes bar {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+
+    .ars-grid {
+      display: grid;
+      grid-template-columns: 1fr 12rem;
+      gap: 2rem;
+      margin-top: 1.4rem;
+    }
+
+    .ars-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    .pl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pl th {
+      font-weight: 600;
+      font-size: 0.78rem;
+      color: var(--soft);
+      text-align: right;
+      padding: 0 0 0.35rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .pl td {
+      text-align: right;
+      padding: 0.32rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .pl th:nth-child(1), .pl td:nth-child(1) { text-align: left; width: 1.8rem; }
+    .pl th:nth-child(2), .pl td:nth-child(2) { text-align: left; }
+    .pl th:nth-child(n+3), .pl td:nth-child(n+3) { width: 2.4rem; }
+
+    .pl tr.arsenal td { color: var(--accent); font-weight: 700; }
+    .pl tr.clickable { cursor: pointer; }
+    .pl tr.clickable:hover td { background: var(--wash); }
+
+    .crown { width: 13px; height: 10px; margin-left: 0.3rem; fill: currentColor; vertical-align: -1px; }
+
+    .table-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 0.6rem;
+      font-size: 0.8rem;
+    }
+
+    .text-btn {
+      background: none;
+      border: 0;
+      padding: 0.3rem 0;
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    .text-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    .comp { padding: 0.35rem 0; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
+    .comp strong { display: block; font-weight: 700; color: var(--ink); }
+    .ars-side > div + div { margin-top: 1.4rem; }
+    .next-teams { font-weight: 700; color: var(--ink); font-size: 0.95rem; }
+    .next-info { font-size: 0.875rem; }
+    .loading { font-size: 0.875rem; color: var(--soft); }
+
+    .video-dialog {
+      margin: auto;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      max-width: min(92vw, 480px);
+    }
+
+    .video-dialog::backdrop { background: rgba(14, 15, 9, 0.88); }
+    .video-dialog video { display: block; max-width: 100%; max-height: 84vh; }
+
+    .video-close {
+      display: block;
+      margin: 0.75rem auto 0;
+      background: none;
+      border: 1px solid rgba(231, 230, 214, 0.4);
+      color: #E7E6D6;
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.45rem 1.1rem;
+      cursor: pointer;
+    }
+
+    /* ── UPDATES ── */
+
+    /* ── LINKS ── */
+    .links { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
+
+    .links a {
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--faint);
+      transition: color 0.2s ease, text-decoration-color 0.2s ease;
+    }
+
+    .links a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+    .updated { margin-top: 1rem; font-size: 0.8rem; color: var(--faint); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+    /* ── FOOTER LINE ART: Southern California, the Belize dig, Orlando ── */
+    .art {
+      width: 100%;
+      color: var(--faint);
+      line-height: 0;
+    }
+
+    .art svg {
+      display: block;
+      width: 100%;
+      height: clamp(120px, 12vw, 180px);
+    }
+
+    .art svg * { vector-effect: non-scaling-stroke; }
+
+    @media (max-width: 640px) {
+      body { font-size: 1.0625rem; }
+      .page { padding-inline: 1.25rem; }
+      .rule { margin-block: 2rem; }
+      .trigger { font-size: 1.5rem; padding-block: 0.4rem; }
+      .panel-body { padding-left: 1.6rem; }
+      .ars-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .ars-side { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+      .ars-side > div + div { margin-top: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .panel, .panel-body, .plus, .montage video { transition: none !important; }
+      .audio-toggle.playing .bars span { animation: none; }
+    }
+
+    /* Personal Effects collection */
+    #personal-effects .panel-body {padding-left:0;padding-top:1.5rem;}
+    .collection-row {display:grid;grid-template-columns:8rem minmax(0,1fr);gap:1.5rem;padding-block:2rem;border-bottom:1px solid var(--line);}
+    .collection-row:last-child {border-bottom:0;padding-bottom:0;}
+    .collection-row h3 {font:600 .85rem/1.55 'Instrument Sans',sans-serif;color:var(--accent);padding-top:.25rem;}
+    .collection-row h4 {font:400 1.65rem/1.2 'Instrument Serif',serif;color:var(--ink);margin-bottom:.55rem;}
+    .entry-meta {display:block;font-size:.8125rem;color:var(--soft);line-height:1.6;}
+    .football-collection .ars-intro {margin-top:.75rem;gap:1rem;}
+    .football-collection .ars-intro p {font-size:.95rem;}
+    .fixture-preview {padding-block:1.2rem;margin-top:.75rem;border-top:1px solid var(--line);}
+    .fixture-preview .entry-meta {margin-bottom:.35rem;}
+    .football-details {border-top:1px solid var(--line);}
+    .football-details summary {min-height:44px;padding-block:.7rem;font-size:.85rem;color:var(--accent);cursor:pointer;}
+    .football-details summary:focus-visible {outline:2px solid var(--accent);outline-offset:3px;}
+    .football-detail-body {padding-block:.75rem;}
+    .football-detail-body .table-wrap {margin-top:1rem;}
+    .collection-competitions {margin-top:1.5rem;}
+    .football-collection .table-foot {flex-wrap:wrap;}
+    @media(max-width:520px){.collection-row{grid-template-columns:1fr;gap:1rem;padding-block:1.65rem;}.collection-row h3 br{display:none}.collection-row h4{font-size:1.55rem}.football-collection .pl{font-size:.8rem;}}
+      .creator-list {list-style:none;margin:0;padding:0;}
+    .creator-list a {display:flex;align-items:center;min-height:44px;padding-block:.35rem;font:400 1.5rem/1.3 'Instrument Serif',serif;color:var(--ink);text-decoration:none;}
+    .creator-list a:hover {color:var(--accent);text-decoration:underline;text-underline-offset:4px;}
+      .collection-intro {font-size:.95rem;line-height:1.65;color:var(--soft);margin-bottom:.5rem;}
+      .current-list {list-style:none;margin:0;padding:0;font-size:.95rem;line-height:1.65;color:var(--ink);}
+    .current-list li + li {margin-top:.8rem;}
+    .current-list.numbered li {display:grid;grid-template-columns:1.5rem minmax(0,1fr);}
+    .current-list .n {color:var(--accent);font-variant-numeric:tabular-nums;}
+    .list-note {grid-column:2;margin-top:1rem;font-size:.85rem;line-height:1.6;color:var(--soft);}
+    @media(max-width:520px){.list-note{grid-column:1;}}
+  </style>
+  <link rel="stylesheet" href="/assets/printing-press.css">
+  <script>
+    // Holiday layer: on from Dec 1 to Jan 6. Preview with ?holiday=on, hide with ?holiday=off.
+    (function () {
+      var d = new Date(), m = d.getMonth(), on = m === 11 || (m === 0 && d.getDate() <= 6);
+      var q = location.search.match(/[?&]holiday=(on|off)/);
+      if (q) on = q[1] === 'on';
+      if (on) document.documentElement.classList.add('holiday');
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/holiday.css">
+  <script defer src="/assets/holiday.js"></script>
+  <script defer src="/assets/printing-press.js"></script>
+</head>
+<body>
+
+  <main class="page">
+    <header class="top">
+      <h1 class="name">Sam Rahim</h1>
+    </header>
+
+    
+<p class="bio">I grow businesses and build things you can hold, visit, or experience. For the last decade I ran operations and growth at startups like <a href="https://instagram.com/streetfc" target="_blank" rel="noopener">Street FC</a>, <a href="https://instagram.com/switchyards" target="_blank" rel="noopener">Switchyards</a> and <a href="https://guild.com" target="_blank" rel="noopener">Guild</a>.</p>
+    
+    
+    
+    
+
+    <div class="rule" role="presentation"></div>
+
+    <ul class="list">
+      <li class="item" id="projects">
+        <h2><button class="trigger" type="button" aria-expanded="false" aria-controls="p-projects"><span class="plus" aria-hidden="true"></span>Current Projects</button></h2>
+        <div class="panel" id="p-projects">
+          <div class="panel-inner">
+            <div class="panel-body">
+              
+              <div class="roles">
+                <div class="role">
+                  <a class="project-link" href="https://playextratimes.com" target="_blank" rel="noopener">The Extra Times</a>
+                  <p class="role-desc">A newspaper of football games, puzzles and challenges.</p>
+                </div>
+                <div class="role">
+                  <a class="project-link" href="https://playperformancereview.com" target="_blank" rel="noopener">The Performance Review</a>
+                  <p class="role-desc">A monthly newspaper of business games and puzzles.</p>
+                </div>
+                <div class="role">
+                  <a class="project-link" href="https://newspaperdepartment.com" target="_blank" rel="noopener">Newspaper Department</a>
+                  <p class="role-desc">Newspapers people play, made for brands.</p>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="item" id="work">
+        <h2><button class="trigger" type="button" aria-expanded="false" aria-controls="p-work"><span class="plus" aria-hidden="true"></span>Work</button></h2>
+        <div class="panel" id="p-work">
+          <div class="panel-inner">
+            <div class="panel-body">
+              
+              <div class="roles">
+                <div class="role">
+                  <div class="role-head"><span class="role-co">Newspaper Department</span><span class="role-years">2026–now</span></div>
+                  <p class="role-title">Founder</p>
+                  <p class="role-desc">I publish game newspapers and make them for brands.</p>
+                  <a class="more" href="https://newspaperdepartment.com" target="_blank" rel="noopener">See the papers <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+                <div class="role">
+                  <div class="role-head"><span class="role-co">Consulting</span><span class="role-years">2026–now</span></div>
+                  <p class="role-title">Independent Consultant</p>
+                  <p class="role-desc">I work with founders&nbsp;+&nbsp;operators on whatever is standing between them and more revenue.</p>
+                  <a class="more" href="https://provisions.work" target="_blank" rel="noopener">See the work <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+                <div class="role">
+                  <div class="role-head"><span class="role-co">Switchyards</span><span class="role-years">2025</span></div>
+                  <p class="role-title">Go To Market&nbsp;+&nbsp;Special Projects</p>
+                  <p class="role-desc">Ran our influencer and creator program, field marketing, and growth projects. Opened and sold out 8 clubs.</p>
+                </div>
+                <div class="role">
+                  <div class="role-head"><span class="role-co">Street FC</span><span class="role-years">2021–2025</span></div>
+                  <p class="role-title">Head of Operations</p>
+                  <p class="role-desc">Venture-backed global football brand. Grew it to millions in revenue, with Nike, Adidas, and EA Sports as partners. Fundamentally changed the way soccer looks in the United States.</p>
+                  <div class="montage" id="montage">
+                    <video data-src="video/streetfc-secreto.mp4" data-poster="video/streetfc-secreto.webp" aria-label="Secreto Maximus" muted loop playsinline preload="none" class="active"></video>
+                    <video data-src="video/streetfc-miami.mp4" data-poster="video/streetfc-miami.webp" aria-label="Area Futbol 305 Miami" muted loop playsinline preload="none"></video>
+                    <video data-src="video/streetfc-rbl-drop.mp4" data-poster="video/streetfc-rbl-drop.webp" aria-label="Red Bull Leipzig kit drop" muted loop playsinline preload="none"></video>
+                    <video data-src="video/streetfc-philly.mp4" data-poster="video/streetfc-philly.webp" aria-label="EA FC Philadelphia" muted loop playsinline preload="none"></video>
+                    <video data-src="video/streetfc-rbl-kit.mp4" data-poster="video/streetfc-rbl-kit.webp" aria-label="RBL kit drop" muted loop playsinline preload="none"></video>
+                  </div>
+                </div>
+                <div class="role">
+                  <div class="role-head"><span class="role-co">Guild Education</span><span class="role-years">2021–2022</span></div>
+                  <p class="role-title">Associate, Product Operations</p>
+                  <p class="role-desc">Guild helps working adults access free education. On the product team, I shipped work on our data exchange product and ran internal product operations.</p>
+                </div>
+                <div class="role">
+                  <div class="role-head"><span class="role-co">The Walt Disney Company</span><span class="role-years">2019–2021</span></div>
+                  <p class="role-title">Operations Manager</p>
+                  <p class="role-desc">Built and ran luxury group travel experiences around the world. Started as an intern and earned a full-time role. Also where I met my wife.</p>
+                </div>
+                <div class="role">
+                  <div class="role-head"><span class="role-co">Lokal Travel</span><span class="role-years">2017–2019</span></div>
+                  <p class="role-title">The Generalist Intern</p>
+                  <p class="role-desc">Lokal Travel helps travelers find locally-run tour operators, keeping tourism dollars in the destination. I took on whatever needed doing.</p>
+                </div>
+              </div>
+              <p class="edu"><strong>Education</strong> &nbsp;University of California, Irvine</p>
+              
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="item" id="personal-effects">
+        <h2><button class="trigger" type="button" aria-expanded="false" aria-controls="p-personal-effects"><span class="plus" aria-hidden="true"></span>Personal Effects</button></h2>
+        <div class="panel" id="p-personal-effects">
+          <div class="panel-inner">
+            <div class="panel-body">
+              
+              <p class="collection-intro">What I’m doing now and a few things I like.</p>
+              <section class="collection-row" aria-labelledby="currently-heading">
+                <h3 id="currently-heading">Currently</h3>
+                <ol class="current-list numbered">
+                  <li><span class="n" aria-hidden="true">1</span>Building a rhythm with a newborn.</li>
+                </ol>
+              </section>
+              <section class="collection-row" aria-labelledby="next-heading">
+                <h3 id="next-heading">Next on the list</h3>
+                <ol class="current-list numbered" start="2">
+                  <li><span class="n" aria-hidden="true">2</span>Turning the patio into a great outdoor space.</li>
+                  <li><span class="n" aria-hidden="true">3</span>Perfecting a thin, chewy homemade tortilla for breakfast burritos.</li>
+                </ol>
+                <p class="list-note">#1 decides if I get to either.</p>
+              </section>
+              <section class="collection-row" aria-labelledby="businesses-heading">
+                <h3 id="businesses-heading">Businesses &amp; Products</h3>
+                <ul class="creator-list">
+                  <li><a href="https://www.newspaperclub.com/" target="_blank" rel="noopener">Newspaper Club</a></li>
+                  <li><a href="https://ugmonk.com/products/discbound-analog" target="_blank" rel="noopener">Ugmonk Discbound Analog</a></li>
+                  <li><a href="https://us.mustardmade.com/collections/mustard-made-lockers" target="_blank" rel="noopener">Mustard Made</a></li>
+                </ul>
+              </section>
+              <section class="collection-row" aria-labelledby="reading-heading">
+                <h3 id="reading-heading">Watching</h3>
+                <ul class="creator-list">
+                  <li><a href="https://www.youtube.com/@JoshuaWeissman" target="_blank" rel="noopener">Joshua Weissman</a></li>
+                  <li><a href="https://www.youtube.com/@marcusmilione1" target="_blank" rel="noopener">Marcus Milione</a></li>
+                  <li><a href="https://www.youtube.com/@orenmeetsworld" target="_blank" rel="noopener">Orenmeetsworld</a></li>
+                </ul>
+              </section>
+              
+              <section class="collection-row" aria-labelledby="football-heading">
+                <h3 id="football-heading">Arsenal</h3>
+                <div class="collection-entries football-collection">
+                  <h4>North London Forever</h4>
+              <div class="ars-intro">
+                <p>Arsenal since '95. </p>
+                <button class="audio-toggle" id="audioToggle" type="button" onclick="toggleAudio()">
+                  <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="audio-text">Play</span>
+                </button>
+              </div>
+              <audio id="arsenalAudio" preload="none" src="arsenal-audio.mp3"></audio>
+                  <div class="fixture-preview">
+                    <p class="entry-meta">Next match</p>
+                    <div id="arsenalNextMatch"><p class="loading">Loading the next match</p></div>
+                  </div>
+                  <details class="football-details">
+                    <summary>Table &amp; competitions</summary>
+                    <div class="football-detail-body">
+                      <p class="ars-label" id="plHeading">Premier League</p>
+                      <p id="arsenalSeasonNote" class="entry-meta">Live table below.</p>
+                      <div class="table-wrap">                    <table class="pl">
+                      <thead><tr><th>#</th><th>Club</th><th>GP</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr></thead>
+                      <tbody id="plBody"><tr><td colspan="7" class="loading">Loading the table</td></tr></tbody>
+                    </table></div>
+                  <div class="table-foot">
+                    <button class="text-btn" id="tableToggle" type="button" onclick="toggleTable()">Full table</button>
+                    <span id="arsenalUpdated"></span>
+                  </div>
+                      <div class="collection-competitions"><p class="ars-label" id="compHeading">Competitions</p><div id="arsenalCompetitions"><p class="loading">Loading</p></div></div>
+                    </div>
+                  </details>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </li>
+
+    </ul>
+
+    <div class="rule" role="presentation"></div>
+
+    
+<nav class="links" aria-label="Contact">
+      <a href="mailto:sam@samrahim.com">sam@samrahim.com</a>
+      <a href="https://www.linkedin.com/in/sam-rahim/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+    
+    
+    <p class="updated">Updated <time datetime="2026-12-01">December 1, 2026</time></p>
+    
+  </main>
+
+  <footer class="printing-press" aria-label="Animated printing press">
+    <svg class="press-drawing" viewBox="0 0 720 330" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="press-title">
+      <title id="press-title">Continuous printed paper descends through a roller and feeds to the right</title>
+      <defs>
+        <pattern id="printed-pages" width="90" height="112" patternUnits="userSpaceOnUse">
+          <rect width="90" height="112" fill="var(--ground)" stroke="none"/>
+          <path d="M5 7H85M5 105H85" stroke="var(--faint)" stroke-width=".5"/>
+          <text x="8" y="24" fill="currentColor" stroke="none" font-family="Instrument Serif,serif" font-size="16">Sam Rahim</text>
+          <rect x="8" y="33" width="42" height="42" fill="var(--accent)" fill-opacity=".12" stroke="none"/>
+          <path d="M12 65L22 46L32 57L42 40M12 70H46" stroke-width="1"/>
+          <path d="M57 35H81M57 40H79M57 45H81M57 50H75M57 60H81M57 65H79M57 70H81M8 83H48M8 88H46M8 93H48M57 83H81M57 88H78M57 93H81" stroke-width=".7"/>
+        </pattern>
+        <clipPath id="press-in"><rect width="90" height="254"/></clipPath>
+        <clipPath id="press-out"><rect width="90" height="280"/></clipPath>
+      </defs>
+      <!-- Frame behind the paper, open to keep the feed path legible. -->
+      <g stroke="var(--faint)">
+        <path d="M225 160L610 96L654 115L267 182Z" fill="var(--wash)"/>
+        <path d="M233 162V280L245 285V166M610 98V251L623 256V101M268 181V304L281 309V179"/>
+        <path d="M245 260L610 201M281 287L623 231M245 282L281 304M613 253L641 265"/>
+        <path d="M190 311H665" opacity=".5"/>
+      </g>
+      <!-- Both planes share the same paper coordinate system at the bend. -->
+      <g transform="matrix(1 .388 1 -.2 275.1 218.12)">
+        <g clip-path="url(#press-out)"><rect width="90" height="280" fill="var(--ground)" stroke="none"/><g class="press-ribbon-out"><rect y="-336" width="90" height="896" fill="url(#printed-pages)" stroke="none"/></g></g>
+        <path d="M0 0V280M90 0V280" stroke-width=".8"/>
+      </g>
+      <!-- Rear web travels downward into the turning roller. -->
+      <g transform="matrix(1 .388 .65 .78 110 20)">
+        <g clip-path="url(#press-in)"><rect width="90" height="254" fill="var(--ground)" stroke="none"/><g class="press-ribbon-in"><rect y="-336" width="90" height="896" fill="url(#printed-pages)" stroke="none"/></g></g>
+        <path d="M0 0V254M90 0V254" stroke-width=".8"/>
+      </g>
+      <!-- Dark cylinders occlude the paper at each change in direction. -->
+      <path d="M257 223L366 265Q374 266 377 259Q379 252 372 249L263 207Q255 205 253 212Q250 220 257 223Z" fill="var(--accent)"/>
+      <path d="M258 210L369 253" stroke="var(--ground)" opacity=".45"/>
+      <ellipse cx="372" cy="258" rx="6" ry="8" fill="var(--ground)"/>
+      <g class="press-wheel"><path d="M369 256L375 260M370 261L374 255" stroke-width="1"/></g>
+      <path d="M375 259L392 266M251 214L236 208" stroke-width="3"/>
+      <path d="M546 166L650 207Q657 209 660 202Q662 195 655 192L551 151Q544 149 542 156Q540 163 546 166Z" fill="var(--accent)"/>
+      <path d="M548 154L652 195" stroke="var(--ground)" opacity=".45"/>
+      <ellipse cx="655" cy="200" rx="5" ry="7" fill="var(--ground)"/>
+      <path d="M659 202L672 207M392 266V303M672 207V259M383 304H405M663 260H685"/>
+    </svg>
+    <button class="press-toggle" type="button" aria-label="Pause printing press" aria-pressed="false" hidden><span class="press-control-icon" aria-hidden="true"></span><span class="press-control-label">Pause press</span></button>
+  </footer>
+
+  <dialog class="video-dialog" id="arsVideo">
+    <video id="arsVideoEl" playsinline controls preload="none" data-src="ArsenalVideo_SamRahim.mp4"></video>
+    <button class="video-close" type="button" onclick="closeVideo()">Close</button>
+  </dialog>
+
+  <script>
+    // ── + list ──
+    var openers = {};
+    function setOpen(item, open, updateHash) {
+      item.classList.toggle('open', open);
+      item.querySelector('.trigger').setAttribute('aria-expanded', String(open));
+      if (open && openers[item.id]) { openers[item.id](); openers[item.id] = null; }
+      if (item.id === 'work') runMontage(open);
+      if (item.id === 'personal-effects' && !open) stopAudio();
+      if (updateHash) {
+        if (open) history.replaceState(null, '', '#' + item.id);
+        else if (location.hash === '#' + item.id) history.replaceState(null, '', location.pathname);
+      }
+    }
+
+    document.querySelectorAll('.item').forEach(function(item) {
+      item.querySelector('.trigger').addEventListener('click', function() {
+        setOpen(item, !item.classList.contains('open'), true);
+      });
+    });
+
+    // ── Street FC montage: short video loops, loaded only when Work opens.
+    //    Only the clip on screen plays; reduced motion shows still posters. ──
+    var montageTimer = null;
+    var stillMontage = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    openers.work = function() {
+      document.querySelectorAll('#montage video').forEach(function(v) {
+        v.poster = v.dataset.poster;
+        v.preload = 'auto';
+        v.src = v.dataset.src;
+      });
+    };
+    function playClip(v) {
+      if (stillMontage) return;
+      var p = v.play();
+      if (p && p.catch) p.catch(function() {});
+    }
+    function runMontage(on) {
+      clearInterval(montageTimer);
+      var clips = document.querySelectorAll('#montage video');
+      if (!clips.length) return;
+      if (!on) { clips.forEach(function(v) { v.pause(); }); return; }
+      var i = 0;
+      clips.forEach(function(v, j) { if (v.classList.contains('active')) i = j; });
+      playClip(clips[i]);
+      montageTimer = setInterval(function() {
+        var prev = clips[i];
+        prev.classList.remove('active');
+        i = (i + 1) % clips.length;
+        clips[i].currentTime = 0;
+        playClip(clips[i]);
+        clips[i].classList.add('active');
+        setTimeout(function() { prev.pause(); }, 950);
+      }, 4000);
+    }
+
+    // ── Arsenal: live ESPN data, fetched the first time the section opens ──
+    var CROWN = '<svg class="crown" viewBox="0 0 16 12" aria-label="Top of the table"><path d="M1 11L2 3l3.5 3L8 1l2.5 5L14 3l1 8z"/></svg>';
+    var allRows = [];
+    var standingsPromise = null;
+
+    function stat(entry, name) {
+      var s = entry.stats.find(function(x) { return x.name === name; });
+      return s ? s.value : 0;
+    }
+
+    // If the new season hasn't kicked off (no games played), fall back to
+    // last season's final table.
+    function getStandings() {
+      if (standingsPromise) return standingsPromise;
+      var base = 'https://site.api.espn.com/apis/v2/sports/soccer/eng.1/standings';
+      standingsPromise = (async function() {
+        var data = await (await fetch(base)).json();
+        var entries = data.children[0].standings.entries;
+        var totalGP = entries.reduce(function(sum, e) { return sum + stat(e, 'gamesPlayed'); }, 0);
+        var curYear = (data.season && data.season.year) || new Date().getFullYear();
+        var preseason = false, seasonLabel = '';
+        if (totalGP === 0) {
+          preseason = true;
+          var prev = curYear - 1;
+          seasonLabel = prev + '–' + String(prev + 1).slice(2);
+          data = await (await fetch(base + '?season=' + prev)).json();
+          entries = data.children[0].standings.entries;
+        }
+        entries.sort(function(a, b) { return stat(b, 'points') - stat(a, 'points'); });
+        return { entries: entries, preseason: preseason, seasonLabel: seasonLabel, curYear: curYear };
+      })();
+      return standingsPromise;
+    }
+
+    async function loadTable() {
+      try {
+        var st = await getStandings();
+        document.getElementById('plHeading').textContent = st.preseason ? ('Final table, ' + st.seasonLabel) : 'Premier League';
+        document.getElementById('arsenalSeasonNote').textContent = st.preseason ? ('Premier League champions, ' + st.seasonLabel + '.') : 'Live table below.';
+        allRows = st.entries.map(function(e, i) {
+          var name = e.team.shortDisplayName || e.team.displayName;
+          var isArsenal = e.team.displayName === 'Arsenal';
+          var top = isArsenal && i === 0;
+          var spurs = e.team.displayName.includes('Tottenham') ? ' <span title="Lol">&#128465;</span>' : '';
+          var cls = isArsenal ? (top ? 'arsenal clickable' : 'arsenal') : '';
+          var click = top ? ' onclick="openVideo()" title="Play"' : '';
+          return '<tr class="' + cls + '"' + click + '><td>' + (i + 1) + '</td><td>' + name + (top ? CROWN : '') + spurs + '</td><td>' + stat(e, 'gamesPlayed') + '</td><td>' + stat(e, 'wins') + '</td><td>' + stat(e, 'ties') + '</td><td>' + stat(e, 'losses') + '</td><td>' + stat(e, 'points') + '</td></tr>';
+        });
+        renderTable(false);
+        var now = new Date();
+        document.getElementById('arsenalUpdated').textContent = 'Updated ' + now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+      } catch (err) {
+        document.getElementById('plBody').innerHTML = '<tr><td colspan="7" class="loading">Couldn\'t load the table. Try again later.</td></tr>';
+      }
+    }
+
+    function renderTable(all) {
+      document.getElementById('plBody').innerHTML = (all ? allRows : allRows.slice(0, 10)).join('');
+      document.getElementById('tableToggle').textContent = all ? 'Top 10' : 'Full table';
+    }
+
+    function toggleTable() {
+      var btn = document.getElementById('tableToggle');
+      renderTable(btn.textContent === 'Full table');
+    }
+
+    var arsenalLeagues = [
+      ['eng.1', 'Premier League'],
+      ['uefa.champions', 'Champions League'],
+      ['eng.fa', 'FA Cup'],
+      ['eng.league_cup', 'Carabao Cup'],
+      ['eng.charity', 'Community Shield']
+    ];
+    var fixtureRequests = {};
+    function getFixtures(league) {
+      if (fixtureRequests[league]) return fixtureRequests[league];
+      fixtureRequests[league] = (async function() {
+        var controller = new AbortController();
+        var timeout = setTimeout(function() { controller.abort(); }, 8000);
+        try {
+          var response = await fetch('/api/arsenal-fixtures?league=' + encodeURIComponent(league), { signal: controller.signal });
+          if (!response.ok) throw new Error('Fixture request failed');
+          var data = await response.json();
+          if (!Array.isArray(data.events)) throw new Error('Invalid fixture response');
+          return data.events;
+        } catch (err) {
+          delete fixtureRequests[league];
+          return null;
+        } finally {
+          clearTimeout(timeout);
+        }
+      })();
+      return fixtureRequests[league];
+    }
+
+    function upcomingFixtures(events) {
+      return (events || []).filter(function(event) {
+        var comp = event && event.competitions && event.competitions[0];
+        var teams = comp && comp.competitors;
+        return new Date(event && event.date).getTime() > Date.now() && comp && !(comp.status && comp.status.type && comp.status.type.completed) &&
+          Array.isArray(teams) && teams.some(function(c) { return c.team && String(c.team.id) === '359'; }) &&
+          teams.some(function(c) { return c.homeAway === 'home' && c.team; }) &&
+          teams.some(function(c) { return c.homeAway === 'away' && c.team; });
+      }).sort(function(a, b) { return new Date(a.date) - new Date(b.date); });
+    }
+
+    async function loadCompetitions() {
+      var box = document.getElementById('arsenalCompetitions');
+      var results = await Promise.all(arsenalLeagues.map(function(league) { return getFixtures(league[0]); }));
+      box.replaceChildren();
+      document.getElementById('compHeading').textContent = 'Competitions';
+      arsenalLeagues.forEach(function(league, i) {
+        var events = results[i];
+        var next = upcomingFixtures(events)[0];
+        // The Shield is only relevant here when Arsenal have an upcoming fixture.
+        if (league[0] === 'eng.charity' && !next) return;
+        var row = document.createElement('div');
+        row.className = 'comp';
+        var title = document.createElement('strong');
+        title.textContent = league[1];
+        row.appendChild(title);
+        var detail = events === null ? 'Temporarily unavailable' : 'No upcoming fixture listed';
+        if (next) {
+          var teams = next.competitions[0].competitors;
+          var arsenal = teams.find(function(c) { return String(c.team.id) === '359'; });
+          var opponent = teams.find(function(c) { return String(c.team.id) !== '359'; }).team;
+          var parts = [];
+          if (league[0] !== 'eng.1' && next.seasonType && next.seasonType.name) parts.push(next.seasonType.name);
+          parts.push((opponent.shortDisplayName || opponent.displayName) + (arsenal.homeAway === 'home' ? ' (H)' : ' (A)'));
+          parts.push(new Date(next.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
+          detail = parts.join(' · ');
+        }
+        row.appendChild(document.createTextNode(detail));
+        box.appendChild(row);
+      });
+      if (results.some(function(events, i) { return events === null && arsenalLeagues[i][0] !== 'eng.charity'; })) {
+        var retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'text-btn';
+        retry.textContent = 'Retry competitions';
+        retry.addEventListener('click', loadCompetitions);
+        box.appendChild(retry);
+      }
+    }
+
+    async function loadNextMatch() {
+      var box = document.getElementById('arsenalNextMatch');
+      box.textContent = 'Loading the next match';
+      var results = await Promise.all(arsenalLeagues.map(function(league) { return getFixtures(league[0]); }));
+      var incomplete = results.some(function(events) { return events === null; });
+      var fixtures = upcomingFixtures(results.flatMap(function(events) { return events || []; }));
+      box.replaceChildren();
+      function line(text, className) {
+        var p = document.createElement('p');
+        p.className = className;
+        p.textContent = text;
+        box.appendChild(p);
+      }
+      if (fixtures.length) {
+        var next = fixtures[0];
+        var comp = next.competitions[0];
+        var home = comp.competitors.find(function(c) { return c.homeAway === 'home'; }).team;
+        var away = comp.competitors.find(function(c) { return c.homeAway === 'away'; }).team;
+        var date = new Date(next.date);
+        line((home.shortDisplayName || home.displayName) + ' v ' + (away.shortDisplayName || away.displayName), 'next-teams');
+        var time = next.timeValid === false || comp.timeValid === false ? 'Kickoff time TBC' : date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+        line(date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + ', ' + time, 'next-info');
+        if (incomplete) line('Next listed match. Some competitions could not be checked.', 'next-info');
+      } else {
+        line(incomplete ? 'Fixtures are temporarily unavailable.' : 'No upcoming fixtures listed in the feed.', 'next-info');
+      }
+      if (incomplete) {
+        var retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'text-btn';
+        retry.textContent = 'Retry';
+        retry.addEventListener('click', loadNextMatch);
+        box.appendChild(retry);
+      }
+      var link = document.createElement('a');
+      link.href = 'https://www.arsenal.com/fixtures';
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.className = 'more';
+      link.textContent = 'All Arsenal fixtures';
+      box.appendChild(link);
+    }
+
+    openers['personal-effects'] = function() { loadTable(); loadCompetitions(); loadNextMatch(); };
+
+    function toggleAudio() {
+      var audio = document.getElementById('arsenalAudio');
+      var btn = document.getElementById('audioToggle');
+      if (audio.paused) {
+        audio.play();
+        btn.classList.add('playing');
+        btn.querySelector('.audio-text').textContent = 'Pause';
+      } else {
+        stopAudio(true);
+      }
+    }
+
+    function stopAudio(keepPosition) {
+      var audio = document.getElementById('arsenalAudio');
+      var btn = document.getElementById('audioToggle');
+      audio.pause();
+      if (!keepPosition) audio.currentTime = 0;
+      btn.classList.remove('playing');
+      btn.querySelector('.audio-text').textContent = 'Play';
+    }
+
+    document.getElementById('arsenalAudio').addEventListener('ended', function() { stopAudio(); });
+
+    function openVideo() {
+      var dlg = document.getElementById('arsVideo');
+      var v = document.getElementById('arsVideoEl');
+      if (!v.src) v.src = v.dataset.src;
+      stopAudio();
+      dlg.showModal();
+      v.play().catch(function() {});
+    }
+
+    function closeVideo() {
+      var v = document.getElementById('arsVideoEl');
+      v.pause();
+      document.getElementById('arsVideo').close();
+    }
+
+    document.getElementById('arsVideo').addEventListener('click', function(e) {
+      if (e.target === this) closeVideo();
+    });
+    document.getElementById('arsVideo').addEventListener('close', function() {
+      document.getElementById('arsVideoEl').pause();
+    });
+
+    // Open a section straight from the URL, e.g. samrahim.com/#personal-effects
+    // (old #arsenal links still land on it)
+    if (location.hash === '#arsenal') history.replaceState(null, '', '#personal-effects');
+    if (location.hash) {
+      var target = document.getElementById(location.hash.slice(1));
+      if (target && target.classList.contains('item')) setOpen(target, true, false);
+    }
+  </script>
+
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
