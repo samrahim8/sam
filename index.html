@@ -805,6 +805,9 @@
     }
 
     .tv-osd.show { opacity: 1; }
+    .tv-osd .vol-bar { display: inline-flex; gap: 0.12em; margin-left: 0.35em; vertical-align: -0.05em; }
+    .tv-osd .vol-bar i { width: 0.28em; height: 0.8em; background: currentColor; box-shadow: 0 0 8px rgba(120, 255, 130, 0.9); opacity: 0.22; }
+    .tv-osd .vol-bar i.on { opacity: 1; }
 
     .tv-glass {
       pointer-events: none;
@@ -831,16 +834,53 @@
     .tv-controls {
       display: grid;
       grid-template-rows: auto auto 1fr;
-      gap: 7%;
-      padding: 10% 11%;
+      gap: 6%;
+      padding: 9% 9%;
       border-radius: 8px;
       background: linear-gradient(180deg, #27221B, #14110D);
       box-shadow: inset 0 0 0 1px #3D352B, inset 0 4px 10px rgba(0, 0, 0, 0.7);
     }
 
+    .tv-group { display: grid; justify-items: center; gap: 6px; }
+
+    .tv-steps {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 4px;
+    }
+
+    .tv-label {
+      font: 800 clamp(0.6rem, 0.95vw, 0.78rem)/1 'Nunito Sans', sans-serif;
+      letter-spacing: 0.04em;
+      color: #E9E1C9;
+      white-space: nowrap;
+    }
+
+    .tv-step {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: clamp(22px, 2.3vw, 30px);
+      aspect-ratio: 1;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      cursor: pointer;
+      background: radial-gradient(circle at 35% 30%, #FFFFFF, #CFCAC0 45%, #8D877C 100%);
+      box-shadow: 0 2px 0 #0B0907, 0 0 0 1px #2C2822, inset 0 -2px 3px rgba(0, 0, 0, 0.25);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+
+    .tv-step svg { width: 62%; height: 62%; fill: none; stroke: #2C2822; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .tv-step:hover { filter: brightness(1.08); }
+    .tv-step:active { transform: translateY(2px); box-shadow: 0 0 0 #0B0907, 0 0 0 1px #2C2822, inset 0 -1px 2px rgba(0, 0, 0, 0.25); }
+    .tv-step:focus-visible { outline: 2px solid var(--butter); outline-offset: 2px; }
+
     .tv-knob {
       display: block;
-      width: 100%;
+      width: 84%;
       aspect-ratio: 1;
       padding: 0;
       border: 0;
@@ -865,7 +905,12 @@
     @media (max-width: 560px) {
       .tv-face { grid-template-columns: minmax(0, 1fr) 22%; }
       .tv-dial-numbers { display: none; }
-      .tv-controls { grid-template-rows: auto auto; align-content: center; padding: 10% 10%; gap: 14%; }
+      .tv-controls { grid-template-rows: auto auto; align-content: space-evenly; padding: 6px 5px; gap: 6px; }
+      .tv-group { gap: 4px; }
+      .tv-knob { width: 54%; }
+      .tv-step { width: 20px; }
+      .tv-steps { flex-wrap: wrap; justify-content: center; row-gap: 4px; column-gap: 6px; }
+      .tv-label { order: -1; width: 100%; text-align: center; font-size: 0.6rem; }
       .tv-grille { display: none; }
     }
 
@@ -1143,13 +1188,21 @@
               </div>
             </div>
             <div class="tv-controls">
-              <button class="tv-knob tv-channel" type="button" aria-label="Change the channel">
+              <div class="tv-group">
+              <button class="tv-knob tv-channel" type="button" aria-label="Next channel">
                 <svg viewBox="0 0 100 100" aria-hidden="true">
                   <g class="tv-dial-numbers"></g>
                   <g class="tv-knob-body"></g>
                   <g class="tv-turn"><rect x="45" y="22" width="10" height="56" rx="5" fill="url(#knob-bar)" stroke="#3A352D" stroke-width="1"/><rect x="47.5" y="25" width="2.2" height="20" rx="1.1" fill="#fff" opacity=".7"/></g>
                 </svg>
               </button>
+              <div class="tv-steps">
+                <button class="tv-step" type="button" data-ch="-1" aria-label="Previous channel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
+                <span class="tv-label">Channel</span>
+                <button class="tv-step" type="button" data-ch="1" aria-label="Next channel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+              </div>
+              </div>
+              <div class="tv-group">
               <button class="tv-knob tv-volume" type="button" aria-label="Mute" aria-pressed="false">
                 <svg viewBox="0 0 100 100" aria-hidden="true">
                   <g class="tv-dial-numbers"></g>
@@ -1157,6 +1210,12 @@
                   <g class="tv-turn"><rect x="45" y="22" width="10" height="56" rx="5" fill="url(#knob-bar)" stroke="#3A352D" stroke-width="1"/><rect x="47.5" y="25" width="2.2" height="20" rx="1.1" fill="#fff" opacity=".7"/></g>
                 </svg>
               </button>
+              <div class="tv-steps">
+                <button class="tv-step" type="button" data-vol="-1" aria-label="Volume down"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg></button>
+                <span class="tv-label">Volume</span>
+                <button class="tv-step" type="button" data-vol="1" aria-label="Volume up"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9"/></svg></button>
+              </div>
+              </div>
               <div class="tv-grille" aria-hidden="true"></div>
             </div>
           </div>
@@ -1463,7 +1522,7 @@
       var osd = tv.querySelector('.tv-osd');
       var chKnob = tv.querySelector('.tv-channel'), volKnob = tv.querySelector('.tv-volume');
       var idx = 0, on = false, muted = false, player = null, ready = false, wantPlay = false, raf = 0, osdT = 0, fails = 0;
-      var warming = false, waitPlay = false, tuneEnd = 0, tuneT = 0, tuneCap = 0;
+      var level = 7, warming = false, waitPlay = false, tuneEnd = 0, tuneT = 0, tuneCap = 0;
 
       // Dials: chrome knob with a ribbed edge, numbers printed round the panel
       function el(name, attrs, parent) {
@@ -1500,10 +1559,17 @@
         var pos = DIAL.indexOf(String(STATIONS[idx].ch));
         chKnob.querySelector('.tv-turn').style.setProperty('--turn', (pos / DIAL.length * 360) + 'deg');
       }
+      // Volume runs 0 to 10; the knob's bar sweeps the same arc as its tick marks
       function setVol() {
-        volKnob.querySelector('.tv-turn').style.setProperty('--turn', muted ? '-135deg' : '100deg');
-        volKnob.setAttribute('aria-pressed', String(muted));
-        volKnob.setAttribute('aria-label', muted ? 'Unmute' : 'Mute');
+        var silent = muted || level === 0;
+        volKnob.querySelector('.tv-turn').style.setProperty('--turn', (silent ? -135 : -135 + level * 27) + 'deg');
+        volKnob.setAttribute('aria-pressed', String(silent));
+        volKnob.setAttribute('aria-label', silent ? 'Unmute' : 'Mute');
+      }
+      function applyVol() {
+        if (!ready) return;
+        player.setVolume(level * 10);
+        if (muted || level === 0) player.mute(); else if (!warming) player.unMute();
       }
       setDial(); setVol();
 
@@ -1537,8 +1603,14 @@
         waitPlay = false;
         cancelAnimationFrame(raf); tv.classList.remove('tuning');
       }
-      function showOsd() {
-        osd.textContent = 'CH ' + STATIONS[idx].ch;
+      function showOsd(vol) {
+        if (vol) {
+          var bars = '';
+          for (var b = 1; b <= 10; b++) bars += '<i class="' + (!muted && b <= level ? 'on' : '') + '"></i>';
+          osd.innerHTML = (muted || level === 0 ? 'MUTE' : 'VOL') + '<span class="vol-bar">' + bars + '</span>';
+        } else {
+          osd.textContent = 'CH ' + STATIONS[idx].ch;
+        }
         osd.classList.add('show');
         clearTimeout(osdT);
         osdT = setTimeout(function () { osd.classList.remove('show'); }, 1800);
@@ -1574,7 +1646,8 @@
             events: {
               onReady: function () {
                 ready = true;
-                if (wantPlay) { wantPlay = false; if (muted) player.mute(); player.playVideo(); return; }
+                player.setVolume(level * 10);
+                if (wantPlay) { wantPlay = false; applyVol(); player.playVideo(); return; }
                 // Warm up: play silently for a moment and pause, so the first seconds are
                 // already buffered and pressing play starts the music straight away.
                 warming = true;
@@ -1584,7 +1657,7 @@
               onStateChange: function (e) {
                 if (e.data === 1) {
                   fails = 0;
-                  if (warming && !on) { warming = false; player.pauseVideo(); if (!muted) player.unMute(); return; }
+                  if (warming && !on) { warming = false; player.pauseVideo(); applyVol(); return; }
                   warming = false;
                   if (on) { waitPlay = false; endTune(); }
                 }
@@ -1609,8 +1682,8 @@
         tune(450);
         showOsd();
         if (ready) {
-          if (warming) { warming = false; }
-          if (!muted) player.unMute();
+          warming = false;
+          applyVol();
           player.playVideo();
         } else { wantPlay = true; makePlayer(); }
       }
@@ -1626,8 +1699,8 @@
         tv.classList.add('switching-off');
         setTimeout(function () { tv.classList.remove('switching-off'); }, 500);
       }
-      function next(auto) {
-        idx = (idx + 1) % STATIONS.length;
+      function next(auto, dir) {
+        idx = (idx + (dir || 1) + STATIONS.length) % STATIONS.length;
         setDial();
         if (!on) { if (!auto) turnOn(); return; }
         tune(380);
@@ -1637,10 +1710,24 @@
 
       hit.addEventListener('click', function () { on ? turnOff() : turnOn(); });
       chKnob.addEventListener('click', function () { next(false); });
-      volKnob.addEventListener('click', function () {
-        muted = !muted;
+      function volume(change) {
+        if (change === 'mute') {
+          muted = !muted;
+          if (!muted && level === 0) level = 5;
+        } else {
+          muted = false;
+          level = Math.max(0, Math.min(10, level + change));
+        }
         setVol();
-        if (ready) { muted ? player.mute() : player.unMute(); }
+        applyVol();
+        if (on) showOsd(true);
+      }
+      volKnob.addEventListener('click', function () { volume('mute'); });
+      tv.querySelectorAll('.tv-step').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (btn.dataset.ch) next(false, +btn.dataset.ch);
+          else volume(+btn.dataset.vol);
+        });
       });
 
       if ('IntersectionObserver' in window) {
