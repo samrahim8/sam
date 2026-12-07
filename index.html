@@ -20,6 +20,9 @@
   <meta name="theme-color" content="#E2422E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://www.youtube-nocookie.com">
+  <link rel="preconnect" href="https://www.youtube.com">
+  <link rel="dns-prefetch" href="https://i.ytimg.com">
   <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:opsz,wght@6..12,500;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
   <style>
     /* Vintage: kraft-paper olive, tomato red, butter trim, cream cards, C9 glow.
@@ -1448,10 +1451,10 @@
       if (!tv) return;
       var NS = 'http://www.w3.org/2000/svg';
       var STATIONS = [
-        { ch: 3, id: 'tltjmXERB-c' },
-        { ch: 4, id: 'p3oHq_o6R5Q' },
-        { ch: 7, id: 'ffl9Th5EYBE' },
-        { ch: 9, id: 'Dtzl9W0naJM' }
+        { ch: 3, id: 'tltjmXERB-c', len: 10887 },
+        { ch: 4, id: 'p3oHq_o6R5Q', len: 15336 },
+        { ch: 7, id: 'ffl9Th5EYBE', len: 5337 },
+        { ch: 9, id: 'Dtzl9W0naJM', len: 305 }
       ];
       var DIAL = ['2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', 'UHF'];
       var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1460,6 +1463,7 @@
       var osd = tv.querySelector('.tv-osd');
       var chKnob = tv.querySelector('.tv-channel'), volKnob = tv.querySelector('.tv-volume');
       var idx = 0, on = false, muted = false, player = null, ready = false, wantPlay = false, raf = 0, osdT = 0, fails = 0;
+      var warming = false, waitPlay = false, tuneEnd = 0, tuneT = 0, tuneCap = 0;
 
       // Dials: chrome knob with a ribbed edge, numbers printed round the panel
       function el(name, attrs, parent) {
@@ -1514,11 +1518,24 @@
         ctx.putImageData(img, 0, 0);
         raf = requestAnimationFrame(noise);
       }
+      // Static runs for at least `ms`, and keeps running until the station is actually playing,
+      // so the screen never sits black while YouTube buffers.
       function tune(ms) {
         if (still) return;
-        tv.classList.add('tuning');
-        cancelAnimationFrame(raf); noise();
-        setTimeout(function () { cancelAnimationFrame(raf); tv.classList.remove('tuning'); }, ms);
+        if (!tv.classList.contains('tuning')) { tv.classList.add('tuning'); cancelAnimationFrame(raf); noise(); }
+        tuneEnd = Date.now() + ms;
+        waitPlay = true;
+        clearTimeout(tuneT); tuneT = setTimeout(endTune, ms);
+        clearTimeout(tuneCap); tuneCap = setTimeout(function () { waitPlay = false; endTune(); }, 8000);
+      }
+      function endTune(force) {
+        if (!force && (waitPlay || Date.now() < tuneEnd)) {
+          if (!waitPlay) { clearTimeout(tuneT); tuneT = setTimeout(endTune, tuneEnd - Date.now()); }
+          return;
+        }
+        clearTimeout(tuneT); clearTimeout(tuneCap);
+        waitPlay = false;
+        cancelAnimationFrame(raf); tv.classList.remove('tuning');
       }
       function showOsd() {
         osd.textContent = 'CH ' + STATIONS[idx].ch;
@@ -1526,7 +1543,11 @@
         clearTimeout(osdT);
         osdT = setTimeout(function () { osd.classList.remove('show'); }, 1800);
       }
-      function startAt() { return Math.floor(Math.random() * 1800); }
+      // A random point in the station, like tuning into live radio; short videos start at the top
+      function startAt() {
+        var len = STATIONS[idx].len || 0;
+        return len > 600 ? Math.floor(Math.random() * (len - 300)) : 0;
+      }
 
       // YouTube player: the API loads when the den comes near, so pressing play
       // can start sound straight away (browsers want the click and the play together).
@@ -1553,12 +1574,21 @@
             events: {
               onReady: function () {
                 ready = true;
-                if (muted) player.mute();
-                if (wantPlay) { wantPlay = false; player.playVideo(); }
+                if (wantPlay) { wantPlay = false; if (muted) player.mute(); player.playVideo(); return; }
+                // Warm up: play silently for a moment and pause, so the first seconds are
+                // already buffered and pressing play starts the music straight away.
+                warming = true;
+                player.mute();
+                player.playVideo();
               },
               onStateChange: function (e) {
-                if (e.data === 1) fails = 0;
-                if (e.data === 0) next(true);
+                if (e.data === 1) {
+                  fails = 0;
+                  if (warming && !on) { warming = false; player.pauseVideo(); if (!muted) player.unMute(); return; }
+                  warming = false;
+                  if (on) { waitPlay = false; endTune(); }
+                }
+                if (e.data === 0 && on) next(true);
               },
               // A station that won't play skips to the next; if none will, switch off
               onError: function () {
@@ -1576,14 +1606,19 @@
         tv.classList.add('on');
         hit.setAttribute('aria-pressed', 'true');
         hit.setAttribute('aria-label', 'Turn off the TV');
-        tune(500);
+        tune(450);
         showOsd();
-        if (ready) player.playVideo(); else { wantPlay = true; makePlayer(); }
+        if (ready) {
+          if (warming) { warming = false; }
+          if (!muted) player.unMute();
+          player.playVideo();
+        } else { wantPlay = true; makePlayer(); }
       }
       function turnOff() {
         on = false;
         wantPlay = false;
         if (ready) player.pauseVideo();
+        endTune(true);
         tv.classList.remove('on');
         hit.setAttribute('aria-pressed', 'false');
         hit.setAttribute('aria-label', 'Turn on the TV and play Christmas music');
@@ -1613,8 +1648,16 @@
           if (!entries[0].isIntersecting) return;
           obs.disconnect();
           makePlayer();
-        }, { rootMargin: '400px' }).observe(tv);
+        }, { rootMargin: '1500px' }).observe(tv);
       }
+      // Fetch the YouTube script once the page has settled, and build the player the
+      // moment someone heads for the TV, whichever comes first.
+      window.addEventListener('load', function () {
+        (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(loadApi);
+      });
+      ['pointerenter', 'focusin', 'touchstart'].forEach(function (t) {
+        tv.addEventListener(t, makePlayer, { once: true, passive: true });
+      });
     })();
   </script>
 
