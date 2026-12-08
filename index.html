@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- build:meta -->
+<!-- build:meta -->
 <title>Sam Rahim</title>
   <meta name="description" content="I grow businesses and build things you can hold, visit, or experience.">
   <meta property="og:title" content="Sam Rahim">
   <meta property="og:description" content="I grow businesses and build things you can hold, visit, or experience.">
-  <!-- /build:meta -->
+<!-- /build:meta -->
   <meta property="og:image" content="https://www.samrahim.com/og-image.png?v=3">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://www.youtube-nocookie.com">
   <link rel="preconnect" href="https://www.youtube.com">
   <link rel="dns-prefetch" href="https://i.ytimg.com">
-  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:opsz,wght@6..12,500;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Neonderthaw&family=Tilt+Neon&family=Nunito+Sans:opsz,wght@6..12,500;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
   <style>
     /* Vintage: kraft-paper olive, tomato red, butter trim, cream cards, C9 glow.
        Textures are drawn here (SVG noise), nothing borrowed. */
@@ -50,6 +50,9 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--faint) var(--ground); }
+
+    /* The light strings hang past the edges; clip them so phones can't pan sideways */
+    html, body { overflow-x: hidden; overflow-x: clip; overscroll-behavior-x: none; }
 
     body {
       font-family: 'Nunito Sans', sans-serif;
@@ -96,7 +99,9 @@
     /* Kraft mottling: one fixed, stretched layer, so it never shows a tile seam */
     .mottle {
       position: fixed;
-      inset: 0;
+      inset: 0 0 auto;
+      height: 100vh;
+      height: 100lvh;
       z-index: 0;
       pointer-events: none;
       background: var(--fibers) center / cover no-repeat;
@@ -106,7 +111,9 @@
     /* Warm glow that follows the cursor, behind the type */
     .warm {
       position: fixed;
-      inset: 0;
+      inset: 0 0 auto;
+      height: 100vh;
+      height: 100lvh;
       z-index: 0;
       pointer-events: none;
       background: radial-gradient(260px circle at var(--mx, 50%) var(--my, -20%), rgba(255, 190, 100, 0.22), rgba(255, 150, 70, 0.08) 45%, transparent 70%);
@@ -925,40 +932,385 @@
     @media (prefers-reduced-motion: reduce) {
       .tv-snow { animation: none; }
     }
+
+    /* ═══════════ SANTA'S WORKSHOP (test) ═══════════ */
+    body { position: relative; }
+
+    /* Painted pegboard on the walls either side of the column */
+    .pegboard {
+      position: absolute !important;
+      inset: 0;
+      z-index: 0 !important;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(16, 18, 5, 0.62) 0 2.2px, transparent 2.8px) 0 0 / 28px 28px,
+        radial-gradient(circle at 50% 58%, rgba(255, 248, 214, 0.09) 0 2.4px, transparent 3px) 0 0 / 28px 28px;
+    }
+
+    /* Things on the wall, only where there's room for them */
+    .wall { position: absolute !important; top: 230px; z-index: 0 !important; pointer-events: none; display: none; }
+    .wall.left { right: calc(50% + 395px); width: 240px; }
+    .wall.right { left: calc(50% + 395px); width: 240px; }
+    @media (min-width: 1240px) { .wall { display: block; } }
+    .wall svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(6px 9px 6px rgba(10, 12, 3, 0.45)); }
+
+    /* The window: night outside, snow, frost in the corners */
+    .window {
+      position: relative;
+      width: 210px;
+      margin: 0 auto;
+      padding: 14px;
+      border-radius: 4px;
+      background:
+        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.08) 0 2px, transparent 2px 9px),
+        linear-gradient(180deg, #8A5A34, #6E4527);
+      box-shadow: 0 3px 0 #3E2614, 0 18px 30px -10px rgba(10, 12, 3, 0.6), inset 0 0 0 2px rgba(255, 220, 170, 0.12);
+    }
+    .window::after {
+      content: '';
+      position: absolute;
+      left: -10px; right: -10px; bottom: -14px;
+      height: 16px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #93613A, #6A4225);
+      box-shadow: 0 6px 10px -4px rgba(10, 12, 3, 0.6);
+    }
+    .panes { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; background: #5E3A20; }
+    .pane {
+      position: relative;
+      height: 128px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 70% 20%, rgba(255, 250, 220, 0.5) 0 7px, rgba(255, 250, 220, 0.12) 8px, transparent 22px),
+        linear-gradient(180deg, #0E2238 0%, #1E4561 70%, #2F6377 100%);
+      background-size: 200% 200%, 100% 100%;
+      box-shadow: inset 0 0 18px 6px rgba(235, 245, 255, 0.55), inset 0 0 3px 1px rgba(255, 255, 255, 0.6);
+    }
+    .pane:nth-child(2) { background-position: 100% 0, 0 0; }
+    .pane:nth-child(3), .pane:nth-child(4) { background-position: 0 100%, 0 0; }
+    .pane::before {
+      content: '';
+      position: absolute;
+      inset: -128px 0 0;
+      background:
+        radial-gradient(circle, #fff 0 1.3px, transparent 1.8px) 0 0 / 23px 31px,
+        radial-gradient(circle, rgba(255, 255, 255, 0.8) 0 1px, transparent 1.5px) 9px 13px / 17px 22px,
+        radial-gradient(circle, rgba(255, 255, 255, 0.55) 0 0.8px, transparent 1.2px) 4px 6px / 11px 15px;
+      animation: snowfall 9s linear infinite;
+    }
+    .pane:nth-child(even)::before { animation-duration: 11s; animation-delay: -4s; }
+    .pane:nth-child(3)::after, .pane:nth-child(4)::after {
+      content: '';
+      position: absolute;
+      left: -6px; right: -6px; bottom: -6px;
+      height: 26px;
+      border-radius: 50% 50% 0 0 / 70% 60% 0 0;
+      background: linear-gradient(180deg, #F4F8FA, #C9DCE6);
+      box-shadow: 0 -2px 8px rgba(255, 255, 255, 0.35);
+    }
+    @keyframes snowfall { to { transform: translate3d(-12px, 128px, 0); } }
+
+    /* ── The sections arrive wrapped ── */
+    .item + .item { margin-top: 1rem; }
+    .trigger { position: relative; min-height: 98px; transition: color 0.2s ease, min-height 0.34s var(--ease) 0.12s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    .item.open .trigger { min-height: 3.2rem; transition: color 0.2s ease, min-height 0.3s var(--ease); }
+    .item:not(.open) .trigger .plus { opacity: 0; }
+
+    .wrap {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 98px;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 0 rgba(40, 28, 10, 0.35)) drop-shadow(0 14px 14px rgba(10, 12, 3, 0.4));
+    }
+
+    .half {
+      position: absolute;
+      inset: 0;
+      border-radius: 3px;
+      background-color: #C99F67;
+      background-image:
+        linear-gradient(104deg, transparent 22%, rgba(255, 240, 210, 0.16) 23%, transparent 27%),
+        linear-gradient(77deg, transparent 58%, rgba(70, 40, 10, 0.1) 59%, transparent 62%),
+        linear-gradient(180deg, rgba(255, 240, 210, 0.14), transparent 40%, rgba(60, 35, 10, 0.16)),
+        var(--grain), var(--fibers);
+      background-blend-mode: normal, normal, normal, multiply, multiply;
+      transition: transform 0.42s cubic-bezier(0.5, 0, 0.3, 1) 0.05s, opacity 0.24s ease 0.18s;
+    }
+    .half.l { clip-path: polygon(0 0, 50% 0.0%, 47.5% 7.1%, 49.5% 14.3%, 46.1% 21.4%, 49.3% 28.6%, 46.1% 35.7%, 47.6% 42.9%, 48.1% 50.0%, 48.7% 57.1%, 48.7% 64.3%, 51.7% 71.4%, 46.4% 78.6%, 50.7% 85.7%, 48.8% 92.9%, 50% 100.0%, 0 100%); }
+    .half.r { clip-path: polygon(100% 0, 100% 100%, 50% 100.0%, 48.8% 92.9%, 50.7% 85.7%, 46.4% 78.6%, 51.7% 71.4%, 48.7% 64.3%, 48.7% 57.1%, 48.1% 50.0%, 47.6% 42.9%, 46.1% 35.7%, 49.3% 28.6%, 46.1% 21.4%, 49.5% 14.3%, 47.5% 7.1%, 50% 0.0%); }
+
+    .label {
+      position: absolute;
+      left: 1.35rem;
+      top: 14px;
+      font: 400 1.85rem/1.25 'Lilita One', sans-serif;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #9C2B1C;
+      mix-blend-mode: multiply;
+      text-shadow: 1px 1px 0 rgba(156, 43, 28, 0.35);
+      white-space: nowrap;
+    }
+
+    /* Baker's twine, crossed and tied */
+    .twine {
+      position: absolute;
+      border-radius: 3px;
+      background: repeating-linear-gradient(-45deg, #C8372A 0 2.6px, #F3E9D2 2.6px 5.2px);
+      box-shadow: 0 2px 2px rgba(40, 20, 5, 0.35);
+      transition: transform 0.24s cubic-bezier(0.5, 0, 0.75, 0), opacity 0.2s ease;
+    }
+    .twine.h { left: -3px; right: -3px; top: 70%; height: 5px; }
+    .twine.v { top: -3px; bottom: -3px; left: 84%; width: 5px; }
+    .bow {
+      position: absolute;
+      left: 84%;
+      top: 70%;
+      width: 86px;
+      margin: -32px 0 0 -42px;
+      overflow: visible;
+      transition: transform 0.24s cubic-bezier(0.5, 0, 0.75, 0), opacity 0.2s ease;
+    }
+    .bow .r { stroke: #C8372A; stroke-width: 3.2; }
+    .bow .w { stroke: #F3E9D2; stroke-width: 3.2; stroke-dasharray: 2.6 2.6; }
+
+    .item:not(.open) .trigger:hover .wrap { animation: shake 0.55s ease; }
+    @keyframes shake {
+      20% { transform: rotate(-1.2deg); }
+      45% { transform: rotate(1deg); }
+      70% { transform: rotate(-0.5deg); }
+      100% { transform: none; }
+    }
+
+    /* Open: the twine slips off, the paper tears down the middle and falls away */
+    .item.open .twine.h { transform: translate(18%, 26px) rotate(4deg); opacity: 0; transition-delay: 0s; }
+    .item.open .twine.v { transform: translate(14px, 40px) rotate(9deg); opacity: 0; transition-delay: 0s; }
+    .item.open .bow { transform: translate(40px, 34px) rotate(50deg) scale(0.7); opacity: 0; transition-delay: 0s; }
+    .item.open .half.l { transform: translate(-34%, 22px) rotate(-8deg); opacity: 0; transition-delay: 0.05s, 0.18s; }
+    .item.open .half.r { transform: translate(34%, 26px) rotate(7deg); opacity: 0; transition-delay: 0.05s, 0.18s; }
+    .panel { transition: grid-template-rows 0.34s var(--ease); }
+    .item.open .panel { transition: grid-template-rows 0.42s var(--ease) 0.08s; }
+    /* Closing wraps it back up: paper first, then the twine */
+    .item:not(.open) .twine, .item:not(.open) .bow { transition: transform 0.28s var(--ease) 0.3s, opacity 0.18s ease 0.3s; }
+    .item:not(.open) .half { transition: transform 0.32s var(--ease) 0.1s, opacity 0.16s ease 0.1s; }
+    /* a press you can feel */
+    .wrap { transition: transform 0.12s ease; }
+    .item:not(.open) .trigger:active .wrap { transform: translateY(2px) scale(0.988); animation: none; }
+    .item { scroll-margin-top: 14px; }
+
+    @media (max-width: 640px) {
+      .trigger { min-height: 84px; }
+      .wrap { height: 84px; }
+      .label { font-size: 1.5rem; left: 1.1rem; top: 12px; }
+      .twine.v, .bow { left: 86%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pane::before { animation: none; }
+      .item:not(.open) .trigger:hover .wrap { animation: none; }
+      .half, .twine, .bow { transition: opacity 0.2s ease !important; transform: none !important; }
+    }
+
+
+    /* ── The neon: hand-bent script over a warm-white block, on clear acrylic ── */
+    .top { display: flex; justify-content: center; margin-top: clamp(0.5rem, 2vw, 1.5rem); }
+    .neon { position: relative; margin: 0; font: inherit; }
+    .neon::before {
+      content: '';
+      position: absolute;
+      inset: -45% -30%;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(closest-side at 50% 40%, rgba(255, 64, 44, 0.5), rgba(255, 64, 44, 0.16) 55%, transparent),
+        radial-gradient(closest-side at 50% 74%, rgba(255, 196, 100, 0.3), transparent);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .neon.on::before { opacity: 1; }
+    .neon-sign { --eye: 30px; position: relative; display: grid; }
+    @media (max-width: 640px) { .neon-sign { --eye: 15px; } }
+    .layer {
+      grid-area: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0.3rem 0.6rem;
+    }
+    /* Clear smoked acrylic, cut to the outline of the letters */
+    .acrylic { color: #000; filter: url(#contour) drop-shadow(0 12px 12px rgba(8, 10, 2, 0.45)); }
+    .acrylic .hat path { fill: none; stroke: #000; stroke-width: 7; }
+    .acrylic .hat rect, .acrylic .hat circle { fill: #000; }
+    @media (max-width: 640px) { .acrylic { filter: url(#contour-sm) drop-shadow(0 8px 8px rgba(8, 10, 2, 0.45)); } }
+
+    /* Hung from the trim on two fine wires */
+    .wire {
+      position: absolute;
+      z-index: 3;
+      bottom: calc(100% - var(--eye));
+      width: 1.5px;
+      height: var(--wire, 150px);
+      background: linear-gradient(90deg, #4E4A42, #A9A397, #5A564D);
+      box-shadow: 1px 3px 3px rgba(8, 10, 2, 0.35);
+    }
+    .wire::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -5px;
+      width: 9px;
+      height: 9px;
+      margin-left: -4.5px;
+      border-radius: 50%;
+      border: 2px solid #C9C4B8;
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
+    }
+    .wire.l { left: 15%; }
+    .wire.r { right: 6.6%; }
+
+    /* The hat on the S */
+    .hat { position: absolute; left: 0.05em; top: -0.19em; width: 0.5em; overflow: visible; transform: rotate(-12deg); }
+    .tubes .hat path, .tubes .hat rect, .tubes .hat circle { fill: none; stroke-width: 3.4; stroke-linecap: round; }
+    .tubes .hat .glass > * { stroke: rgba(255, 226, 214, 0.42); }
+    .tubes .hat .lit-red > *, .tubes .hat .lit-white > * { stroke: transparent; }
+    .tubes .hat .lit-red .red { stroke: #FFE3DC; }
+    .tubes .hat .lit-white .white { stroke: #FFFDF5; }
+    .tubes .hat .lit-red, .tubes .hat .lit-white { opacity: 0; }
+    .tubes .hat .lit-red { filter: drop-shadow(0 0 1.5px #FF7A66) drop-shadow(0 0 5px #FF3B2A) drop-shadow(0 0 14px #F0251A); }
+    .tubes .hat .lit-white { filter: drop-shadow(0 0 1.5px #FFFFFF) drop-shadow(0 0 5px #FFE9C4) drop-shadow(0 0 13px rgba(255, 220, 160, 0.9)); }
+    .neon.on .hat .lit-red, .neon.on .hat .lit-white { animation: neon-on 0.9s linear 0.9s forwards; }
+    .tube { position: relative; display: block; line-height: 1; white-space: nowrap; }
+    .tube .lit { position: absolute; inset: 0; opacity: 0; }
+    .tube { white-space: nowrap; }
+    .tube .glass { color: rgba(255, 226, 214, 0.42); text-shadow: 0 2px 1px rgba(10, 10, 2, 0.35); }
+
+    .script { font: 400 clamp(2.8rem, 13.6vw, 6.3rem)/1 'Neonderthaw', cursive; margin-bottom: 0.06em; }
+    .script .lit {
+      color: #FFE3DC;
+      text-shadow:
+        0 0 1px #FFF4F0,
+        0 0 4px #FF7A66,
+        0 0 9px #FF4B36,
+        0 0 18px #FF2E1E,
+        0 0 30px #F0251A,
+        0 0 52px #E8231A,
+        0 0 96px rgba(240, 37, 26, 0.7);
+    }
+    .caps { font: 400 clamp(1.15rem, 4.6vw, 2.35rem)/1 'Tilt Neon', sans-serif; letter-spacing: 0.36em; margin-right: -0.36em; }
+    .caps .glass { color: rgba(255, 240, 210, 0.38); }
+    .caps .lit {
+      color: #FFF8E6;
+      text-shadow:
+        0 0 1px #FFFDF5,
+        0 0 4px #FFE09A,
+        0 0 9px #FFC861,
+        0 0 18px #FFB23E,
+        0 0 34px rgba(255, 168, 50, 0.85),
+        0 0 70px rgba(255, 150, 40, 0.45);
+    }
+
+    /* Turning on: the script buzzes in, the block follows, one O never quite settles */
+    .neon.on .script .lit { animation: neon-on 0.9s linear forwards; }
+    .neon.on .caps .lit { animation: neon-on 0.7s linear 0.55s forwards; }
+    .neon.on .caps .bad { animation: neon-bad 14s linear 2.5s infinite; }
+    @keyframes neon-on {
+      0% { opacity: 0; } 8% { opacity: 1; } 12% { opacity: 0.1; } 22% { opacity: 0.9; }
+      26% { opacity: 0.2; } 44% { opacity: 1; } 48% { opacity: 0.6; } 60%, 100% { opacity: 1; }
+    }
+    @keyframes neon-bad {
+      0%, 90% { opacity: 1; } 90.6% { opacity: 0.15; } 91.2% { opacity: 0.9; } 91.8% { opacity: 0.25; } 93%, 100% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .neon.on .script .lit, .neon.on .caps .lit { animation: none; opacity: 1; }
+      .neon.on .caps .bad { animation: none; }
+    }
+    .bio { margin-top: clamp(1.6rem, 4vw, 2.4rem); }
   </style>
 </head>
 <body>
   <div class="mottle" aria-hidden="true"></div>
   <div class="warm" aria-hidden="true"></div>
+  <div class="pegboard" aria-hidden="true"></div>
+  <div class="wall left" aria-hidden="true"><svg viewBox="0 0 240 600" aria-hidden="true">
+  <defs>
+    <linearGradient id="ws-steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6F7378"/><stop offset=".35" stop-color="#D9DCDD"/><stop offset=".6" stop-color="#9EA3A7"/><stop offset="1" stop-color="#5C6065"/></linearGradient>
+    <linearGradient id="ws-steel-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9DCDD"/><stop offset=".5" stop-color="#9EA3A7"/><stop offset="1" stop-color="#666A6F"/></linearGradient>
+    <linearGradient id="ws-wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A4A22"/><stop offset=".4" stop-color="#C98A4B"/><stop offset=".7" stop-color="#A86B34"/><stop offset="1" stop-color="#6A3E1A"/></linearGradient>
+    <linearGradient id="ws-red" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E2418"/><stop offset=".4" stop-color="#E2513A"/><stop offset="1" stop-color="#9C2A1C"/></linearGradient>
+  </defs>
+  <!-- peg hooks -->
+  <g fill="none" stroke="#C9C3B4" stroke-width="3.2" stroke-linecap="round">
+    <path d="M44 30v10q0 6 6 6"/><path d="M92 30v10q0 6 -6 6"/>
+    <path d="M168 30v14q0 7 -6 7"/>
+    <path d="M60 330v12q0 6 6 6"/>
+  </g>
+  <!-- claw hammer, head on two pegs -->
+  <g>
+    <rect x="60" y="56" width="17" height="230" rx="8" fill="url(#ws-wood)"/>
+    <rect x="60" y="232" width="17" height="54" rx="8" fill="#2F2A24" opacity=".85"/>
+    <path d="M22 46h66c8 0 12 4 12 10s-4 10-12 10H22c-4 0-6-3-6-10s2-10 6-10z" fill="url(#ws-steel-v)"/>
+    <path d="M100 50c16-2 30 6 34 22-10-8-20-10-32-8z" fill="url(#ws-steel-v)"/>
+    <rect x="14" y="44" width="10" height="24" rx="3" fill="#8D9196"/>
+  </g>
+  <!-- hand saw hung by its handle -->
+  <g>
+    <path d="M150 112l42 0 6 330-26 22-16-10z" fill="url(#ws-steel)"/>
+    <path d="M156 454l-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12" fill="none" stroke="#5C6065" stroke-width="2"/>
+    <path d="M140 46c0-6 4-8 10-8h40c8 0 12 4 12 12v70c0 6-4 8-10 8h-46c-4 0-6-3-6-8z" fill="url(#ws-wood)"/>
+    <ellipse cx="170" cy="74" rx="12" ry="22" fill="#3B2E1E"/>
+    <circle cx="150" cy="118" r="3" fill="#E8D9A8"/><circle cx="190" cy="118" r="3" fill="#E8D9A8"/>
+  </g>
+  <!-- red-handled pliers -->
+  <g transform="rotate(-6 66 470)">
+    <path d="M58 348c-6 4-8 16-4 30l6 24h12l2-24c1-14-4-26-16-30z" fill="url(#ws-steel-v)"/>
+    <circle cx="66" cy="404" r="7" fill="#7B7F84" stroke="#4D5156" stroke-width="2"/>
+    <path d="M58 408c-6 30-10 70-8 112 0 6 10 6 10 0 1-40 3-78 6-108z" fill="url(#ws-red)"/>
+    <path d="M74 408c6 30 10 70 8 112 0 6-10 6-10 0-1-40-3-78-6-108z" fill="url(#ws-red)"/>
+  </g>
+</svg></div>
+  <div class="wall right" aria-hidden="true"><div class="window"><div class="panes"><span class="pane"></span><span class="pane"></span><span class="pane"></span><span class="pane"></span></div></div></div>
 
   <header class="marquee" aria-hidden="true">
-    <div class="band"></div>
     <div class="trim"></div>
     <svg class="strand" data-seed="3"></svg>
   </header>
 
   <main class="page">
     <header class="top">
-      <h1 class="name">Sam Rahim</h1>
+      <h1 class="neon" aria-label="Sam Rahim’s Workshop">
+        <span class="neon-sign" aria-hidden="true">
+          <span class="wire l"></span><span class="wire r"></span>
+          <span class="layer acrylic">
+            <span class="tube script">Sam Rahim’s<svg class="hat" viewBox="0 0 100 80"><path class="red" d="M16 58C21 30 42 11 67 11c13 0 21 8 21 18"/><path class="red" d="M72 58c-2-13 0-24 9-30"/><rect class="white" x="8" y="57" width="72" height="14" rx="7"/><circle class="white" cx="87" cy="36" r="7"/></svg></span>
+            <span class="tube caps">WORKSHOP</span>
+          </span>
+          <span class="layer tubes">
+            <span class="tube script"><span class="glass">Sam Rahim’s</span><span class="lit">Sam Rahim’s</span><svg class="hat" viewBox="0 0 100 80"><g class="glass"><path class="red" d="M16 58C21 30 42 11 67 11c13 0 21 8 21 18"/><path class="red" d="M72 58c-2-13 0-24 9-30"/><rect class="white" x="8" y="57" width="72" height="14" rx="7"/><circle class="white" cx="87" cy="36" r="7"/></g><g class="lit-red"><path class="red" d="M16 58C21 30 42 11 67 11c13 0 21 8 21 18"/><path class="red" d="M72 58c-2-13 0-24 9-30"/><rect class="white" x="8" y="57" width="72" height="14" rx="7"/><circle class="white" cx="87" cy="36" r="7"/></g><g class="lit-white"><path class="red" d="M16 58C21 30 42 11 67 11c13 0 21 8 21 18"/><path class="red" d="M72 58c-2-13 0-24 9-30"/><rect class="white" x="8" y="57" width="72" height="14" rx="7"/><circle class="white" cx="87" cy="36" r="7"/></g></svg></span>
+            <span class="tube caps"><span class="glass">WORKSHOP</span><span class="lit">WORKSH<span class="bad">O</span>P</span></span>
+          </span>
+        </span>
+      </h1>
     </header>
 
-    <!-- build:bio -->
+<!-- build:bio -->
 <p class="bio">I grow businesses and build things you can hold, visit, or experience. For the last decade I ran operations and growth at startups like <a href="https://instagram.com/streetfc" target="_blank" rel="noopener">Street FC</a>, <a href="https://instagram.com/switchyards" target="_blank" rel="noopener">Switchyards</a> and <a href="https://guild.com" target="_blank" rel="noopener">Guild</a>.</p>
-    <!-- /build:bio -->
+<!-- /build:bio -->
     <!-- build:feature -->
     
     <!-- /build:feature -->
+    
 
     <div class="rule" role="presentation"></div>
 
     <ul class="list">
       <li class="item" id="projects">
-        <h2><button class="trigger" type="button" aria-expanded="false" aria-controls="p-projects"><span class="plus" aria-hidden="true"></span>Current Projects</button></h2>
+        <h2><button class="trigger" type="button" aria-expanded="false" aria-controls="p-projects"><span class="plus" aria-hidden="true"></span>Current Projects<span class="wrap" aria-hidden="true"><span class="half l"><span class="label">Current Projects</span></span><span class="half r"><span class="label">Current Projects</span></span><span class="twine h"></span><span class="twine v"></span><svg class="bow" viewBox="0 0 64 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="r"><path d="M32 24C22 8 6 8 9 19c2 8 14 7 23 5"/><path d="M32 24C42 8 58 8 55 19c-2 8-14 7-23 5"/><path d="M31 25c-4 8-10 14-17 20"/><path d="M33 25c4 8 10 13 17 19"/></g><g class="w"><path d="M32 24C22 8 6 8 9 19c2 8 14 7 23 5"/><path d="M32 24C42 8 58 8 55 19c-2 8-14 7-23 5"/><path d="M31 25c-4 8-10 14-17 20"/><path d="M33 25c4 8 10 13 17 19"/></g></g><circle cx="32" cy="24" r="4.6" fill="#C8372A"/><circle cx="31" cy="23" r="1.6" fill="#F3E9D2" opacity=".8"/></svg></span></button></h2>
         <div class="panel" id="p-projects">
           <div class="panel-inner">
             <div class="panel-body">
               <!-- build:projects -->
-              <div class="roles">
+<div class="roles">
                 <div class="role">
                   <a class="project-link" href="https://playextratimes.com" target="_blank" rel="noopener">The Extra Times</a>
                   <p class="role-desc">A newspaper of football games, puzzles and challenges.</p>
@@ -972,19 +1324,19 @@
                   <p class="role-desc">Newspapers people play, made for brands.</p>
                 </div>
               </div>
-              <!-- /build:projects -->
+<!-- /build:projects -->
             </div>
           </div>
         </div>
       </li>
 
       <li class="item" id="work">
-        <h2><button class="trigger" type="button" aria-expanded="false" aria-controls="p-work"><span class="plus" aria-hidden="true"></span>Work</button></h2>
+        <h2><button class="trigger" type="button" aria-expanded="false" aria-controls="p-work"><span class="plus" aria-hidden="true"></span>Work<span class="wrap" aria-hidden="true"><span class="half l"><span class="label">Work</span></span><span class="half r"><span class="label">Work</span></span><span class="twine h"></span><span class="twine v"></span><svg class="bow" viewBox="0 0 64 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="r"><path d="M32 24C22 8 6 8 9 19c2 8 14 7 23 5"/><path d="M32 24C42 8 58 8 55 19c-2 8-14 7-23 5"/><path d="M31 25c-4 8-10 14-17 20"/><path d="M33 25c4 8 10 13 17 19"/></g><g class="w"><path d="M32 24C22 8 6 8 9 19c2 8 14 7 23 5"/><path d="M32 24C42 8 58 8 55 19c-2 8-14 7-23 5"/><path d="M31 25c-4 8-10 14-17 20"/><path d="M33 25c4 8 10 13 17 19"/></g></g><circle cx="32" cy="24" r="4.6" fill="#C8372A"/><circle cx="31" cy="23" r="1.6" fill="#F3E9D2" opacity=".8"/></svg></span></button></h2>
         <div class="panel" id="p-work">
           <div class="panel-inner">
             <div class="panel-body">
               <!-- build:work -->
-              <div class="roles">
+<div class="roles">
                 <div class="role">
                   <div class="role-head"><span class="role-co">Newspaper Department</span><span class="role-years">2026–now</span></div>
                   <p class="role-title">Founder</p>
@@ -1030,19 +1382,19 @@
                 </div>
               </div>
               <p class="edu"><strong>Education</strong> &nbsp;University of California, Irvine</p>
-              <!-- /build:work -->
+<!-- /build:work -->
             </div>
           </div>
         </div>
       </li>
 
       <li class="item" id="personal-effects">
-        <h2><button class="trigger" type="button" aria-expanded="false" aria-controls="p-personal-effects"><span class="plus" aria-hidden="true"></span>Personal Effects</button></h2>
+        <h2><button class="trigger" type="button" aria-expanded="false" aria-controls="p-personal-effects"><span class="plus" aria-hidden="true"></span>Personal Effects<span class="wrap" aria-hidden="true"><span class="half l"><span class="label">Personal Effects</span></span><span class="half r"><span class="label">Personal Effects</span></span><span class="twine h"></span><span class="twine v"></span><svg class="bow" viewBox="0 0 64 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="r"><path d="M32 24C22 8 6 8 9 19c2 8 14 7 23 5"/><path d="M32 24C42 8 58 8 55 19c-2 8-14 7-23 5"/><path d="M31 25c-4 8-10 14-17 20"/><path d="M33 25c4 8 10 13 17 19"/></g><g class="w"><path d="M32 24C22 8 6 8 9 19c2 8 14 7 23 5"/><path d="M32 24C42 8 58 8 55 19c-2 8-14 7-23 5"/><path d="M31 25c-4 8-10 14-17 20"/><path d="M33 25c4 8 10 13 17 19"/></g></g><circle cx="32" cy="24" r="4.6" fill="#C8372A"/><circle cx="31" cy="23" r="1.6" fill="#F3E9D2" opacity=".8"/></svg></span></button></h2>
         <div class="panel" id="p-personal-effects">
           <div class="panel-inner">
             <div class="panel-body">
               <!-- build:personal-effects -->
-              <p class="collection-intro">What I’m doing now and a few things I like.</p>
+<p class="collection-intro">What I’m doing now and a few things I like.</p>
               <section class="collection-row" aria-labelledby="currently-heading">
                 <h3 id="currently-heading">Currently</h3>
                 <ol class="current-list numbered">
@@ -1073,7 +1425,7 @@
                   <li><a href="https://www.youtube.com/@orenmeetsworld" target="_blank" rel="noopener">Orenmeetsworld</a></li>
                 </ul>
               </section>
-              <!-- /build:personal-effects -->
+<!-- /build:personal-effects -->
               <section class="collection-row" aria-labelledby="football-heading">
                 <h3 id="football-heading">Arsenal</h3>
                 <div class="collection-entries football-collection">
@@ -1117,15 +1469,15 @@
 
     <div class="rule" role="presentation"></div>
 
-    <!-- build:contact -->
+<!-- build:contact -->
 <nav class="links" aria-label="Contact">
       <a href="mailto:sam@samrahim.com">sam@samrahim.com</a>
       <a href="https://www.linkedin.com/in/sam-rahim/" target="_blank" rel="noopener">LinkedIn</a>
     </nav>
-    <!-- /build:contact -->
+<!-- /build:contact -->
     <!-- build:updated -->
-    <p class="updated">Updated <time datetime="2026-12-08">December 8, 2026</time></p>
-    <!-- /build:updated -->
+<p class="updated">Updated <time datetime="2026-12-08">December 8, 2026</time></p>
+<!-- /build:updated -->
   </main>
 
   <footer class="den" aria-label="The den">
@@ -1232,6 +1584,30 @@
   </footer>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="contour" x="-12%" y="-40%" width="124%" height="180%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="17" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="8" result="b"/>
+      <feComponentTransfer in="b" result="shape"><feFuncA type="linear" slope="16" intercept="-7"/></feComponentTransfer>
+      <feFlood flood-color="#15120B" flood-opacity="0.68"/>
+      <feComposite in2="shape" operator="in" result="fill"/>
+      <feMorphology in="shape" operator="erode" radius="1.3" result="inner"/>
+      <feComposite in="shape" in2="inner" operator="out" result="rim"/>
+      <feFlood flood-color="#FFFFFF" flood-opacity="0.3"/>
+      <feComposite in2="rim" operator="in" result="rimc"/>
+      <feMerge><feMergeNode in="fill"/><feMergeNode in="rimc"/></feMerge>
+    </filter>
+    <filter id="contour-sm" x="-12%" y="-40%" width="124%" height="180%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="10" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="5" result="b"/>
+      <feComponentTransfer in="b" result="shape"><feFuncA type="linear" slope="16" intercept="-7"/></feComponentTransfer>
+      <feFlood flood-color="#15120B" flood-opacity="0.68"/>
+      <feComposite in2="shape" operator="in" result="fill"/>
+      <feMorphology in="shape" operator="erode" radius="1" result="inner"/>
+      <feComposite in="shape" in2="inner" operator="out" result="rim"/>
+      <feFlood flood-color="#FFFFFF" flood-opacity="0.3"/>
+      <feComposite in2="rim" operator="in" result="rimc"/>
+      <feMerge><feMergeNode in="fill"/><feMergeNode in="rimc"/></feMerge>
+    </filter>
     <filter id="deckle" x="-2%" y="-2%" width="104%" height="104%">
       <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="7" result="n"/>
       <feDisplacementMap in="SourceAlpha" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="edge"/>
@@ -1733,14 +2109,21 @@
         new IntersectionObserver(function (entries, obs) {
           if (!entries[0].isIntersecting) return;
           obs.disconnect();
-          makePlayer();
+          whenQuiet(makePlayer);
         }, { rootMargin: '1500px' }).observe(tv);
       }
       // Fetch the YouTube script once the page has settled, and build the player the
       // moment someone heads for the TV, whichever comes first.
-      window.addEventListener('load', function () {
-        (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(loadApi);
-      });
+      // Heavy YouTube work waits for a pause in scrolling, so it never stutters a scroll
+      var lastScroll = 0;
+      window.addEventListener('scroll', function () { lastScroll = Date.now(); }, { passive: true });
+      function whenQuiet(fn) {
+        (function wait() {
+          if (Date.now() - lastScroll < 400) { setTimeout(wait, 250); return; }
+          (window.requestIdleCallback || function (f) { setTimeout(f, 60); })(fn, { timeout: 1200 });
+        })();
+      }
+      window.addEventListener('load', function () { whenQuiet(loadApi); });
       ['pointerenter', 'focusin', 'touchstart'].forEach(function (t) {
         tv.addEventListener(t, makePlayer, { once: true, passive: true });
       });
@@ -2053,5 +2436,51 @@
   </script>
 
   <script defer src="/_vercel/insights/script.js"></script>
+
+  <script>
+    // The neon switches on once the lights have plugged in
+    (function () {
+      var neon = document.querySelector('.neon');
+      if (!neon) return;
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
+        setTimeout(function () { neon.classList.add('on'); }, still ? 0 : 2100);
+      });
+      var sign = neon.querySelector('.neon-sign'), trim = document.querySelector('.marquee .trim');
+      function wires() {
+        if (!trim) return;
+        var eye = parseFloat(getComputedStyle(sign).getPropertyValue('--eye')) || 30;
+        var gap = sign.getBoundingClientRect().top - trim.getBoundingClientRect().bottom + eye + 4;
+        sign.style.setProperty('--wire', Math.max(0, gap) + 'px');
+      }
+      wires();
+      window.addEventListener('resize', wires);
+      (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
+        wires();
+      });
+    })();
+  </script>
+
+  <script>
+    // Opening a section brings it fully into view if it would run off the bottom
+    (function () {
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelectorAll('.item .trigger').forEach(function (t) {
+        t.addEventListener('click', function () {
+          var item = t.closest('.item');
+          if (!item.classList.contains('open')) return;
+          var body = item.querySelector('.panel-body');
+          setTimeout(function () {
+            var top = item.getBoundingClientRect().top;
+            var need = top + 64 + body.scrollHeight;
+            if (top < 0 || need > window.innerHeight - 24) {
+              var y = window.scrollY + top - 14;
+              window.scrollTo({ top: y, behavior: still ? 'auto' : 'smooth' });
+            }
+          }, 140);
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

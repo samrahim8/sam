@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vintage Christmas (Dec 2026) | Sam Rahim</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="I grow businesses and build things you can hold, visit, or experience.">
+  <meta property="og:title" content="Sam Rahim">
+  <meta property="og:description" content="I grow businesses and build things you can hold, visit, or experience.">
+  <meta property="og:image" content="https://www.samrahim.com/og-image.png?v=3">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.samrahim.com/og-image.png?v=3">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#E2422E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://www.youtube-nocookie.com">
+  <link rel="preconnect" href="https://www.youtube.com">
+  <link rel="dns-prefetch" href="https://i.ytimg.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:opsz,wght@6..12,500;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+  <style>
+    /* Vintage: kraft-paper olive, tomato red, butter trim, cream cards, C9 glow.
+       Textures are drawn here (SVG noise), nothing borrowed. */
+    :root {
+      --ground: #46512A;
+      --ink: #F2EDD2;
+      --soft: #DFDAB8;
+      --faint: #A9A77B;
+      --accent: #FBE3A0;
+      --red: #E2422E;
+      --red-deep: #A92E1F;
+      --butter: #FBE3A0;
+      --cream: #F0EBD2;
+      --line: rgba(242, 237, 210, 0.18);
+      --wash: rgba(251, 227, 160, 0.1);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .17 0 0 0 0 .1 0 0 0 .9 -.32'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      --grain-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .17 0 0 0 0 .1 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      --fibers: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.01 .01' numOctaves='4' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .97 0 0 0 0 .85 0 0 0 .7 -.32'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+      --speckle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='1' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .93 0 0 0 0 .78 0 0 0 9 -6.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+      color-scheme: dark;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--faint) var(--ground); }
+
+    /* The light strings hang past the edges; clip them so phones can't pan sideways */
+    html, body { overflow-x: hidden; overflow-x: clip; overscroll-behavior-x: none; }
+
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 1.0625rem;
+      font-weight: 600;
+      line-height: 1.7;
+      background-color: var(--ground);
+      background-image:
+        radial-gradient(120% 70% at 50% 0%, rgba(255, 196, 110, 0.16), transparent 60%),
+        var(--speckle);
+      background-blend-mode: normal, soft-light;
+      color: var(--ink);
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      caret-color: var(--accent);
+    }
+
+    /* Printed-paper grain over everything, plus a soft vignette */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      background-image: var(--grain);
+      opacity: 0.55;
+      mix-blend-mode: multiply;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 19;
+      background: radial-gradient(130% 110% at 50% 40%, transparent 55%, rgba(20, 22, 8, 0.45) 100%);
+    }
+
+    body > * { position: relative; z-index: 1; }
+
+    /* Kraft mottling: one fixed, stretched layer, so it never shows a tile seam */
+    .mottle {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: var(--fibers) center / cover no-repeat;
+      mix-blend-mode: soft-light;
+    }
+
+    /* Warm glow that follows the cursor, behind the type */
+    .warm {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, -20%), rgba(255, 190, 100, 0.22), rgba(255, 150, 70, 0.08) 45%, transparent 70%);
+      transition: opacity 0.6s ease;
+    }
+
+    ::selection { background: var(--red); color: var(--cream); }
+
+    a { color: inherit; }
+
+    a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--butter);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    /* ── MARQUEE: tomato band, butter scallops, a strand of C9s ── */
+    .marquee { position: relative; z-index: 3; }
+
+    .band {
+      height: 44px;
+      background-color: var(--red);
+      background-image: var(--grain), var(--fibers);
+      background-blend-mode: multiply, soft-light;
+      box-shadow: inset 0 -3px 0 rgba(120, 30, 18, 0.35);
+    }
+
+    .trim {
+      height: 22px;
+      background:
+        linear-gradient(var(--butter), var(--butter)) top / 100% 8px no-repeat,
+        radial-gradient(circle at 14px 8px, var(--butter) 13.4px, transparent 14px) 0 0 / 28px 22px repeat-x;
+      filter: drop-shadow(0 3px 0 rgba(30, 30, 10, 0.28));
+    }
+
+    .strand {
+      display: block;
+      width: 100%;
+      height: 108px;
+      margin-top: -20px;
+      overflow: visible;
+    }
+
+    .strand .bulb { cursor: pointer; }
+    .strand .glow { opacity: var(--b, 0.85); transition: opacity 0.35s ease; }
+    .strand .hot { opacity: var(--h, 0.9); transition: opacity 0.35s ease; }
+    .strand .bulb.off .hot { opacity: 0; }
+    .strand .glow.off { opacity: 0; animation: none; }
+    .strand .bulb.off .tint { filter: brightness(0.45) saturate(0.6); }
+    .strand .glow.twinkle { animation: twinkle 3.6s ease-in-out infinite; }
+    .strand .glow.twinkle.slow { animation-duration: 5.2s; animation-delay: -1.4s; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: var(--b, 0.85); }
+      45% { opacity: 0.35; }
+      55% { opacity: 0.5; }
+    }
+
+    /* ── PAGE ── */
+    .page {
+      flex: 1;
+      width: 100%;
+      max-width: 40rem;
+      margin: 0 auto;
+      padding-inline: 1.5rem;
+      padding-block: clamp(2.5rem, 8vh, 5rem) 3.5rem;
+    }
+
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+
+    .name {
+      font-family: 'Lilita One', sans-serif;
+      font-weight: 400;
+      font-size: clamp(3rem, 12vw, 4.6rem);
+      line-height: 0.95;
+      letter-spacing: 0.005em;
+      color: var(--cream);
+      text-shadow:
+        3px 3px 0 var(--red),
+        0 0 34px rgba(255, 200, 120, 0.35);
+    }
+
+    .rule {
+      width: 40px;
+      height: 6px;
+      margin-block: 2.4rem;
+      border-radius: 3px;
+      background: repeating-linear-gradient(115deg, var(--red) 0 6px, var(--cream) 6px 12px);
+      box-shadow: 0 2px 0 rgba(20, 20, 8, 0.3);
+    }
+
+    .bio {
+      margin-top: 1.4rem;
+      color: var(--soft);
+      font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
+      line-height: 1.75;
+      text-wrap: pretty;
+    }
+
+    .bio a {
+      color: var(--ink);
+      font-weight: 800;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--red);
+      transition: color 0.2s ease;
+    }
+
+    .bio a:hover { color: var(--butter); }
+
+    .feature { margin-top: 2.4rem; }
+    .feature img { display: block; width: 100%; height: auto; border-radius: 3px; }
+
+    /* ── + LIST ── */
+    .list { list-style: none; }
+    .item h2 { font: inherit; }
+    .item + .item { margin-top: 0.35rem; }
+
+    .trigger {
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+      width: 100%;
+      padding-block: 0.4rem;
+      background: none;
+      border: 0;
+      font-family: 'Lilita One', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-shadow: 2px 2px 0 rgba(30, 32, 10, 0.45);
+      text-align: left;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .trigger:hover { color: var(--butter); }
+
+    .plus {
+      position: relative;
+      width: 14px;
+      height: 14px;
+      flex: none;
+      transition: transform 0.5s var(--ease);
+    }
+
+    .plus::before, .plus::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 5.5px;
+      width: 14px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--red);
+      box-shadow: 0 0 10px rgba(255, 120, 80, 0.55);
+    }
+
+    .plus::after { transform: rotate(90deg); }
+    .item.open .plus { transform: rotate(135deg); }
+
+    .panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.55s var(--ease); }
+    .item.open .panel { grid-template-rows: 1fr; }
+
+    .panel-inner {
+      min-height: 0;
+      overflow: hidden;
+      visibility: hidden;
+      transition: visibility 0s linear 0.55s;
+      padding: 0 6px 14px;
+      margin: 0 -6px;
+    }
+
+    .item.open .panel-inner { visibility: visible; transition-delay: 0s; }
+
+    /* Open sections print on cream card stock */
+    .panel-body {
+      --ink: #2C2716;
+      --soft: #4A4229;
+      --faint: #8C8262;
+      --accent: #C43A26;
+      --line: rgba(44, 39, 22, 0.16);
+      --wash: rgba(196, 58, 38, 0.08);
+      margin: 0.5rem 0 0.6rem;
+      padding: 1.5rem 1.5rem 1.6rem;
+      border-radius: 6px;
+      background-color: var(--cream);
+      background-image: var(--grain), var(--fibers);
+      background-blend-mode: multiply, multiply;
+      box-shadow: 0 3px 0 rgba(30, 30, 10, 0.35), 0 14px 30px -12px rgba(10, 12, 4, 0.55);
+      color: var(--soft);
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 0.3s ease, transform 0.5s var(--ease);
+    }
+
+    .item.open .panel-body {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.45s ease 0.08s, transform 0.6s var(--ease) 0.04s;
+    }
+
+    .panel p + p { margin-top: 0.8rem; }
+
+    .more {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.9rem;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .more svg { transition: transform 0.3s var(--ease); }
+    .more:hover svg { transform: translateX(3px); }
+
+    /* ── WORK ── */
+    .roles { display: grid; gap: 1.5rem; }
+    .role-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+    .role-co { font-weight: 800; color: var(--ink); font-size: 1.05rem; }
+    .role-years { flex: none; font-size: 0.875rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .role-title { font-size: 0.95rem; color: var(--soft); }
+    .role-desc { font-size: 0.95rem; margin-top: 0.3rem; max-width: 34rem; }
+    .role .more { margin-top: 0.4rem; }
+
+    .project-link {
+      font-family: 'Lilita One', sans-serif;
+      font-size: 1.35rem;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .project-link:hover { color: var(--accent); }
+
+    .montage {
+      position: relative;
+      width: 150px;
+      aspect-ratio: 9 / 16;
+      max-width: 100%;
+      margin-top: 0.9rem;
+      overflow: hidden;
+      background: var(--wash);
+      border: 5px solid #fff9e6;
+      border-bottom-width: 22px;
+      box-shadow: 0 2px 0 rgba(30, 30, 10, 0.2), 0 10px 20px -10px rgba(10, 12, 4, 0.6);
+      transform: rotate(-1.5deg);
+    }
+
+    .montage video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+      filter: sepia(0.25) saturate(1.1) contrast(1.05);
+    }
+
+    .montage video.active { opacity: 1; }
+
+    .edu { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 2px dashed var(--line); font-size: 0.95rem; }
+    .edu strong { font-weight: 800; color: var(--ink); }
+
+    /* ── ARSENAL ── */
+    .ars-intro { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
+
+    .audio-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 36px;
+      padding: 0.35rem 0.95rem;
+      background: var(--red);
+      border: 0;
+      border-radius: 100px;
+      box-shadow: 0 3px 0 var(--red-deep);
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--cream);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .audio-toggle:hover { transform: translateY(-1px); }
+    .audio-toggle:active, .audio-toggle.playing { transform: translateY(2px); box-shadow: 0 1px 0 var(--red-deep); }
+
+    .bars { display: flex; align-items: flex-end; gap: 2px; height: 11px; }
+    .bars span { width: 2.5px; height: 100%; background: currentColor; border-radius: 1px; transform-origin: bottom; transform: scaleY(0.45); }
+    .audio-toggle.playing .bars span { animation: bar 0.8s ease-in-out infinite; }
+    .audio-toggle.playing .bars span:nth-child(2) { animation-delay: 0.2s; }
+    .audio-toggle.playing .bars span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes bar { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+
+    .ars-label { font-size: 0.875rem; font-weight: 800; color: var(--ink); margin-bottom: 0.4rem; }
+    .table-wrap { overflow-x: auto; }
+    .pl { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+    .pl th { font-weight: 700; font-size: 0.78rem; color: var(--soft); text-align: right; padding: 0 0 0.35rem; border-bottom: 1px solid var(--line); }
+    .pl td { text-align: right; padding: 0.32rem 0; border-bottom: 1px solid var(--line); }
+    .pl th:nth-child(1), .pl td:nth-child(1) { text-align: left; width: 1.8rem; }
+    .pl th:nth-child(2), .pl td:nth-child(2) { text-align: left; }
+    .pl th:nth-child(n+3), .pl td:nth-child(n+3) { width: 2.4rem; }
+    .pl tr.arsenal td { color: var(--accent); font-weight: 800; }
+    .pl tr.clickable { cursor: pointer; }
+    .pl tr.clickable:hover td { background: var(--wash); }
+    .crown { width: 13px; height: 10px; margin-left: 0.3rem; fill: currentColor; vertical-align: -1px; }
+    .table-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 0.6rem; font-size: 0.8rem; }
+
+    .text-btn {
+      background: none;
+      border: 0;
+      padding: 0.3rem 0;
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    .text-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .comp { padding: 0.35rem 0; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
+    .comp strong { display: block; font-weight: 800; color: var(--ink); }
+    .next-teams { font-weight: 800; color: var(--ink); font-size: 0.95rem; }
+    .next-info { font-size: 0.875rem; }
+    .loading { font-size: 0.875rem; color: var(--soft); }
+
+    .video-dialog { margin: auto; padding: 0; border: 0; background: transparent; max-width: min(92vw, 480px); }
+    .video-dialog::backdrop { background: rgba(20, 16, 8, 0.88); }
+    .video-dialog video { display: block; max-width: 100%; max-height: 84vh; }
+
+    .video-close {
+      display: block;
+      margin: 0.75rem auto 0;
+      background: var(--red);
+      border: 0;
+      border-radius: 100px;
+      color: var(--cream);
+      font-family: 'Nunito Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 0.5rem 1.2rem;
+      cursor: pointer;
+    }
+
+    /* ── LINKS ── */
+    .links { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
+
+    .links a {
+      color: var(--ink);
+      font-weight: 800;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 5px;
+      text-decoration-color: var(--red);
+      transition: color 0.2s ease;
+    }
+
+    .links a:hover { color: var(--butter); }
+
+    .updated { margin-top: 1rem; font-size: 0.8rem; color: var(--faint); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    /* ── PERSONAL EFFECTS ── */
+    .collection-row { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1.5rem; padding-block: 1.6rem; border-bottom: 2px dashed var(--line); }
+    .collection-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .collection-row h3 { font: 800 0.8rem/1.55 'Nunito Sans', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); padding-top: 0.3rem; }
+    .collection-row h4 { font: 400 1.6rem/1.15 'Lilita One', sans-serif; color: var(--ink); margin-bottom: 0.55rem; }
+    .entry-meta { display: block; font-size: 0.8125rem; color: var(--soft); line-height: 1.6; }
+    .football-collection .ars-intro { margin-top: 0.75rem; gap: 1rem; }
+    .football-collection .ars-intro p { font-size: 0.95rem; }
+    .fixture-preview { padding-block: 1.2rem; margin-top: 0.75rem; border-top: 1px solid var(--line); }
+    .fixture-preview .entry-meta { margin-bottom: 0.35rem; }
+    .football-details { border-top: 1px solid var(--line); }
+    .football-details summary { min-height: 44px; padding-block: 0.7rem; font-size: 0.85rem; font-weight: 800; color: var(--accent); cursor: pointer; }
+    .football-detail-body { padding-block: 0.75rem; }
+    .football-detail-body .table-wrap { margin-top: 1rem; }
+    .collection-competitions { margin-top: 1.5rem; }
+    .football-collection .table-foot { flex-wrap: wrap; }
+    .creator-list { list-style: none; margin: 0; padding: 0; }
+    .creator-list a { display: flex; align-items: center; min-height: 44px; padding-block: 0.35rem; font: 400 1.35rem/1.25 'Lilita One', sans-serif; color: var(--ink); text-decoration: none; }
+    .creator-list a:hover { color: var(--accent); }
+    .collection-intro { font-size: 0.95rem; line-height: 1.65; color: var(--soft); margin-bottom: 0.25rem; }
+    .current-list { list-style: none; margin: 0; padding: 0; font-size: 0.95rem; line-height: 1.65; color: var(--ink); }
+    .current-list li + li { margin-top: 0.8rem; }
+    .current-list.numbered li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: start; }
+
+    .current-list .n {
+      display: inline-grid;
+      place-items: center;
+      width: 1.45rem;
+      height: 1.45rem;
+      margin-top: 0.05rem;
+      border-radius: 50%;
+      background: var(--red);
+      color: var(--cream);
+      font: 400 0.85rem/1 'Lilita One', sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .list-note { grid-column: 2; margin-top: 1rem; font-size: 0.85rem; line-height: 1.6; color: var(--soft); }
+
+    /* ── FOOTER: wood paneling with its own strand ── */
+    .den { position: relative; margin-top: 2rem; }
+
+    .den .trim {
+      transform: scaleY(-1);
+      filter: drop-shadow(0 3px 0 rgba(30, 20, 10, 0.4));
+      position: relative;
+      z-index: 2;
+    }
+
+    .paneling {
+      height: clamp(190px, 22vw, 260px);
+      margin-top: -2px;
+      background-color: #6A4A30;
+      background-image:
+        radial-gradient(90% 120% at 50% 0%, rgba(255, 180, 90, 0.28), transparent 65%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='600'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09 .004' numOctaves='3' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .22 0 0 0 0 .12 0 0 0 0 .06 0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E"),
+        repeating-linear-gradient(90deg, #6E4C31 0 116px, #3E2818 116px 119px, #7A5537 119px 236px, #3E2818 236px 239px, #664429 239px 356px, #3E2818 356px 359px);
+      box-shadow: inset 0 18px 30px -12px rgba(0, 0, 0, 0.45);
+    }
+
+    .den .strand { position: absolute; left: 0; top: 0; margin-top: 4px; z-index: 3; }
+
+    @media (max-width: 640px) {
+      .page { padding-inline: 1.25rem; }
+      .rule { margin-block: 2rem; }
+      .trigger { font-size: 1.55rem; padding-block: 0.45rem; }
+      .panel-body { padding: 1.25rem 1.15rem 1.35rem; }
+      .strand { height: 96px; }
+    }
+
+    @media (max-width: 520px) {
+      .collection-row { grid-template-columns: 1fr; gap: 0.8rem; padding-block: 1.4rem; }
+      .collection-row h4 { font-size: 1.45rem; }
+      .football-collection .pl { font-size: 0.8rem; }
+      .list-note { grid-column: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .panel, .panel-body, .plus, .montage video { transition: none !important; }
+      .audio-toggle.playing .bars span, .strand .glow.twinkle { animation: none; }
+      .warm { display: none; }
+    }
+
+    /* ═══ v2: real lights, plug-in, lit type, print craft, the den ═══ */
+
+    /* No stacking context on the strands' parents, so each glow adds light
+       onto the paper and wood underneath (plus-lighter), the way bulbs do. */
+    .marquee, .den, .den .trim, .den .strand { z-index: auto; }
+
+    .strand .glow { mix-blend-mode: plus-lighter; }
+    .strand .dim { opacity: 0; transition: opacity 0.25s ease; }
+    .strand .bulb.unlit .dim { opacity: 0.55; }
+    .strand .bulb.unlit .hot { opacity: 0; }
+    .strand .glow.unlit { opacity: 0; animation: none; }
+
+    .strand .bulb.flick .hot, .strand .glow.flick { animation: flick 0.75s linear both; }
+    .strand .bulb.flick .dim { animation: flick-dim 0.75s linear both; }
+    .strand .bulb.flick.late .hot, .strand .glow.flick.late { animation: stutter 1.7s linear both; }
+    .strand .bulb.flick.late .dim { animation: stutter-dim 1.7s linear both; }
+
+    @keyframes flick {
+      0% { opacity: 0; } 10% { opacity: 1; } 18% { opacity: 0.12; }
+      30% { opacity: 1; } 42% { opacity: 0.4; } 60%, 100% { opacity: 1; }
+    }
+    @keyframes flick-dim {
+      0% { opacity: 0.55; } 10% { opacity: 0; } 18% { opacity: 0.45; }
+      30% { opacity: 0; } 42% { opacity: 0.3; } 60%, 100% { opacity: 0; }
+    }
+    @keyframes stutter {
+      0% { opacity: 0; } 7% { opacity: 0.8; } 11% { opacity: 0; } 30% { opacity: 0; }
+      33% { opacity: 0.9; } 37% { opacity: 0.1; } 54% { opacity: 0; } 61% { opacity: 1; }
+      65% { opacity: 0.25; } 74%, 100% { opacity: 1; }
+    }
+    @keyframes stutter-dim {
+      0% { opacity: 0.55; } 7% { opacity: 0.1; } 11% { opacity: 0.55; } 30% { opacity: 0.55; }
+      33% { opacity: 0.05; } 37% { opacity: 0.5; } 54% { opacity: 0.55; } 61% { opacity: 0; }
+      65% { opacity: 0.4; } 74%, 100% { opacity: 0; }
+    }
+
+    /* Light on the type: the name picks up the bulbs above it once they're on.
+       The red offset is the second ink, a hair out of register. */
+    .name {
+      color: transparent;
+      text-shadow: none;
+      background:
+        linear-gradient(180deg, transparent 8%, var(--cream) 80%),
+        var(--tint, linear-gradient(var(--cream), var(--cream)));
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: drop-shadow(3px 3px 0 var(--red)) drop-shadow(0 9px 10px rgba(14, 16, 4, 0.35));
+      transition: filter 0.6s ease;
+    }
+
+    .name.lit {
+      filter: drop-shadow(3px 3px 0 var(--red)) drop-shadow(0 9px 10px rgba(14, 16, 4, 0.35)) drop-shadow(0 -2px 16px rgba(255, 200, 120, 0.28));
+    }
+
+    .trigger { text-shadow: -1px 0 0 rgba(226, 66, 46, 0.55), 0 3px 3px rgba(14, 16, 4, 0.5); }
+
+    /* Card stock: rough deckled edge, grain, halftone shading on the far side from the lights */
+    .panel-body {
+      position: relative;
+      isolation: isolate;
+      background: none;
+      box-shadow: none;
+    }
+
+    .panel-body::before,
+    .panel-body::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      border-radius: 3px;
+    }
+
+    .panel-body::before {
+      background-color: var(--cream);
+      background-image: var(--grain-soft), var(--fibers);
+      background-blend-mode: multiply, multiply;
+      box-shadow: 0 3px 0 rgba(30, 30, 10, 0.3), 0 16px 28px -14px rgba(10, 12, 4, 0.6);
+      filter: url(#deckle);
+    }
+
+    .panel-body::after {
+      background: radial-gradient(circle, rgba(60, 46, 20, 0.2) 0.85px, transparent 1.25px) 0 0 / 4.5px 4.5px;
+      -webkit-mask-image: linear-gradient(160deg, transparent 50%, #000 100%);
+      mask-image: linear-gradient(160deg, transparent 50%, #000 100%);
+    }
+
+    /* ── THE DEN ── */
+    .den { margin-top: 2.5rem; }
+
+    .paneling {
+      height: clamp(340px, 34vw, 430px);
+      background-image:
+        radial-gradient(90% 70% at 50% 0%, rgba(255, 180, 90, 0.22), transparent 70%),
+        linear-gradient(to top, #2B1A0E 0 12px, #4A2E19 12px 15px, transparent 15px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='600'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09 .004' numOctaves='3' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .22 0 0 0 0 .12 0 0 0 0 .06 0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E"),
+        repeating-linear-gradient(90deg, #6E4C31 0 116px, #3E2818 116px 119px, #7A5537 119px 236px, #3E2818 236px 239px, #664429 239px 356px, #3E2818 356px 359px);
+    }
+
+
+    @media (max-width: 640px) {
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .strand .bulb.flick .hot, .strand .glow.flick, .strand .bulb.flick .dim { animation: none; }
+      .tv.on::before, .tv.switching-off .tv-flash { animation: none; }
+    }
+
+    /* ═══ v3: the TV is a wide '70s set built into the paneling, playing Christmas radio ═══ */
+    .paneling {
+      height: auto;
+      display: grid;
+      place-items: center;
+      padding: clamp(118px, 12vw, 150px) 1rem clamp(48px, 6vw, 72px);
+    }
+
+    .tv {
+      position: relative;
+      left: auto;
+      bottom: auto;
+      transform: none;
+      width: min(780px, 94vw);
+      aspect-ratio: auto;
+      filter: drop-shadow(0 22px 24px rgba(10, 4, 0, 0.6));
+    }
+
+    .tv::before {
+      content: '';
+      position: absolute;
+      inset: -18% -14% -20%;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(closest-side at 40% 50%, rgba(90, 190, 215, 0.16), transparent);
+    }
+
+    .tv.on::before { background: radial-gradient(closest-side at 40% 50%, rgba(200, 220, 255, 0.3), transparent); }
+
+    .tv-case {
+      padding: clamp(7px, 1.5%, 13px);
+      border-radius: clamp(14px, 3%, 26px);
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 3px),
+        linear-gradient(180deg, #EEEAE1 0%, #BDB7AB 16%, #8E887D 52%, #C7C2B6 84%, #6E695F 100%);
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.75),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.4),
+        inset 2px 0 0 rgba(255, 255, 255, 0.35),
+        inset -2px 0 0 rgba(0, 0, 0, 0.3);
+    }
+
+    .tv-face {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 20%;
+      gap: 2.2%;
+      padding: 1.8%;
+      border-radius: clamp(8px, 2%, 18px);
+      background: #17130F;
+      box-shadow: inset 0 0 0 2px #0A0806, inset 0 8px 16px rgba(0, 0, 0, 0.85);
+    }
+
+    .tv-surround {
+      padding: 3.4% 3.8%;
+      border-radius: 7% / 10%;
+      background-color: #A99C82;
+      background-image: var(--grain-soft), linear-gradient(180deg, #C2B69D, #A09379 55%, #877B63);
+      background-blend-mode: multiply, normal;
+      box-shadow:
+        inset 0 2px 1px rgba(255, 255, 255, 0.4),
+        inset 0 -4px 6px rgba(0, 0, 0, 0.35),
+        0 0 0 2px #2A241C;
+    }
+
+    .tv-screen {
+      position: relative;
+      left: auto;
+      top: auto;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      border-radius: 10% / 15%;
+      overflow: hidden;
+      isolation: isolate;
+      background: #0C2F3A;
+      box-shadow: 0 0 0 3px #3B342A, 0 0 0 5px #75694F, 0 0 0 7px rgba(0, 0, 0, 0.35);
+      cursor: auto;
+    }
+
+    .tv-scene, .tv-player, .tv-screen canvas, .tv-glass, .tv-flash, .tv-hit, .tv-osd { position: absolute; inset: 0; }
+    .tv-scene { transition: opacity 0.4s ease; }
+    .tv-scene > svg { width: 100%; height: 100%; display: block; }
+    .tv.on .tv-scene { opacity: 0; }
+
+    .tv-snow {
+      position: absolute;
+      inset: -100% 0 0;
+      background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.9) 1.2px, transparent 1.8px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.7) 1px, transparent 1.6px);
+      background-size: 60px 60px, 90px 90px;
+      background-position: 0 0, 30px 40px;
+      animation: snow 9s linear infinite;
+      opacity: 0.8;
+    }
+
+    .tv-snow.far { background-size: 34px 34px, 52px 52px; opacity: 0.4; animation-duration: 16s; filter: blur(0.4px); }
+
+    @keyframes snow { to { transform: translate3d(-24px, 50%, 0); } }
+
+    .tv-title {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: 0.45rem;
+      padding-bottom: 24%;
+      color: #FBF4DC;
+      font: 400 clamp(1.4rem, 4.4vw, 2.6rem)/1 'Lilita One', sans-serif;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      text-shadow: 3px 3px 0 #0E3E4B, 0 0 18px rgba(170, 235, 255, 0.55);
+    }
+
+    .tv-title svg { width: clamp(24px, 4vw, 38px); height: auto; filter: drop-shadow(2px 2px 0 #0E3E4B); }
+
+    .tv-player { opacity: 0; transition: opacity 0.4s ease; overflow: hidden; }
+    .tv.on .tv-player { opacity: 1; }
+    .tv-player iframe { position: absolute; top: 0; left: -5.6%; width: 111.2%; height: 100%; border: 0; pointer-events: none; filter: saturate(1.15) contrast(1.08) sepia(0.12); }
+
+    .tv-screen canvas { width: 100%; height: 100%; opacity: 0; image-rendering: pixelated; }
+    .tv.tuning .tv-screen canvas { opacity: 0.9; }
+
+    .tv-osd {
+      inset: 7% 8% auto auto;
+      color: #9BFF9E;
+      font: 400 clamp(1rem, 2.6vw, 1.6rem)/1 'Lilita One', sans-serif;
+      letter-spacing: 0.04em;
+      text-shadow: 0 0 8px rgba(120, 255, 130, 0.9);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .tv-osd.show { opacity: 1; }
+    .tv-osd .vol-bar { display: inline-flex; gap: 0.12em; margin-left: 0.35em; vertical-align: -0.05em; }
+    .tv-osd .vol-bar i { width: 0.28em; height: 0.8em; background: currentColor; box-shadow: 0 0 8px rgba(120, 255, 130, 0.9); opacity: 0.22; }
+    .tv-osd .vol-bar i.on { opacity: 1; }
+
+    .tv-glass {
+      pointer-events: none;
+      background:
+        linear-gradient(125deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.05) 24%, transparent 25%),
+        repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px),
+        radial-gradient(ellipse at center, transparent 52%, rgba(0, 0, 0, 0.6) 100%);
+      box-shadow: inset 0 0 40px 12px rgba(0, 0, 0, 0.55);
+    }
+
+    .tv-flash { background: #EAF6FF; opacity: 0; pointer-events: none; }
+
+    .tv-hit {
+      z-index: 2;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      border-radius: inherit;
+    }
+
+    .tv-hit:focus-visible { outline: 3px solid var(--butter); outline-offset: -6px; }
+
+    .tv-controls {
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      gap: 6%;
+      padding: 9% 9%;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #27221B, #14110D);
+      box-shadow: inset 0 0 0 1px #3D352B, inset 0 4px 10px rgba(0, 0, 0, 0.7);
+    }
+
+    .tv-group { display: grid; justify-items: center; gap: 6px; }
+
+    .tv-steps {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 4px;
+    }
+
+    .tv-label {
+      font: 800 clamp(0.6rem, 0.95vw, 0.78rem)/1 'Nunito Sans', sans-serif;
+      letter-spacing: 0.04em;
+      color: #E9E1C9;
+      white-space: nowrap;
+    }
+
+    .tv-step {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: clamp(22px, 2.3vw, 30px);
+      aspect-ratio: 1;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      cursor: pointer;
+      background: radial-gradient(circle at 35% 30%, #FFFFFF, #CFCAC0 45%, #8D877C 100%);
+      box-shadow: 0 2px 0 #0B0907, 0 0 0 1px #2C2822, inset 0 -2px 3px rgba(0, 0, 0, 0.25);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+
+    .tv-step svg { width: 62%; height: 62%; fill: none; stroke: #2C2822; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .tv-step:hover { filter: brightness(1.08); }
+    .tv-step:active { transform: translateY(2px); box-shadow: 0 0 0 #0B0907, 0 0 0 1px #2C2822, inset 0 -1px 2px rgba(0, 0, 0, 0.25); }
+    .tv-step:focus-visible { outline: 2px solid var(--butter); outline-offset: 2px; }
+
+    .tv-knob {
+      display: block;
+      width: 84%;
+      aspect-ratio: 1;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      border-radius: 50%;
+    }
+
+    .tv-knob svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .tv-knob:hover .tv-knob-body { filter: brightness(1.08); }
+    .tv-knob:focus-visible { outline: 2px solid var(--butter); outline-offset: 2px; }
+    .tv-turn { transform: rotate(var(--turn, 0deg)); transform-origin: 50px 50px; transition: transform 0.45s var(--ease); }
+    .tv-dial-numbers text { font: 800 8.5px 'Nunito Sans', sans-serif; fill: #E9E1C9; text-anchor: middle; dominant-baseline: central; }
+
+    .tv-grille {
+      min-height: 36px;
+      border-radius: 6px;
+      background: repeating-linear-gradient(0deg, #0B0907 0 3px, #353027 3px 5px, #0B0907 5px 6px);
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.85), 0 0 0 1px #3D352B;
+    }
+
+    @media (max-width: 560px) {
+      .tv-face { grid-template-columns: minmax(0, 1fr) 22%; }
+      .tv-dial-numbers { display: none; }
+      .tv-controls { grid-template-rows: auto auto; align-content: space-evenly; padding: 6px 5px; gap: 6px; }
+      .tv-group { gap: 4px; }
+      .tv-knob { width: 54%; }
+      .tv-step { width: 20px; }
+      .tv-steps { flex-wrap: wrap; justify-content: center; row-gap: 4px; column-gap: 6px; }
+      .tv-label { order: -1; width: 100%; text-align: center; font-size: 0.6rem; }
+      .tv-grille { display: none; }
+    }
+
+    .tv.switching-off .tv-flash { animation: crt-off 0.45s ease-in both; }
+
+    @keyframes crt-off {
+      0% { opacity: 0.9; transform: scale(1, 1); }
+      45% { opacity: 1; transform: scale(1, 0.015); }
+      100% { opacity: 0; transform: scale(0, 0.015); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tv-snow { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mottle" aria-hidden="true"></div>
+  <div class="warm" aria-hidden="true"></div>
+
+  <header class="marquee" aria-hidden="true">
+    <div class="band"></div>
+    <div class="trim"></div>
+    <svg class="strand" data-seed="3"></svg>
+  </header>
+
+  <main class="page">
+    <header class="top">
+      <h1 class="name">Sam Rahim</h1>
+    </header>
+
+<p class="bio">I grow businesses and build things you can hold, visit, or experience. For the last decade I ran operations and growth at startups like <a href="https://instagram.com/streetfc" target="_blank" rel="noopener">Street FC</a>, <a href="https://instagram.com/switchyards" target="_blank" rel="noopener">Switchyards</a> and <a href="https://guild.com" target="_blank" rel="noopener">Guild</a>.</p>
+    
+
+    <div class="rule" role="presentation"></div>
+
+    <ul class="list">
+      <li class="item" id="projects">
+        <h2><button class="trigger" type="button" aria-expanded="false" aria-controls="p-projects"><span class="plus" aria-hidden="true"></span>Current Projects</button></h2>
+        <div class="panel" id="p-projects">
+          <div class="panel-inner">
+            <div class="panel-body">
+              <div class="roles">
+                <div class="role">
+                  <a class="project-link" href="https://playextratimes.com" target="_blank" rel="noopener">The Extra Times</a>
+                  <p class="role-desc">A newspaper of football games, puzzles and challenges.</p>
+                </div>
+                <div class="role">
+                  <a class="project-link" href="https://playperformancereview.com" target="_blank" rel="noopener">The Performance Review</a>
+                  <p class="role-desc">A monthly newspaper of business games and puzzles.</p>
+                </div>
+                <div class="role">
+                  <a class="project-link" href="https://newspaperdepartment.com" target="_blank" rel="noopener">Newspaper Department</a>
+                  <p class="role-desc">Newspapers people play, made for brands.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="item" id="work">
+        <h2><button class="trigger" type="button" aria-expanded="false" aria-controls="p-work"><span class="plus" aria-hidden="true"></span>Work</button></h2>
+        <div class="panel" id="p-work">
+          <div class="panel-inner">
+            <div class="panel-body">
+              <div class="roles">
+                <div class="role">
+                  <div class="role-head"><span class="role-co">Newspaper Department</span><span class="role-years">2026–now</span></div>
+                  <p class="role-title">Founder</p>
+                  <p class="role-desc">I publish game newspapers and make them for brands.</p>
+                  <a class="more" href="https://newspaperdepartment.com" target="_blank" rel="noopener">See the papers <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+                <div class="role">
+                  <div class="role-head"><span class="role-co">Consulting</span><span class="role-years">2026–now</span></div>
+                  <p class="role-title">Independent Consultant</p>
+                  <p class="role-desc">I work with founders&nbsp;+&nbsp;operators on whatever is standing between them and more revenue.</p>
+                </div>
+                <div class="role">
+                  <div class="role-head"><span class="role-co">Switchyards</span><span class="role-years">2025</span></div>
+                  <p class="role-title">Go To Market&nbsp;+&nbsp;Special Projects</p>
+                  <p class="role-desc">Ran our influencer and creator program, field marketing, and growth projects. Opened and sold out 8 clubs.</p>
+                </div>
+                <div class="role">
+                  <div class="role-head"><span class="role-co">Street FC</span><span class="role-years">2021–2025</span></div>
+                  <p class="role-title">Head of Operations</p>
+                  <p class="role-desc">Venture-backed global football brand. Grew it to millions in revenue, with Nike, Adidas, and EA Sports as partners. Fundamentally changed the way soccer looks in the United States.</p>
+                  <div class="montage" id="montage">
+                    <video data-src="video/streetfc-secreto.mp4" data-poster="video/streetfc-secreto.webp" aria-label="Secreto Maximus" muted loop playsinline preload="none" class="active"></video>
+                    <video data-src="video/streetfc-miami.mp4" data-poster="video/streetfc-miami.webp" aria-label="Area Futbol 305 Miami" muted loop playsinline preload="none"></video>
+                    <video data-src="video/streetfc-rbl-drop.mp4" data-poster="video/streetfc-rbl-drop.webp" aria-label="Red Bull Leipzig kit drop" muted loop playsinline preload="none"></video>
+                    <video data-src="video/streetfc-philly.mp4" data-poster="video/streetfc-philly.webp" aria-label="EA FC Philadelphia" muted loop playsinline preload="none"></video>
+                    <video data-src="video/streetfc-rbl-kit.mp4" data-poster="video/streetfc-rbl-kit.webp" aria-label="RBL kit drop" muted loop playsinline preload="none"></video>
+                  </div>
+                </div>
+                <div class="role">
+                  <div class="role-head"><span class="role-co">Guild Education</span><span class="role-years">2021–2022</span></div>
+                  <p class="role-title">Associate, Product Operations</p>
+                  <p class="role-desc">Guild helps working adults access free education. On the product team, I shipped work on our data exchange product and ran internal product operations.</p>
+                </div>
+                <div class="role">
+                  <div class="role-head"><span class="role-co">The Walt Disney Company</span><span class="role-years">2019–2021</span></div>
+                  <p class="role-title">Operations Manager</p>
+                  <p class="role-desc">Built and ran luxury group travel experiences around the world. Started as an intern and earned a full-time role. Also where I met my wife.</p>
+                </div>
+                <div class="role">
+                  <div class="role-head"><span class="role-co">Lokal Travel</span><span class="role-years">2017–2019</span></div>
+                  <p class="role-title">The Generalist Intern</p>
+                  <p class="role-desc">Lokal Travel helps travelers find locally-run tour operators, keeping tourism dollars in the destination. I took on whatever needed doing.</p>
+                </div>
+              </div>
+              <p class="edu"><strong>Education</strong> &nbsp;University of California, Irvine</p>
+            </div>
+          </div>
+        </div>
+      </li>
+
+      <li class="item" id="personal-effects">
+        <h2><button class="trigger" type="button" aria-expanded="false" aria-controls="p-personal-effects"><span class="plus" aria-hidden="true"></span>Personal Effects</button></h2>
+        <div class="panel" id="p-personal-effects">
+          <div class="panel-inner">
+            <div class="panel-body">
+              <p class="collection-intro">What I’m doing now and a few things I like.</p>
+              <section class="collection-row" aria-labelledby="currently-heading">
+                <h3 id="currently-heading">Currently</h3>
+                <ol class="current-list numbered">
+                  <li><span class="n" aria-hidden="true">1</span>Building a rhythm with a newborn.</li>
+                </ol>
+              </section>
+              <section class="collection-row" aria-labelledby="next-heading">
+                <h3 id="next-heading">Next on the list</h3>
+                <ol class="current-list numbered" start="2">
+                  <li><span class="n" aria-hidden="true">2</span>Turning the patio into a great outdoor space.</li>
+                  <li><span class="n" aria-hidden="true">3</span>Perfecting a thin, chewy homemade tortilla for breakfast burritos.</li>
+                </ol>
+                <p class="list-note">#1 decides if I get to either.</p>
+              </section>
+              <section class="collection-row" aria-labelledby="businesses-heading">
+                <h3 id="businesses-heading">Businesses &amp; Products</h3>
+                <ul class="creator-list">
+                  <li><a href="https://www.newspaperclub.com/" target="_blank" rel="noopener">Newspaper Club</a></li>
+                  <li><a href="https://ugmonk.com/products/discbound-analog" target="_blank" rel="noopener">Ugmonk Discbound Analog</a></li>
+                  <li><a href="https://us.mustardmade.com/collections/mustard-made-lockers" target="_blank" rel="noopener">Mustard Made</a></li>
+                </ul>
+              </section>
+              <section class="collection-row" aria-labelledby="reading-heading">
+                <h3 id="reading-heading">Watching</h3>
+                <ul class="creator-list">
+                  <li><a href="https://www.youtube.com/@JoshuaWeissman" target="_blank" rel="noopener">Joshua Weissman</a></li>
+                  <li><a href="https://www.youtube.com/@marcusmilione1" target="_blank" rel="noopener">Marcus Milione</a></li>
+                  <li><a href="https://www.youtube.com/@orenmeetsworld" target="_blank" rel="noopener">Orenmeetsworld</a></li>
+                </ul>
+              </section>
+              <section class="collection-row" aria-labelledby="football-heading">
+                <h3 id="football-heading">Arsenal</h3>
+                <div class="collection-entries football-collection">
+                  <h4>North London Forever</h4>
+              <div class="ars-intro">
+                <p>Arsenal since '95. </p>
+                <button class="audio-toggle" id="audioToggle" type="button" onclick="toggleAudio()">
+                  <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="audio-text">Play</span>
+                </button>
+              </div>
+              <audio id="arsenalAudio" preload="none" src="arsenal-audio.mp3"></audio>
+                  <div class="fixture-preview">
+                    <p class="entry-meta">Next match</p>
+                    <div id="arsenalNextMatch"><p class="loading">Loading the next match</p></div>
+                  </div>
+                  <details class="football-details">
+                    <summary>Table &amp; competitions</summary>
+                    <div class="football-detail-body">
+                      <p class="ars-label" id="plHeading">Premier League</p>
+                      <p id="arsenalSeasonNote" class="entry-meta">Live table below.</p>
+                      <div class="table-wrap">                    <table class="pl">
+                      <thead><tr><th>#</th><th>Club</th><th>GP</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr></thead>
+                      <tbody id="plBody"><tr><td colspan="7" class="loading">Loading the table</td></tr></tbody>
+                    </table></div>
+                  <div class="table-foot">
+                    <button class="text-btn" id="tableToggle" type="button" onclick="toggleTable()">Full table</button>
+                    <span id="arsenalUpdated"></span>
+                  </div>
+                      <div class="collection-competitions"><p class="ars-label" id="compHeading">Competitions</p><div id="arsenalCompetitions"><p class="loading">Loading</p></div></div>
+                    </div>
+                  </details>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </li>
+
+    </ul>
+
+    <div class="rule" role="presentation"></div>
+
+<nav class="links" aria-label="Contact">
+      <a href="mailto:sam@samrahim.com">sam@samrahim.com</a>
+      <a href="https://www.linkedin.com/in/sam-rahim/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+    <p class="updated">Updated <time datetime="2026-12-08">December 8, 2026</time></p>
+  </main>
+
+  <footer class="den" aria-label="The den">
+    <div class="trim" aria-hidden="true"></div>
+    <div class="paneling">
+      <div class="tv">
+        <div class="tv-case">
+          <div class="tv-face">
+            <div class="tv-surround">
+              <div class="tv-screen">
+                <div class="tv-scene" aria-hidden="true">
+                  <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+                    <defs>
+                      <linearGradient id="tvs-sky" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#2E8AA0"/><stop offset=".55" stop-color="#17586A"/><stop offset="1" stop-color="#0D3B48"/>
+                      </linearGradient>
+                      <radialGradient id="tvs-moon"><stop offset="0" stop-color="#FFF6D8" stop-opacity=".9"/><stop offset=".25" stop-color="#FFF6D8" stop-opacity=".35"/><stop offset="1" stop-color="#FFF6D8" stop-opacity="0"/></radialGradient>
+                      <radialGradient id="tvs-win"><stop offset="0" stop-color="#FFD877" stop-opacity=".8"/><stop offset="1" stop-color="#FFD877" stop-opacity="0"/></radialGradient>
+                    </defs>
+                    <rect width="320" height="200" fill="url(#tvs-sky)"/>
+                    <circle cx="250" cy="42" r="46" fill="url(#tvs-moon)"/>
+                    <circle cx="250" cy="42" r="10" fill="#FBF3D9" opacity=".9"/>
+                    <g fill="#E6F6F8">
+                      <circle cx="22" cy="18" r=".9"/><circle cx="58" cy="40" r=".7"/><circle cx="91" cy="14" r="1"/><circle cx="128" cy="31" r=".7"/>
+                      <circle cx="160" cy="12" r=".9"/><circle cx="196" cy="44" r=".6"/><circle cx="212" cy="20" r=".8"/><circle cx="292" cy="16" r=".9"/>
+                      <circle cx="304" cy="64" r=".6"/><circle cx="40" cy="70" r=".6"/><circle cx="110" cy="60" r=".8"/><circle cx="180" cy="72" r=".6"/>
+                    </g>
+                    <path d="M0 132C50 112 96 118 140 128C190 140 236 112 320 120V200H0Z" fill="#4E9FAE" opacity=".55"/>
+                    <g fill="#1E6475">
+                      <path d="M36 128l9-24 9 24zM39 114l6-16 6 16z"/><path d="M58 124l7-19 7 19zM60 112l5-13 5 13z"/>
+                      <path d="M262 122l8-22 8 22zM265 109l5-14 5 14z"/><path d="M284 124l6-17 6 17z"/>
+                    </g>
+                    <g>
+                      <path d="M150 126h28v-14l-14-11-14 11z" fill="#256C7D"/>
+                      <path d="M146 113l18-15 18 15" fill="none" stroke="#DDF2F4" stroke-width="2.4" stroke-linejoin="round"/>
+                      <rect x="156" y="114" width="5" height="5" fill="#FFD877"/><rect x="167" y="114" width="5" height="5" fill="#FFD877"/>
+                      <circle cx="164" cy="117" r="16" fill="url(#tvs-win)"/>
+                      <path d="M196 128h20v-10l-10-8-10 8z" fill="#2A7384"/>
+                      <path d="M193 119l13-11 13 11" fill="none" stroke="#DDF2F4" stroke-width="2" stroke-linejoin="round"/>
+                      <rect x="203" y="119" width="5" height="5" fill="#FFD877"/>
+                      <circle cx="205" cy="121" r="12" fill="url(#tvs-win)"/>
+                    </g>
+                    <path d="M0 150C60 132 120 140 170 150C230 162 270 140 320 146V200H0Z" fill="#9AD7DE" opacity=".6"/>
+                    <path d="M0 170C70 158 150 166 210 172C260 177 290 168 320 170V200H0Z" fill="#C9EEF1" opacity=".55"/>
+                  </svg>
+                  <span class="tv-snow"></span>
+                  <span class="tv-snow far"></span>
+                  <span class="tv-title">
+                    <svg width="34" height="26" viewBox="0 0 34 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h5l7-6v20l-7-6H3z" fill="currentColor"/><path d="M20 8.5a6 6 0 0 1 0 9M24 5a11 11 0 0 1 0 16M28 1.5a16 16 0 0 1 0 23"/></svg>
+                    Press play
+                  </span>
+                </div>
+                <div class="tv-player"><div id="tvPlayer"></div></div>
+                <canvas width="96" height="60" aria-hidden="true"></canvas>
+                <span class="tv-osd" aria-hidden="true"></span>
+                <span class="tv-glass" aria-hidden="true"></span>
+                <span class="tv-flash" aria-hidden="true"></span>
+                <button class="tv-hit" type="button" aria-label="Turn on the TV and play Christmas music" aria-pressed="false"></button>
+              </div>
+            </div>
+            <div class="tv-controls">
+              <div class="tv-group">
+              <button class="tv-knob tv-channel" type="button" aria-label="Next channel">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <g class="tv-dial-numbers"></g>
+                  <g class="tv-knob-body"></g>
+                  <g class="tv-turn"><rect x="45" y="22" width="10" height="56" rx="5" fill="url(#knob-bar)" stroke="#3A352D" stroke-width="1"/><rect x="47.5" y="25" width="2.2" height="20" rx="1.1" fill="#fff" opacity=".7"/></g>
+                </svg>
+              </button>
+              <div class="tv-steps">
+                <button class="tv-step" type="button" data-ch="-1" aria-label="Previous channel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
+                <span class="tv-label">Channel</span>
+                <button class="tv-step" type="button" data-ch="1" aria-label="Next channel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+              </div>
+              </div>
+              <div class="tv-group">
+              <button class="tv-knob tv-volume" type="button" aria-label="Mute" aria-pressed="false">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <g class="tv-dial-numbers"></g>
+                  <g class="tv-knob-body"></g>
+                  <g class="tv-turn"><rect x="45" y="22" width="10" height="56" rx="5" fill="url(#knob-bar)" stroke="#3A352D" stroke-width="1"/><rect x="47.5" y="25" width="2.2" height="20" rx="1.1" fill="#fff" opacity=".7"/></g>
+                </svg>
+              </button>
+              <div class="tv-steps">
+                <button class="tv-step" type="button" data-vol="-1" aria-label="Volume down"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg></button>
+                <span class="tv-label">Volume</span>
+                <button class="tv-step" type="button" data-vol="1" aria-label="Volume up"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9"/></svg></button>
+              </div>
+              </div>
+              <div class="tv-grille" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <defs>
+            <radialGradient id="knob-chrome" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#FBF8F0"/><stop offset=".4" stop-color="#C9C3B6"/><stop offset=".8" stop-color="#6E685D"/><stop offset="1" stop-color="#3E3A33"/></radialGradient>
+            <radialGradient id="knob-cap" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#EEEAE0"/><stop offset=".6" stop-color="#9E978A"/><stop offset="1" stop-color="#5C564C"/></radialGradient>
+            <linearGradient id="knob-bar" x1="0" x2="1"><stop offset="0" stop-color="#77716A"/><stop offset=".45" stop-color="#F2EEE4"/><stop offset="1" stop-color="#77716A"/></linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+    <svg class="strand" data-seed="11" aria-hidden="true"></svg>
+  </footer>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="deckle" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="7" result="n"/>
+      <feDisplacementMap in="SourceAlpha" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="edge"/>
+      <feComposite in="SourceGraphic" in2="edge" operator="in"/>
+    </filter>
+  </svg>
+
+  <script>
+    // ── C9 strands: painted, ribbed glass on a twisted two-strand wire.
+    //    They plug in on load (one bulb catches late); the den's strand plugs in when it scrolls into view. ──
+    (function () {
+      var NS = 'http://www.w3.org/2000/svg';
+      var COLORS = [
+        { base: '#D93A26', light: '#FF9E74', dark: '#741709', glow: '#FF6A3D' },
+        { base: '#1F8DB5', light: '#93E5F8', dark: '#0A3A50', glow: '#3FC4F0' },
+        { base: '#EFAA2E', light: '#FFEBAE', dark: '#87570A', glow: '#FFC94D' },
+        { base: '#3A9447', light: '#AAEBA4', dark: '#114619', glow: '#5FE070' },
+        { base: '#2B5BB0', light: '#A0C3FF', dark: '#0C275E', glow: '#5F8EFF' },
+        { base: '#EC7424', light: '#FFCB8E', dark: '#7A3306', glow: '#FF9440' }
+      ];
+      var CREAM = '#F0EBD2';
+      var GLASS = 'M-8.5 18C-13.5 26-14 39-10.5 48C-7.5 56-3.2 64 0 64C3.2 64 7.5 56 10.5 48C14 39 13.5 26 8.5 18Z';
+      var SOCKET = 'M-7.5 -3H7.5L6.4 19H-6.4Z';
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var strands = [];
+
+      function el(name, attrs, parent) {
+        var n = document.createElementNS(NS, name);
+        for (var k in attrs) n.setAttribute(k, attrs[k]);
+        if (parent) parent.appendChild(n);
+        return n;
+      }
+      function stops(g, list) {
+        list.forEach(function (s) { el('stop', { offset: s[0], 'stop-color': s[1], 'stop-opacity': s[2] }, g); });
+      }
+      function rng(seed) {
+        return function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+      }
+      function mix(a, b, t) {
+        var pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
+        var out = [16, 8, 0].map(function (s) {
+          var x = (pa >> s) & 255, y = (pb >> s) & 255;
+          return Math.round(x + (y - x) * t);
+        });
+        return 'rgb(' + out.join(',') + ')';
+      }
+
+      function defs(svg, id) {
+        var d = el('defs', {}, svg);
+        el('path', { d: GLASS }, el('clipPath', { id: id + 'clip' }, d));
+        COLORS.forEach(function (c, i) {
+          stops(el('radialGradient', { id: id + 'g' + i }, d), [[0, c.glow, 0.85], [0.28, c.glow, 0.38], [0.62, c.base, 0.12], [1, c.base, 0]]);
+          stops(el('linearGradient', { id: id + 'b' + i, x1: 0, x2: 1 }, d), [[0, c.dark, 1], [0.27, c.base, 1], [0.5, c.light, 1], [0.73, c.base, 1], [1, c.dark, 1]]);
+        });
+        stops(el('radialGradient', { id: id + 'hot' }, d), [[0, '#FFFDF2', 1], [0.35, '#FFF1BE', 0.75], [1, '#FFE08A', 0]]);
+        stops(el('linearGradient', { id: id + 'neck', x1: 0, y1: 0, x2: 0, y2: 1 }, d), [[0, '#000', 0.5], [0.32, '#000', 0]]);
+        stops(el('linearGradient', { id: id + 'sock', x1: 0, x2: 1 }, d), [[0, '#4A4135', 1], [0.28, '#1C1813', 1], [1, '#0B0907', 1]]);
+        stops(el('linearGradient', { id: id + 'metal', x1: 0, x2: 1 }, d), [[0, '#6F6A5F', 1], [0.45, '#ECE7D8', 1], [1, '#77726A', 1]]);
+        stops(el('linearGradient', { id: id + 'brass', x1: 0, x2: 1 }, d), [[0, '#7A5A22', 1], [0.5, '#E8C982', 1], [1, '#7A5A22', 1]]);
+        var p = el('pattern', { id: id + 'dots', width: 3.2, height: 3.2, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(30)' }, d);
+        el('circle', { cx: 1.6, cy: 1.6, r: 0.7, fill: '#140F05' }, p);
+        el('feGaussianBlur', { stdDeviation: 2.6 }, el('filter', { id: id + 'blur', x: '-60%', y: '-60%', width: '220%', height: '220%' }, d));
+      }
+
+      function draw(svg) {
+        var id = 's' + svg.dataset.seed;
+        var r = rng(+svg.dataset.seed);
+        var box = svg.getBoundingClientRect();
+        var w = box.width, small = w < 640;
+        var gap = small ? 64 : 84, span = gap * 2, sag = small ? 22 : 28, y0 = 6;
+        var n = Math.ceil(w / span) + 1;
+        var off = (w - (n - 1) * span) / 2;
+        var lit = svg.dataset.lit === '1';
+        svg.replaceChildren();
+        svg.setAttribute('viewBox', '0 0 ' + w + ' ' + box.height);
+        defs(svg, id);
+
+        var shadows = el('g', { filter: 'url(#' + id + 'blur)', opacity: 0.42 }, svg);
+        var glows = el('g', {}, svg);
+        var wireLayer = el('g', { fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
+
+        // centerline of the swags, sampled every ~1.5px
+        var pts = [], hang = [], s = 0;
+        for (var i = 0; i < n - 1; i++) {
+          var x0 = off + i * span, x1 = x0 + span, xm = (x0 + x1) / 2, ym = y0 + sag * 2;
+          var steps = Math.ceil(span / 1.5);
+          for (var k = (i ? 1 : 0); k <= steps; k++) {
+            var t = k / steps;
+            var x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * xm + t * t * x1;
+            var y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * ym + t * t * y0;
+            var dx = 2 * (1 - t) * (xm - x0) + 2 * t * (x1 - xm);
+            var dy = 2 * (1 - t) * (ym - y0) + 2 * t * (y0 - ym);
+            var len = Math.hypot(dx, dy);
+            if (pts.length) s += Math.hypot(x - pts[pts.length - 1].x, y - pts[pts.length - 1].y);
+            pts.push({ x: x, y: y, nx: -dy / len, ny: dx / len, s: s });
+          }
+          [0.25, 0.75].forEach(function (t) {
+            var x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * xm + t * t * x1;
+            var y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * ym + t * t * y0;
+            var dx = 2 * (1 - t) * (xm - x0) + 2 * t * (x1 - xm);
+            var dy = 2 * (1 - t) * (ym - y0) + 2 * t * (y0 - ym);
+            hang.push([x, y, Math.atan2(dy, dx) * 57.3 * 0.35]);
+          });
+          // brass cup hook where the wire is tacked to the trim
+          var hook = el('g', {}, svg);
+          el('circle', { cx: x0, cy: y0 - 1, r: 2.6, fill: 'url(#' + id + 'brass)', stroke: '#5A4218', 'stroke-width': 0.6 }, hook);
+        }
+        el('circle', { cx: off + (n - 1) * span, cy: y0 - 1, r: 2.6, fill: 'url(#' + id + 'brass)', stroke: '#5A4218', 'stroke-width': 0.6 }, svg);
+
+        // two strands twisted round each other: back halves first, front halves on top
+        var amp = 1.7, period = 11;
+        var segs = { back: '', front: '', hi: '' };
+        [1, -1].forEach(function (sign) {
+          var cur = null, d = { back: '', front: '' };
+          pts.forEach(function (p) {
+            var ph = p.s / period * Math.PI * 2;
+            var o = sign * amp * Math.sin(ph), depth = sign * Math.cos(ph);
+            var side = depth >= 0 ? 'front' : 'back';
+            var q = (p.x + p.nx * o).toFixed(1) + ' ' + (p.y + p.ny * o).toFixed(1);
+            d[side] += (side === cur ? ' L' : ' M') + q;
+            if (side !== cur && cur) d[cur] += ' L' + q;
+            cur = side;
+          });
+          segs.back += d.back; segs.front += d.front;
+        });
+        el('path', { d: segs.back, stroke: '#121C0B', 'stroke-width': 3.2 }, wireLayer);
+        el('path', { d: segs.front, stroke: '#2C4520', 'stroke-width': 3.3 }, wireLayer);
+        el('path', { d: segs.front, stroke: '#7DA352', 'stroke-width': 0.9, opacity: 0.55, transform: 'translate(0 -0.8)' }, wireLayer);
+
+        var list = [];
+        hang.forEach(function (h, k) {
+          var ci = (k + +svg.dataset.seed) % COLORS.length, c = COLORS[ci];
+          var rot = h[2] + (r() * 14 - 7);
+          var tf = 'translate(' + h[0].toFixed(1) + ' ' + h[1].toFixed(1) + ') rotate(' + rot.toFixed(1) + ')';
+
+          // soft shadow on the paper, from the room light up and to the left
+          var sh = el('g', { transform: 'translate(' + (h[0] + 5).toFixed(1) + ' ' + (h[1] + 9).toFixed(1) + ') rotate(' + rot.toFixed(1) + ')', fill: '#0A0E04' }, shadows);
+          el('path', { d: GLASS }, sh); el('path', { d: SOCKET }, sh);
+
+          var gl = el('g', { class: 'glow' + (lit ? '' : ' unlit'), transform: tf }, glows);
+          el('ellipse', { cx: 0, cy: 50, rx: small ? 60 : 78, ry: small ? 62 : 80, fill: 'url(#' + id + 'g' + ci + ')' }, gl);
+
+          var g = el('g', { class: 'bulb' + (lit ? '' : ' unlit'), transform: tf }, svg);
+          el('path', { d: SOCKET, fill: 'url(#' + id + 'sock)' }, g);
+          el('path', { d: 'M-6.9 3H6.9M-6.7 8H6.7M-6.5 13H6.5', stroke: '#423A30', 'stroke-width': 1 }, g);
+          el('rect', { x: -4.5, y: -7, width: 9, height: 4.6, rx: 1, fill: 'url(#' + id + 'metal)' }, g);
+
+          var glass = el('g', { 'clip-path': 'url(#' + id + 'clip)' }, g);
+          el('path', { d: GLASS, fill: 'url(#' + id + 'b' + ci + ')' }, glass);
+          el('path', { d: GLASS, fill: 'url(#' + id + 'neck)' }, glass);
+          [-9, -5.2, -1.6, 2, 5.6, 9.2].forEach(function (x) {
+            el('path', { d: 'M' + x + ' 17Q' + (x * 1.18).toFixed(1) + ' 42 ' + (x * 0.1).toFixed(1) + ' 64', stroke: '#fff', 'stroke-opacity': 0.14, 'stroke-width': 1.3, fill: 'none' }, glass);
+            el('path', { d: 'M' + (x + 1.4) + ' 17Q' + ((x + 1.4) * 1.18).toFixed(1) + ' 42 ' + ((x + 1.4) * 0.1).toFixed(1) + ' 64', stroke: '#000', 'stroke-opacity': 0.13, 'stroke-width': 0.9, fill: 'none' }, glass);
+          });
+          el('ellipse', { class: 'hot', cx: 0, cy: 37, rx: 7.5, ry: 13, fill: 'url(#' + id + 'hot)' }, glass);
+          el('rect', { x: -15, y: 16, width: 30, height: 50, fill: 'url(#' + id + 'dots)', opacity: 0.2 }, glass);
+          el('path', { class: 'dim', d: GLASS, fill: '#0E0A04' }, glass);
+          el('path', { d: 'M-9.6 27C-11.4 35-10.6 42-7.6 49', stroke: '#fff', 'stroke-width': 1.8, 'stroke-opacity': 0.55, 'stroke-linecap': 'round', fill: 'none' }, g);
+          el('circle', { cx: -4.6, cy: 23.5, r: 1.1, fill: '#fff', opacity: 0.85 }, g);
+          el('path', { d: 'M10.6 30C11.8 38 10.8 45 8.4 51', stroke: c.light, 'stroke-width': 1.1, 'stroke-opacity': 0.6, 'stroke-linecap': 'round', fill: 'none' }, g);
+
+          var b = { g: g, gl: gl, x: h[0], y: h[1], c: c, twinkle: r() < 0.22 };
+          if (lit && b.twinkle && !still) gl.classList.add('twinkle', k % 2 ? 'slow' : 'x');
+          g.addEventListener('click', function () {
+            if (g.classList.contains('unlit')) light(b, 0, false);
+            else { g.classList.add('unlit'); gl.classList.add('unlit'); gl.classList.remove('twinkle'); }
+          });
+          list.push(b);
+        });
+        return list;
+      }
+
+      function light(b, delay, late) {
+        setTimeout(function () {
+          [b.g, b.gl].forEach(function (n) {
+            n.classList.remove('unlit');
+            if (!still) n.classList.add('flick');
+            n.classList.toggle('late', !!late);
+          });
+          setTimeout(function () {
+            b.g.classList.remove('flick', 'late'); b.gl.classList.remove('flick', 'late');
+            if (b.twinkle && !still) b.gl.classList.add('twinkle', 'slow');
+          }, late ? 1800 : 850);
+        }, delay);
+      }
+
+      function plugIn(strand, step, withLate, done) {
+        var svg = strand.svg;
+        if (svg.dataset.lit === '1' || svg.dataset.lit === 'going') return;
+        svg.dataset.lit = 'going';
+        var bulbs = strand.bulbs.slice().sort(function (a, b) { return a.x - b.x; });
+        var lateIdx = withLate && bulbs.length > 4 ? Math.floor(bulbs.length * 0.55) : -1;
+        if (still) step = 0;
+        bulbs.forEach(function (b, i) {
+          if (i === lateIdx) light(b, bulbs.length * step + 450, true);
+          else light(b, i * step, false);
+        });
+        var total = bulbs.length * step + (lateIdx >= 0 ? 450 + 1100 : 300);
+        setTimeout(function () { svg.dataset.lit = '1'; if (done) done(); }, total);
+        if (done) setTimeout(done, Math.min(total, 6 * step + 200));
+      }
+
+      // Tint the name with the colors of the bulbs hanging above it
+      function tintName() {
+        var name = document.querySelector('.name');
+        var head = strands[0];
+        if (!name || !head) return;
+        var nb = name.getBoundingClientRect(), sb = head.svg.getBoundingClientRect();
+        var stops = head.bulbs.filter(function (b) {
+          var x = sb.left + b.x;
+          return x > nb.left - 60 && x < nb.right + 60 && !b.g.classList.contains('unlit');
+        }).map(function (b) {
+          var pct = ((sb.left + b.x - nb.left) / nb.width * 100).toFixed(1);
+          return mix(CREAM, b.c.glow, 0.3) + ' ' + pct + '%';
+        });
+        if (stops.length < 2) return;
+        name.style.setProperty('--tint', 'linear-gradient(90deg,' + stops.join(',') + ')');
+        name.classList.add('lit');
+      }
+
+      function drawAll() {
+        strands = Array.prototype.map.call(document.querySelectorAll('.strand'), function (svg) {
+          return { svg: svg, bulbs: draw(svg) };
+        });
+        if (strands[0] && strands[0].svg.dataset.lit === '1') tintName();
+      }
+
+      drawAll();
+      var resizeT;
+      window.addEventListener('resize', function () { clearTimeout(resizeT); resizeT = setTimeout(drawAll, 150); });
+
+      // Plug in the top strand a beat after load
+      setTimeout(function () { plugIn(strands[0], 70, true, tintName); }, still ? 0 : 700);
+
+      // The den strand plugs in when it comes into view
+      var den = document.querySelector('.den .strand');
+      if (den && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries, obs) {
+          if (!entries[0].isIntersecting) return;
+          obs.disconnect();
+          var s = strands.filter(function (x) { return x.svg === den; })[0];
+          setTimeout(function () { plugIn(s, 55, false); }, still ? 0 : 250);
+        }, { threshold: 0.6 }).observe(den);
+      } else if (den) {
+        den.dataset.lit = '1'; drawAll();
+      }
+
+      // Cursor warmth: a soft glow follows the pointer; nearby bulbs brighten
+      if (still) return;
+      var root = document.documentElement, mx = -999, my = -999, raf = 0;
+      window.addEventListener('pointermove', function (e) {
+        mx = e.clientX; my = e.clientY;
+        if (!raf) raf = requestAnimationFrame(tick);
+      }, { passive: true });
+      function tick() {
+        raf = 0;
+        root.style.setProperty('--mx', mx + 'px');
+        root.style.setProperty('--my', my + 'px');
+        strands.forEach(function (s) {
+          var box = s.svg.getBoundingClientRect();
+          if (box.bottom < -100 || box.top > innerHeight + 100) return;
+          s.bulbs.forEach(function (b) {
+            var d = Math.hypot(box.left + b.x - mx, box.top + b.y + 36 - my);
+            var lift = Math.max(0, 1 - d / 200);
+            b.gl.style.setProperty('--b', (0.8 + lift * 0.2).toFixed(2));
+            b.g.style.setProperty('--h', (0.85 + lift * 0.15).toFixed(2));
+          });
+        });
+      }
+    })();
+
+    // ── The den TV: Christmas radio from YouTube. Screen = on/off, top dial = channel, bottom dial = mute. ──
+    (function () {
+      var tv = document.querySelector('.tv');
+      if (!tv) return;
+      var NS = 'http://www.w3.org/2000/svg';
+      var STATIONS = [
+        { ch: 3, id: 'tltjmXERB-c', len: 10887 },
+        { ch: 4, id: 'p3oHq_o6R5Q', len: 15336 },
+        { ch: 7, id: 'ffl9Th5EYBE', len: 5337 },
+        { ch: 9, id: 'Dtzl9W0naJM', len: 305 }
+      ];
+      var DIAL = ['2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', 'UHF'];
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var hit = tv.querySelector('.tv-hit');
+      var canvas = tv.querySelector('canvas');
+      var osd = tv.querySelector('.tv-osd');
+      var chKnob = tv.querySelector('.tv-channel'), volKnob = tv.querySelector('.tv-volume');
+      var idx = 0, on = false, muted = false, player = null, ready = false, wantPlay = false, raf = 0, osdT = 0, fails = 0;
+      var level = 7, warming = false, waitPlay = false, tuneEnd = 0, tuneT = 0, tuneCap = 0;
+
+      // Dials: chrome knob with a ribbed edge, numbers printed round the panel
+      function el(name, attrs, parent) {
+        var n = document.createElementNS(NS, name);
+        for (var k in attrs) n.setAttribute(k, attrs[k]);
+        parent.appendChild(n);
+        return n;
+      }
+      [chKnob, volKnob].forEach(function (knob, kI) {
+        var nums = knob.querySelector('.tv-dial-numbers'), body = knob.querySelector('.tv-knob-body');
+        if (kI === 0) {
+          DIAL.forEach(function (label, i) {
+            var a = (i / DIAL.length) * Math.PI * 2 - Math.PI / 2;
+            var t = el('text', { x: (50 + Math.cos(a) * 45).toFixed(1), y: (50 + Math.sin(a) * 45).toFixed(1) }, nums);
+            if (label === 'UHF') t.setAttribute('style', 'font-size:6.5px');
+            t.textContent = label;
+          });
+        } else {
+          for (var i = 0; i < 11; i++) {
+            var a = (-0.75 + i / 10 * 1.5) * Math.PI - Math.PI / 2;
+            var r1 = 41, r2 = 43 + i * 0.5;
+            el('line', { x1: 50 + Math.cos(a) * r1, y1: 50 + Math.sin(a) * r1, x2: 50 + Math.cos(a) * r2, y2: 50 + Math.sin(a) * r2, stroke: '#E9E1C9', 'stroke-width': 1 + i * 0.25, 'stroke-linecap': 'round' }, nums);
+          }
+        }
+        el('circle', { cx: 50, cy: 52, r: 34, fill: '#000', opacity: 0.45 }, body);
+        el('circle', { cx: 50, cy: 50, r: 34, fill: 'url(#knob-chrome)', stroke: '#2C2822', 'stroke-width': 1.2 }, body);
+        for (var j = 0; j < 60; j++) {
+          var b = j / 60 * Math.PI * 2;
+          el('line', { x1: 50 + Math.cos(b) * 30.5, y1: 50 + Math.sin(b) * 30.5, x2: 50 + Math.cos(b) * 33.6, y2: 50 + Math.sin(b) * 33.6, stroke: j % 2 ? '#4A453D' : '#E7E2D6', 'stroke-width': 1.1, opacity: 0.8 }, body);
+        }
+        el('circle', { cx: 50, cy: 50, r: 25, fill: 'url(#knob-cap)', stroke: '#4A453D', 'stroke-width': 0.8 }, body);
+      });
+      function setDial() {
+        var pos = DIAL.indexOf(String(STATIONS[idx].ch));
+        chKnob.querySelector('.tv-turn').style.setProperty('--turn', (pos / DIAL.length * 360) + 'deg');
+      }
+      // Volume runs 0 to 10; the knob's bar sweeps the same arc as its tick marks
+      function setVol() {
+        var silent = muted || level === 0;
+        volKnob.querySelector('.tv-turn').style.setProperty('--turn', (silent ? -135 : -135 + level * 27) + 'deg');
+        volKnob.setAttribute('aria-pressed', String(silent));
+        volKnob.setAttribute('aria-label', silent ? 'Unmute' : 'Mute');
+      }
+      function applyVol() {
+        if (!ready) return;
+        player.setVolume(level * 10);
+        if (muted || level === 0) player.mute(); else if (!warming) player.unMute();
+      }
+      setDial(); setVol();
+
+      // Static between stations
+      var ctx = canvas.getContext('2d'), img = ctx.createImageData(canvas.width, canvas.height);
+      function noise() {
+        for (var k = 0; k < img.data.length; k += 4) {
+          var v = Math.random() * 255 | 0;
+          img.data[k] = img.data[k + 1] = img.data[k + 2] = v;
+          img.data[k + 3] = 255;
+        }
+        ctx.putImageData(img, 0, 0);
+        raf = requestAnimationFrame(noise);
+      }
+      // Static runs for at least `ms`, and keeps running until the station is actually playing,
+      // so the screen never sits black while YouTube buffers.
+      function tune(ms) {
+        if (still) return;
+        if (!tv.classList.contains('tuning')) { tv.classList.add('tuning'); cancelAnimationFrame(raf); noise(); }
+        tuneEnd = Date.now() + ms;
+        waitPlay = true;
+        clearTimeout(tuneT); tuneT = setTimeout(endTune, ms);
+        clearTimeout(tuneCap); tuneCap = setTimeout(function () { waitPlay = false; endTune(); }, 8000);
+      }
+      function endTune(force) {
+        if (!force && (waitPlay || Date.now() < tuneEnd)) {
+          if (!waitPlay) { clearTimeout(tuneT); tuneT = setTimeout(endTune, tuneEnd - Date.now()); }
+          return;
+        }
+        clearTimeout(tuneT); clearTimeout(tuneCap);
+        waitPlay = false;
+        cancelAnimationFrame(raf); tv.classList.remove('tuning');
+      }
+      function showOsd(vol) {
+        if (vol) {
+          var bars = '';
+          for (var b = 1; b <= 10; b++) bars += '<i class="' + (!muted && b <= level ? 'on' : '') + '"></i>';
+          osd.innerHTML = (muted || level === 0 ? 'MUTE' : 'VOL') + '<span class="vol-bar">' + bars + '</span>';
+        } else {
+          osd.textContent = 'CH ' + STATIONS[idx].ch;
+        }
+        osd.classList.add('show');
+        clearTimeout(osdT);
+        osdT = setTimeout(function () { osd.classList.remove('show'); }, 1800);
+      }
+      // A random point in the station, like tuning into live radio; short videos start at the top
+      function startAt() {
+        var len = STATIONS[idx].len || 0;
+        return len > 600 ? Math.floor(Math.random() * (len - 300)) : 0;
+      }
+
+      // YouTube player: the API loads when the den comes near, so pressing play
+      // can start sound straight away (browsers want the click and the play together).
+      var apiPromise = null;
+      function loadApi() {
+        if (apiPromise) return apiPromise;
+        apiPromise = new Promise(function (resolve) {
+          if (window.YT && window.YT.Player) { resolve(); return; }
+          var prev = window.onYouTubeIframeAPIReady;
+          window.onYouTubeIframeAPIReady = function () { if (prev) prev(); resolve(); };
+          var s = document.createElement('script');
+          s.src = 'https://www.youtube.com/iframe_api';
+          document.head.appendChild(s);
+        });
+        return apiPromise;
+      }
+      function makePlayer() {
+        if (player) return;
+        loadApi().then(function () {
+          player = new YT.Player('tvPlayer', {
+            host: 'https://www.youtube-nocookie.com',
+            videoId: STATIONS[idx].id,
+            playerVars: { controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, modestbranding: 1, playsinline: 1, rel: 0, start: startAt() },
+            events: {
+              onReady: function () {
+                ready = true;
+                player.setVolume(level * 10);
+                if (wantPlay) { wantPlay = false; applyVol(); player.playVideo(); return; }
+                // Warm up: play silently for a moment and pause, so the first seconds are
+                // already buffered and pressing play starts the music straight away.
+                warming = true;
+                player.mute();
+                player.playVideo();
+              },
+              onStateChange: function (e) {
+                if (e.data === 1) {
+                  fails = 0;
+                  if (warming && !on) { warming = false; player.pauseVideo(); applyVol(); return; }
+                  warming = false;
+                  if (on) { waitPlay = false; endTune(); }
+                }
+                if (e.data === 0 && on) next(true);
+              },
+              // A station that won't play skips to the next; if none will, switch off
+              onError: function () {
+                if (!on) return;
+                if (++fails >= STATIONS.length) { fails = 0; turnOff(); return; }
+                next(true);
+              }
+            }
+          });
+        });
+      }
+
+      function turnOn() {
+        on = true;
+        tv.classList.add('on');
+        hit.setAttribute('aria-pressed', 'true');
+        hit.setAttribute('aria-label', 'Turn off the TV');
+        tune(450);
+        showOsd();
+        if (ready) {
+          warming = false;
+          applyVol();
+          player.playVideo();
+        } else { wantPlay = true; makePlayer(); }
+      }
+      function turnOff() {
+        on = false;
+        wantPlay = false;
+        if (ready) player.pauseVideo();
+        endTune(true);
+        tv.classList.remove('on');
+        hit.setAttribute('aria-pressed', 'false');
+        hit.setAttribute('aria-label', 'Turn on the TV and play Christmas music');
+        if (still) return;
+        tv.classList.add('switching-off');
+        setTimeout(function () { tv.classList.remove('switching-off'); }, 500);
+      }
+      function next(auto, dir) {
+        idx = (idx + (dir || 1) + STATIONS.length) % STATIONS.length;
+        setDial();
+        if (!on) { if (!auto) turnOn(); return; }
+        tune(380);
+        showOsd();
+        if (ready) player.loadVideoById({ videoId: STATIONS[idx].id, startSeconds: startAt() });
+      }
+
+      hit.addEventListener('click', function () { on ? turnOff() : turnOn(); });
+      chKnob.addEventListener('click', function () { next(false); });
+      function volume(change) {
+        if (change === 'mute') {
+          muted = !muted;
+          if (!muted && level === 0) level = 5;
+        } else {
+          muted = false;
+          level = Math.max(0, Math.min(10, level + change));
+        }
+        setVol();
+        applyVol();
+        if (on) showOsd(true);
+      }
+      volKnob.addEventListener('click', function () { volume('mute'); });
+      tv.querySelectorAll('.tv-step').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (btn.dataset.ch) next(false, +btn.dataset.ch);
+          else volume(+btn.dataset.vol);
+        });
+      });
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries, obs) {
+          if (!entries[0].isIntersecting) return;
+          obs.disconnect();
+          makePlayer();
+        }, { rootMargin: '1500px' }).observe(tv);
+      }
+      // Fetch the YouTube script once the page has settled, and build the player the
+      // moment someone heads for the TV, whichever comes first.
+      window.addEventListener('load', function () {
+        (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(loadApi);
+      });
+      ['pointerenter', 'focusin', 'touchstart'].forEach(function (t) {
+        tv.addEventListener(t, makePlayer, { once: true, passive: true });
+      });
+    })();
+  </script>
+
+  <dialog class="video-dialog" id="arsVideo">
+    <video id="arsVideoEl" playsinline controls preload="none" data-src="ArsenalVideo_SamRahim.mp4"></video>
+    <button class="video-close" type="button" onclick="closeVideo()">Close</button>
+  </dialog>
+
+  <script>
+    // ── + list ──
+    var openers = {};
+    function setOpen(item, open, updateHash) {
+      item.classList.toggle('open', open);
+      item.querySelector('.trigger').setAttribute('aria-expanded', String(open));
+      if (open && openers[item.id]) { openers[item.id](); openers[item.id] = null; }
+      if (item.id === 'work') runMontage(open);
+      if (item.id === 'personal-effects' && !open) stopAudio();
+      if (updateHash) {
+        if (open) history.replaceState(null, '', '#' + item.id);
+        else if (location.hash === '#' + item.id) history.replaceState(null, '', location.pathname);
+      }
+    }
+
+    document.querySelectorAll('.item').forEach(function(item) {
+      item.querySelector('.trigger').addEventListener('click', function() {
+        setOpen(item, !item.classList.contains('open'), true);
+      });
+    });
+
+    // ── Street FC montage: short video loops, loaded only when Work opens.
+    //    Only the clip on screen plays; reduced motion shows still posters. ──
+    var montageTimer = null;
+    var stillMontage = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    openers.work = function() {
+      document.querySelectorAll('#montage video').forEach(function(v) {
+        v.poster = v.dataset.poster;
+        v.preload = 'auto';
+        v.src = v.dataset.src;
+      });
+    };
+    function playClip(v) {
+      if (stillMontage) return;
+      var p = v.play();
+      if (p && p.catch) p.catch(function() {});
+    }
+    function runMontage(on) {
+      clearInterval(montageTimer);
+      var clips = document.querySelectorAll('#montage video');
+      if (!clips.length) return;
+      if (!on) { clips.forEach(function(v) { v.pause(); }); return; }
+      var i = 0;
+      clips.forEach(function(v, j) { if (v.classList.contains('active')) i = j; });
+      playClip(clips[i]);
+      montageTimer = setInterval(function() {
+        var prev = clips[i];
+        prev.classList.remove('active');
+        i = (i + 1) % clips.length;
+        clips[i].currentTime = 0;
+        playClip(clips[i]);
+        clips[i].classList.add('active');
+        setTimeout(function() { prev.pause(); }, 950);
+      }, 4000);
+    }
+
+    // ── Arsenal: live ESPN data, fetched the first time the section opens ──
+    var CROWN = '<svg class="crown" viewBox="0 0 16 12" aria-label="Top of the table"><path d="M1 11L2 3l3.5 3L8 1l2.5 5L14 3l1 8z"/></svg>';
+    var allRows = [];
+    var standingsPromise = null;
+
+    function stat(entry, name) {
+      var s = entry.stats.find(function(x) { return x.name === name; });
+      return s ? s.value : 0;
+    }
+
+    // If the new season hasn't kicked off (no games played), fall back to
+    // last season's final table.
+    function getStandings() {
+      if (standingsPromise) return standingsPromise;
+      var base = 'https://site.api.espn.com/apis/v2/sports/soccer/eng.1/standings';
+      standingsPromise = (async function() {
+        var data = await (await fetch(base)).json();
+        var entries = data.children[0].standings.entries;
+        var totalGP = entries.reduce(function(sum, e) { return sum + stat(e, 'gamesPlayed'); }, 0);
+        var curYear = (data.season && data.season.year) || new Date().getFullYear();
+        var preseason = false, seasonLabel = '';
+        if (totalGP === 0) {
+          preseason = true;
+          var prev = curYear - 1;
+          seasonLabel = prev + '–' + String(prev + 1).slice(2);
+          data = await (await fetch(base + '?season=' + prev)).json();
+          entries = data.children[0].standings.entries;
+        }
+        entries.sort(function(a, b) { return stat(b, 'points') - stat(a, 'points'); });
+        return { entries: entries, preseason: preseason, seasonLabel: seasonLabel, curYear: curYear };
+      })();
+      return standingsPromise;
+    }
+
+    async function loadTable() {
+      try {
+        var st = await getStandings();
+        document.getElementById('plHeading').textContent = st.preseason ? ('Final table, ' + st.seasonLabel) : 'Premier League';
+        document.getElementById('arsenalSeasonNote').textContent = st.preseason ? ('Premier League champions, ' + st.seasonLabel + '.') : 'Live table below.';
+        allRows = st.entries.map(function(e, i) {
+          var name = e.team.shortDisplayName || e.team.displayName;
+          var isArsenal = e.team.displayName === 'Arsenal';
+          var top = isArsenal && i === 0;
+          var spurs = e.team.displayName.includes('Tottenham') ? ' <span title="Lol">&#128465;</span>' : '';
+          var cls = isArsenal ? (top ? 'arsenal clickable' : 'arsenal') : '';
+          var click = top ? ' onclick="openVideo()" title="Play"' : '';
+          return '<tr class="' + cls + '"' + click + '><td>' + (i + 1) + '</td><td>' + name + (top ? CROWN : '') + spurs + '</td><td>' + stat(e, 'gamesPlayed') + '</td><td>' + stat(e, 'wins') + '</td><td>' + stat(e, 'ties') + '</td><td>' + stat(e, 'losses') + '</td><td>' + stat(e, 'points') + '</td></tr>';
+        });
+        renderTable(false);
+        var now = new Date();
+        document.getElementById('arsenalUpdated').textContent = 'Updated ' + now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+      } catch (err) {
+        document.getElementById('plBody').innerHTML = '<tr><td colspan="7" class="loading">Couldn\'t load the table. Try again later.</td></tr>';
+      }
+    }
+
+    function renderTable(all) {
+      document.getElementById('plBody').innerHTML = (all ? allRows : allRows.slice(0, 10)).join('');
+      document.getElementById('tableToggle').textContent = all ? 'Top 10' : 'Full table';
+    }
+
+    function toggleTable() {
+      var btn = document.getElementById('tableToggle');
+      renderTable(btn.textContent === 'Full table');
+    }
+
+    var arsenalLeagues = [
+      ['eng.1', 'Premier League'],
+      ['uefa.champions', 'Champions League'],
+      ['eng.fa', 'FA Cup'],
+      ['eng.league_cup', 'Carabao Cup'],
+      ['eng.charity', 'Community Shield']
+    ];
+    var fixtureRequests = {};
+    function getFixtures(league) {
+      if (fixtureRequests[league]) return fixtureRequests[league];
+      fixtureRequests[league] = (async function() {
+        var controller = new AbortController();
+        var timeout = setTimeout(function() { controller.abort(); }, 8000);
+        try {
+          var response = await fetch('/api/arsenal-fixtures?league=' + encodeURIComponent(league), { signal: controller.signal });
+          if (!response.ok) throw new Error('Fixture request failed');
+          var data = await response.json();
+          if (!Array.isArray(data.events)) throw new Error('Invalid fixture response');
+          return data.events;
+        } catch (err) {
+          delete fixtureRequests[league];
+          return null;
+        } finally {
+          clearTimeout(timeout);
+        }
+      })();
+      return fixtureRequests[league];
+    }
+
+    function upcomingFixtures(events) {
+      return (events || []).filter(function(event) {
+        var comp = event && event.competitions && event.competitions[0];
+        var teams = comp && comp.competitors;
+        return new Date(event && event.date).getTime() > Date.now() && comp && !(comp.status && comp.status.type && comp.status.type.completed) &&
+          Array.isArray(teams) && teams.some(function(c) { return c.team && String(c.team.id) === '359'; }) &&
+          teams.some(function(c) { return c.homeAway === 'home' && c.team; }) &&
+          teams.some(function(c) { return c.homeAway === 'away' && c.team; });
+      }).sort(function(a, b) { return new Date(a.date) - new Date(b.date); });
+    }
+
+    async function loadCompetitions() {
+      var box = document.getElementById('arsenalCompetitions');
+      var results = await Promise.all(arsenalLeagues.map(function(league) { return getFixtures(league[0]); }));
+      box.replaceChildren();
+      document.getElementById('compHeading').textContent = 'Competitions';
+      arsenalLeagues.forEach(function(league, i) {
+        var events = results[i];
+        var next = upcomingFixtures(events)[0];
+        // The Shield is only relevant here when Arsenal have an upcoming fixture.
+        if (league[0] === 'eng.charity' && !next) return;
+        var row = document.createElement('div');
+        row.className = 'comp';
+        var title = document.createElement('strong');
+        title.textContent = league[1];
+        row.appendChild(title);
+        var detail = events === null ? 'Temporarily unavailable' : 'No upcoming fixture listed';
+        if (next) {
+          var teams = next.competitions[0].competitors;
+          var arsenal = teams.find(function(c) { return String(c.team.id) === '359'; });
+          var opponent = teams.find(function(c) { return String(c.team.id) !== '359'; }).team;
+          var parts = [];
+          if (league[0] !== 'eng.1' && next.seasonType && next.seasonType.name) parts.push(next.seasonType.name);
+          parts.push((opponent.shortDisplayName || opponent.displayName) + (arsenal.homeAway === 'home' ? ' (H)' : ' (A)'));
+          parts.push(new Date(next.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
+          detail = parts.join(' · ');
+        }
+        row.appendChild(document.createTextNode(detail));
+        box.appendChild(row);
+      });
+      if (results.some(function(events, i) { return events === null && arsenalLeagues[i][0] !== 'eng.charity'; })) {
+        var retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'text-btn';
+        retry.textContent = 'Retry competitions';
+        retry.addEventListener('click', loadCompetitions);
+        box.appendChild(retry);
+      }
+    }
+
+    async function loadNextMatch() {
+      var box = document.getElementById('arsenalNextMatch');
+      box.textContent = 'Loading the next match';
+      var results = await Promise.all(arsenalLeagues.map(function(league) { return getFixtures(league[0]); }));
+      var incomplete = results.some(function(events) { return events === null; });
+      var fixtures = upcomingFixtures(results.flatMap(function(events) { return events || []; }));
+      box.replaceChildren();
+      function line(text, className) {
+        var p = document.createElement('p');
+        p.className = className;
+        p.textContent = text;
+        box.appendChild(p);
+      }
+      if (fixtures.length) {
+        var next = fixtures[0];
+        var comp = next.competitions[0];
+        var home = comp.competitors.find(function(c) { return c.homeAway === 'home'; }).team;
+        var away = comp.competitors.find(function(c) { return c.homeAway === 'away'; }).team;
+        var date = new Date(next.date);
+        line((home.shortDisplayName || home.displayName) + ' v ' + (away.shortDisplayName || away.displayName), 'next-teams');
+        var time = next.timeValid === false || comp.timeValid === false ? 'Kickoff time TBC' : date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+        line(date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + ', ' + time, 'next-info');
+        if (incomplete) line('Next listed match. Some competitions could not be checked.', 'next-info');
+      } else {
+        line(incomplete ? 'Fixtures are temporarily unavailable.' : 'No upcoming fixtures listed in the feed.', 'next-info');
+      }
+      if (incomplete) {
+        var retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'text-btn';
+        retry.textContent = 'Retry';
+        retry.addEventListener('click', loadNextMatch);
+        box.appendChild(retry);
+      }
+      var link = document.createElement('a');
+      link.href = 'https://www.arsenal.com/fixtures';
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.className = 'more';
+      link.textContent = 'All Arsenal fixtures';
+      box.appendChild(link);
+    }
+
+    openers['personal-effects'] = function() { loadTable(); loadCompetitions(); loadNextMatch(); };
+
+    function toggleAudio() {
+      var audio = document.getElementById('arsenalAudio');
+      var btn = document.getElementById('audioToggle');
+      if (audio.paused) {
+        audio.play();
+        btn.classList.add('playing');
+        btn.querySelector('.audio-text').textContent = 'Pause';
+      } else {
+        stopAudio(true);
+      }
+    }
+
+    function stopAudio(keepPosition) {
+      var audio = document.getElementById('arsenalAudio');
+      var btn = document.getElementById('audioToggle');
+      audio.pause();
+      if (!keepPosition) audio.currentTime = 0;
+      btn.classList.remove('playing');
+      btn.querySelector('.audio-text').textContent = 'Play';
+    }
+
+    document.getElementById('arsenalAudio').addEventListener('ended', function() { stopAudio(); });
+
+    function openVideo() {
+      var dlg = document.getElementById('arsVideo');
+      var v = document.getElementById('arsVideoEl');
+      if (!v.src) v.src = v.dataset.src;
+      stopAudio();
+      dlg.showModal();
+      v.play().catch(function() {});
+    }
+
+    function closeVideo() {
+      var v = document.getElementById('arsVideoEl');
+      v.pause();
+      document.getElementById('arsVideo').close();
+    }
+
+    document.getElementById('arsVideo').addEventListener('click', function(e) {
+      if (e.target === this) closeVideo();
+    });
+    document.getElementById('arsVideo').addEventListener('close', function() {
+      document.getElementById('arsVideoEl').pause();
+    });
+
+    // Open a section straight from the URL, e.g. samrahim.com/#personal-effects
+    // (old #arsenal links still land on it)
+    if (location.hash === '#arsenal') history.replaceState(null, '', '#personal-effects');
+    if (location.hash) {
+      var target = document.getElementById(location.hash.slice(1));
+      if (target && target.classList.contains('item')) setOpen(target, true, false);
+    }
+  </script>
+
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
