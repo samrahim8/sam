@@ -4,7 +4,6 @@
 
 ## Current projects
 - [The Extra Times](https://playextratimes.com): A newspaper of football games, puzzles and challenges.
-- [The Performance Review](https://playperformancereview.com): A monthly newspaper of business games and puzzles.
 - [Newspaper Department](https://newspaperdepartment.com): Newspapers people play, made for brands.
 
 ## Work
