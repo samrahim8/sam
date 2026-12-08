@@ -56,7 +56,7 @@ The build enforces the starred ones; the rest are on you.
 ## Settled decisions (don't re-propose)
 
 - Every section starts closed.
-- Current Projects is The Extra Times, The Performance Review, then Newspaper Department (The Performance Review was removed 2026-11-06 and added back 2026-11-27 at Sam's request).
+- Current Projects is The Extra Times, then Newspaper Department. The Performance Review was removed again 2026-12-08 at Sam's request (also removed 2026-11-06, added back 2026-11-27); don't re-add it unless he asks.
 - The consulting entry (was "Provisions") reads "I work with founders + operators on whatever is standing between them and more revenue." Sam picked it 2026-11-06; settled.
 - High-agency copy pass (2026-12-01, Sam approved): active first-person verbs, same facts. Keep that voice in new copy; never go back to "helped" or "worked on".
 - Personal Effects items are real, honest things Sam is doing. Don't pad the lists or invent items. Ask him.
@@ -75,6 +75,10 @@ Layout, CSS and JS live in `index.html`. Everything between `<!-- build:NAME -->
 - Bottom: "the den", wood paneling with a second strand and a 70s TV. Pressing play streams Christmas music from YouTube (`STATIONS` in the TV script, each with its length in seconds so the random start lands inside the video). Under each knob is a label and two buttons: Channel back/next, Volume -/+ (levels 0 to 10, shown as green bars on screen). The player pre-buffers silently so sound starts in about half a second, but only loads once scrolling pauses so it never stutters a scroll. The player needs http, so preview with `python3 -m http.server 8000`, never file://.
 - Sideways overflow (light strings, sign glow, torn parcel paper) is clipped at the root (`html { overflow-x: clip }`) and where it hangs (`.marquee`, `.den`, and `.top`/`.list` on narrow screens). Never put `overflow` on `body`: with the root clipped, body becomes a second scroll area nested in the window and scrolling fights itself (it pulled visitors back up or held them at the bottom, fixed 2026-12-08).
 - Cards are deckled (SVG filter `#deckle`) with halftone dots.
+- Seasons: "Sam Rahim's Workshop" is the year-round identity. The holiday layer (Santa hat, both light strings, window snow, Christmas radio) shows Dec 1 to Jan 6 only: a script at the top of `<head>` puts `holiday` or `offseason` on `<html>`. Preview either with `?holiday=on` or `?holiday=off`. Off season the strings are `visibility: hidden` (not removed) so the sign keeps its spacing, and the neon powers on sooner. The den TV stays all year.
+- Tapping the neon sign switches it off with a buzz-and-die flicker; tap again to relight (`.neon.dark`).
+- Christmas radio: a small pill fixed to the bottom-right corner (holiday only) that plays the den TV from anywhere on the page, with an arrow that scrolls to the TV. It appears after the lights plug in and hides while the TV itself is on screen. The TV script exposes `window.denTV` and fires a `tv:state` event the pill listens to.
+- The den sits close under the contact links so the TV's top edge peeks in near the fold on desktop.
 - Phone first. Check 390px wide before shipping a layout change.
 - Section ids are deep-link targets: `#projects`, `#work`, `#personal-effects` (old `#arsenal` links are rewritten to `#personal-effects`).
 
@@ -86,8 +90,7 @@ Layout, CSS and JS live in `index.html`. Everything between `<!-- build:NAME -->
 | `updates.html`, `updates/*.html` | Updates list and posts. Hand-edited, still in the old cream design. A new post is a new file in `updates/` plus a card in `updates.html` |
 | `archive.html`, `archive/` | Old designs, password-protected by `middleware.js` |
 | `middleware.js` | Archive password, plus the holiday link-preview swap |
-| `og-image.png` | Link-preview image (old design; `og-image.html` is its source). Tags point at `og-image.png?v=3` |
-| `og-image-holiday.png`, `og-image-holiday.html` | Holiday link-preview card and its source. `middleware.js` serves it at `/og-image.png` Dec 1 to Jan 6 (crawlers don't run page scripts, so the swap is server-side). Rebuild the PNG by rendering the HTML at 1200x630 in headless Chrome |
+| `og-image.png`, `og-image-holiday.png` | Link-preview cards (1200x630): the neon sign on the pegboard, year-round and holiday versions. Tags point at `og-image.png?v=4`; `middleware.js` serves the holiday card at that path Dec 1 to Jan 6 (crawlers don't run page scripts, so the swap is server-side). Both are screenshots of the real homepage in preview-card mode (`?og` shows only the sign, fully lit, no animation). Re-render after changing the sign, with `python3 -m http.server 8000` running: `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --window-size=1200,630 --virtual-time-budget=6000 --screenshot=$PWD/og-image-holiday.png "http://localhost:8000/?holiday=on&og"`, and the same with `og-image.png` and `holiday=off`. Then bump `?v=` in the tags |
 | `vercel.json` | Build command, clean URLs, redirects for retired pages (`/v2`, `/orlando`, `/next`) |
 | `.vercelignore` | Repo-only files kept off the live site (this file, `CLAUDE.md`, `.claude/`) |
 | `streetfc-*.gif` | Original Street FC clips. The homepage uses `video/` instead; the archive still uses these. The holiday TV plays the small `assets/streetfc-tv.gif` |
