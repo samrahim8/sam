@@ -975,61 +975,23 @@
     @media (min-width: 1240px) { .wall { display: block; } }
     .wall svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(6px 9px 6px rgba(10, 12, 3, 0.45)); }
 
-    /* The window: night outside, snow, frost in the corners */
-    .window {
-      position: relative;
-      width: 210px;
-      margin: 0 auto;
-      padding: 14px;
-      border-radius: 4px;
-      background:
-        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.08) 0 2px, transparent 2px 9px),
-        linear-gradient(180deg, #8A5A34, #6E4527);
-      box-shadow: 0 3px 0 #3E2614, 0 18px 30px -10px rgba(10, 12, 3, 0.6), inset 0 0 0 2px rgba(255, 220, 170, 0.12);
-    }
-    .window::after {
-      content: '';
-      position: absolute;
-      left: -10px; right: -10px; bottom: -14px;
-      height: 16px;
-      border-radius: 3px;
-      background: linear-gradient(180deg, #93613A, #6A4225);
-      box-shadow: 0 6px 10px -4px rgba(10, 12, 3, 0.6);
-    }
-    .panes { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; background: #5E3A20; }
-    .pane {
-      position: relative;
-      height: 128px;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 70% 20%, rgba(255, 250, 220, 0.5) 0 7px, rgba(255, 250, 220, 0.12) 8px, transparent 22px),
-        linear-gradient(180deg, #0E2238 0%, #1E4561 70%, #2F6377 100%);
-      background-size: 200% 200%, 100% 100%;
-      box-shadow: inset 0 0 18px 6px rgba(235, 245, 255, 0.55), inset 0 0 3px 1px rgba(255, 255, 255, 0.6);
-    }
-    .pane:nth-child(2) { background-position: 100% 0, 0 0; }
-    .pane:nth-child(3), .pane:nth-child(4) { background-position: 0 100%, 0 0; }
-    .pane::before {
-      content: '';
-      position: absolute;
-      inset: -128px 0 0;
-      background:
-        radial-gradient(circle, #fff 0 1.3px, transparent 1.8px) 0 0 / 23px 31px,
-        radial-gradient(circle, rgba(255, 255, 255, 0.8) 0 1px, transparent 1.5px) 9px 13px / 17px 22px,
-        radial-gradient(circle, rgba(255, 255, 255, 0.55) 0 0.8px, transparent 1.2px) 4px 6px / 11px 15px;
-      animation: snowfall 9s linear infinite;
-    }
-    .pane:nth-child(even)::before { animation-duration: 11s; animation-delay: -4s; }
-    .pane:nth-child(3)::after, .pane:nth-child(4)::after {
-      content: '';
-      position: absolute;
-      left: -6px; right: -6px; bottom: -6px;
-      height: 26px;
-      border-radius: 50% 50% 0 0 / 70% 60% 0 0;
-      background: linear-gradient(180deg, #F4F8FA, #C9DCE6);
-      box-shadow: 0 -2px 8px rgba(255, 255, 255, 0.35);
-    }
-    @keyframes snowfall { to { transform: translate3d(-12px, 128px, 0); } }
+    /* The window: one night scene behind the glass, three depths of snow, frost, wreath, candle */
+    .window { position: relative; width: 240px; aspect-ratio: 240 / 320; }
+    .window svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .win-snow { position: absolute; left: 28px; top: 28px; width: 184px; height: 232px; overflow: hidden; }
+    .win-snow i { position: absolute; left: -60px; right: -60px; top: -232px; height: 464px; will-change: transform; }
+    .win-snow .s1 { background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0 0.7px, transparent 1.1px) 0 0 / 13px 29px, radial-gradient(circle, rgba(255, 255, 255, 0.45) 0 0.6px, transparent 1px) 6px 14px / 17px 29px; animation: wsnow 16s linear infinite; }
+    .win-snow .s2 { background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0 1.2px, transparent 1.7px) 0 0 / 23px 58px, radial-gradient(circle, rgba(255, 255, 255, 0.75) 0 1px, transparent 1.5px) 11px 29px / 29px 58px; animation: wsnow2 10s linear infinite; }
+    .win-snow .s3 { background: radial-gradient(circle, #fff 0 2px, rgba(255, 255, 255, 0.4) 2.4px, transparent 3px) 0 0 / 53px 116px, radial-gradient(circle, rgba(255, 255, 255, 0.9) 0 1.6px, transparent 2.3px) 27px 58px / 61px 116px; filter: blur(0.3px); animation: wsnow3 6.5s linear infinite; }
+    @keyframes wsnow { to { transform: translate3d(0, 232px, 0); } }
+    @keyframes wsnow2 { to { transform: translate3d(-23px, 232px, 0); } }
+    @keyframes wsnow3 { to { transform: translate3d(-53px, 232px, 0); } }
+    .win-frame .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flame 1.7s ease-in-out infinite alternate; }
+    .win-frame .candle-glow { animation: glowpulse 1.7s ease-in-out infinite alternate; }
+    @keyframes flame { 0% { transform: scale(1, 1) skewX(0); } 35% { transform: scale(0.94, 1.08) skewX(3deg); } 70% { transform: scale(1.04, 0.95) skewX(-2deg); } 100% { transform: scale(0.97, 1.05) skewX(1deg); } }
+    @keyframes glowpulse { from { opacity: 0.85; } to { opacity: 1; } }
+    .win-scene .smoke { animation: smoke 5s ease-in-out infinite; }
+    @keyframes smoke { 0%, 100% { transform: translateX(0); opacity: 0.9; } 50% { transform: translateX(2px); opacity: 0.6; } }
 
     /* ── The sections arrive wrapped ── */
     .item + .item { margin-top: 1rem; }
@@ -1128,7 +1090,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .pane::before { animation: none; }
+      .win-snow i, .win-frame .flame, .win-frame .candle-glow, .win-scene .smoke { animation: none; }
       .item:not(.open) .trigger:hover .wrap { animation: none; }
       .half, .twine, .bow { transition: opacity 0.2s ease !important; transform: none !important; }
     }
@@ -1263,8 +1225,9 @@
     /* ── Off season: the workshop stays, the holiday layer comes down ── */
     .offseason .hat, .offseason .radio { display: none; }
     .offseason .marquee .strand, .offseason .den .strand { visibility: hidden; }
-    .offseason .pane::before { animation: none; display: none; }
-    .offseason .pane:nth-child(3)::after, .offseason .pane:nth-child(4)::after { display: none; }
+    .offseason .win-snow, .offseason .wreath, .offseason .frost, .offseason .wx-cap, .offseason .wx-pile, .offseason .wx-drift { display: none; }
+    .offseason .wx-far { fill: #24402E; }
+    .offseason .wx-near { fill: #2F5A37; }
 
     /* ── Tap the sign: it buzzes out, tap again and it comes back ── */
     .neon-sign { cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -1275,51 +1238,120 @@
       0% { opacity: 1; } 14% { opacity: 0.15; } 24% { opacity: 0.85; } 38% { opacity: 0.1; } 52% { opacity: 0.5; } 66%, 100% { opacity: 0; }
     }
 
-    /* ── Christmas radio: plays the den TV from anywhere on the page ── */
+    /* ── Christmas radio: a little tabletop set that plays the den TV from anywhere ── */
     .radio {
       position: fixed !important;
       right: max(14px, env(safe-area-inset-right));
       bottom: max(14px, env(safe-area-inset-bottom));
       z-index: 50 !important;
       display: flex;
-      align-items: stretch;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #2A251E, #14110D);
-      box-shadow: 0 0 0 1.5px #8F8A80, 0 0 0 3px #2C2822, 0 10px 22px -6px rgba(5, 6, 2, 0.6);
+      align-items: flex-end;
+      gap: 8px;
       opacity: 0;
-      transform: translateY(14px);
+      transform: translateY(18px);
       pointer-events: none;
       transition: opacity 0.35s ease, transform 0.45s var(--ease);
     }
     .radio.show { opacity: 1; transform: none; pointer-events: auto; }
-    .radio button {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.6rem 0.95rem;
-      border: 0;
-      background: none;
-      color: #F2EDD2;
-      font: 800 0.86rem/1 'Nunito Sans', sans-serif;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
+    .radio button { border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .radio button:focus-visible { outline: 2px solid var(--butter); outline-offset: 3px; border-radius: 12px; }
+
+    .radio-play { position: relative; display: block; width: 138px; padding-top: 9px !important; }
+    /* carry handle */
+    .radio-handle {
+      position: absolute; top: 0; left: 50%; width: 58px; height: 16px; margin-left: -29px;
+      border: 4px solid #2B211A; border-bottom: 0; border-radius: 10px 10px 0 0;
     }
-    .radio-play { padding-right: 0.7rem !important; border-radius: 999px 0 0 999px; }
-    .radio-go { padding: 0.6rem 0.8rem 0.6rem 0.6rem !important; border-left: 1px solid #3D352B !important; border-radius: 0 999px 999px 0; }
-    .radio button:hover { background: rgba(255, 255, 255, 0.05); }
-    .radio button:focus-visible { outline: 2px solid var(--butter); outline-offset: 2px; }
+    /* bakelite cabinet */
+    .radio-body {
+      position: relative; display: flex; gap: 7px; height: 74px; padding: 9px 9px 10px;
+      border-radius: 20px 20px 9px 9px;
+      background:
+        radial-gradient(120% 70% at 30% 0%, rgba(255, 220, 190, 0.38), transparent 55%),
+        linear-gradient(180deg, #E44A33 0%, #B92C1E 70%, #8E2015 100%);
+      box-shadow:
+        inset 0 2px 0 rgba(255, 210, 180, 0.45), inset 0 -3px 0 rgba(60, 10, 5, 0.35),
+        0 3px 0 #6A1810, 0 12px 20px -6px rgba(10, 8, 3, 0.65);
+      transition: transform 0.15s ease;
+    }
+    .radio-play:active .radio-body { transform: translateY(1px); }
+    /* feet */
+    .radio-body::before, .radio-body::after {
+      content: ''; position: absolute; bottom: -7px; width: 14px; height: 5px; border-radius: 0 0 4px 4px; background: #2B211A;
+    }
+    .radio-body::before { left: 14px; }
+    .radio-body::after { right: 14px; }
+    /* speaker grille with a chrome nameplate */
+    .radio-grille {
+      position: relative; flex: 1; border-radius: 12px 6px 6px 6px;
+      background:
+        repeating-linear-gradient(180deg, #F2EDD2 0 2.5px, #C9BE98 2.5px 5px);
+      box-shadow: inset 0 1px 3px rgba(40, 20, 10, 0.55), 0 0 0 1.5px #7E1C12;
+      transform-origin: 50% 50%;
+    }
+    .radio-plate {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      padding: 2px 5px 3px; border-radius: 3px;
+      background: linear-gradient(180deg, #F4F1E8, #A9A398 55%, #D9D5CB);
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.4);
+      font: 400 0.62rem/1 'Lilita One', sans-serif; letter-spacing: 0.02em; color: #8E2015; white-space: nowrap;
+    }
+    /* dial and knobs */
+    .radio-face { display: flex; flex-direction: column; justify-content: space-between; width: 44px; }
+    .radio-dial {
+      position: relative; height: 30px; overflow: hidden; border-radius: 15px 15px 4px 4px;
+      background: linear-gradient(180deg, #E9DFB8, #CDBF8F);
+      box-shadow: inset 0 1px 3px rgba(40, 20, 10, 0.6), 0 0 0 1.5px #7E1C12;
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+    .radio-dial::before {
+      content: ''; position: absolute; left: 5px; right: 5px; top: 7px; height: 9px;
+      background: repeating-linear-gradient(90deg, rgba(90, 40, 20, 0.7) 0 1px, transparent 1px 4px);
+      -webkit-mask: linear-gradient(180deg, #000 0 45%, transparent 45%); mask: linear-gradient(180deg, #000 0 45%, transparent 45%);
+    }
+    .radio-dial::after {
+      content: ''; position: absolute; left: 5px; right: 5px; top: 7px; height: 9px;
+      background: repeating-linear-gradient(90deg, rgba(90, 40, 20, 0.75) 0 1.2px, transparent 1.2px 8px);
+    }
+    .radio-needle {
+      position: absolute; left: 50%; bottom: -3px; width: 2px; height: 27px; margin-left: -1px;
+      background: #B92C1E; border-radius: 1px; transform-origin: 50% 100%;
+      transform: rotate(-46deg); transition: transform 0.9s cubic-bezier(0.3, 1.4, 0.5, 1);
+    }
+    .radio-knobs { display: flex; justify-content: space-between; padding: 0 2px; }
+    .radio-knobs i {
+      width: 17px; height: 17px; border-radius: 50%;
+      background:
+        conic-gradient(from 0deg, transparent 0 46%, rgba(255, 255, 255, 0.5) 47% 53%, transparent 54%),
+        radial-gradient(circle at 35% 30%, #F4F1E8, #A9A398 60%, #6F6A60);
+      box-shadow: 0 1.5px 0 #5E1409, 0 2px 3px rgba(0, 0, 0, 0.45);
+      transition: transform 0.6s var(--ease);
+    }
+    .radio-play:hover .radio-knobs i:first-child { transform: rotate(40deg); }
+
+    /* playing: the dial glows, the needle swings to the station, the speaker thumps */
+    .radio.playing .radio-dial {
+      background: radial-gradient(90% 120% at 50% 100%, #FFE9A8, #F3B851 70%, #D98A2B);
+      box-shadow: inset 0 1px 3px rgba(80, 30, 5, 0.5), 0 0 0 1.5px #7E1C12, 0 0 14px 2px rgba(255, 190, 90, 0.75);
+    }
+    .radio.playing .radio-needle { transform: rotate(22deg); }
+    .radio.playing .radio-knobs i:last-child { transform: rotate(150deg); }
+    .radio.playing .radio-grille { animation: thump 0.46s ease-in-out infinite alternate; }
+    @keyframes thump { from { transform: scale(1); } to { transform: scale(1.035); } }
+
+    /* go to the TV */
+    .radio-go {
+      display: grid !important; place-items: center; width: 38px; height: 38px; margin-bottom: 8px; border-radius: 50% !important;
+      background: radial-gradient(circle at 35% 30%, #4A4036, #1E1914) !important;
+      box-shadow: 0 0 0 1.5px #8F8A80, 0 0 0 3px #2C2822, 0 8px 16px -6px rgba(5, 6, 2, 0.6);
+    }
     .radio-go svg { width: 16px; height: 16px; fill: none; stroke: #F2EDD2; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-    .radio-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
-    .radio-bars i { width: 3px; height: 35%; border-radius: 1px; background: #9BFF9E; box-shadow: 0 0 6px rgba(120, 255, 130, 0.8); opacity: 0.55; }
-    .radio-bars i:nth-child(2) { height: 70%; }
-    .radio-bars i:nth-child(3) { height: 50%; }
-    .radio-bars i:nth-child(4) { height: 85%; }
-    .radio.playing .radio-bars i { opacity: 1; animation: eq 0.9s ease-in-out infinite alternate; }
-    .radio.playing .radio-bars i:nth-child(2) { animation-duration: 0.7s; animation-delay: -0.3s; }
-    .radio.playing .radio-bars i:nth-child(3) { animation-duration: 1.1s; animation-delay: -0.5s; }
-    .radio.playing .radio-bars i:nth-child(4) { animation-duration: 0.8s; animation-delay: -0.2s; }
-    @keyframes eq { from { height: 20%; } to { height: 100%; } }
-    @media (prefers-reduced-motion: reduce) { .radio.playing .radio-bars i { animation: none; } }
+    .radio-go:hover svg { transform: translateY(2px); transition: transform 0.2s ease; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .radio.playing .radio-grille { animation: none; }
+      .radio-needle { transition: none; }
+    }
 
     /* ── The den sits closer, so the TV peeks in above the fold ── */
     .page { padding-bottom: 1.25rem; }
@@ -1331,83 +1363,275 @@
   <div class="mottle" aria-hidden="true"></div>
   <div class="warm" aria-hidden="true"></div>
   <div class="pegboard" aria-hidden="true"></div>
-  <div class="wall left" aria-hidden="true"><svg viewBox="0 0 240 600" aria-hidden="true">
+<div class="wall left" aria-hidden="true"><svg class="station" viewBox="0 0 240 600" aria-hidden="true">
   <defs>
-    <linearGradient id="wr-roll" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2BE86"/><stop offset=".35" stop-color="#CFA368"/><stop offset=".8" stop-color="#A57A45"/><stop offset="1" stop-color="#7E5A30"/></linearGradient>
-    <linearGradient id="wr-sheet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B98D55"/><stop offset=".18" stop-color="#CDA36A"/><stop offset=".55" stop-color="#C79C62"/><stop offset=".85" stop-color="#D2A970"/><stop offset="1" stop-color="#B08450"/></linearGradient>
-    <linearGradient id="wr-sheet-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B2A12" stop-opacity=".35"/><stop offset=".12" stop-color="#3B2A12" stop-opacity="0"/><stop offset=".8" stop-color="#3B2A12" stop-opacity="0"/><stop offset="1" stop-color="#3B2A12" stop-opacity=".18"/></linearGradient>
-    <linearGradient id="wr-dowel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A266"/><stop offset=".5" stop-color="#A86B34"/><stop offset="1" stop-color="#6A3E1A"/></linearGradient>
-    <linearGradient id="wr-spool" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A5A2E"/><stop offset=".4" stop-color="#D8A56A"/><stop offset="1" stop-color="#7A4A22"/></linearGradient>
-    <linearGradient id="wr-wind" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".35" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
-    <pattern id="wr-twine" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-62)"><rect width="6" height="6" fill="#F3E9D2"/><rect width="3" height="6" fill="#C8372A"/></pattern>
-    <linearGradient id="wr-steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6F7378"/><stop offset=".4" stop-color="#E2E4E5"/><stop offset=".65" stop-color="#9EA3A7"/><stop offset="1" stop-color="#5C6065"/></linearGradient>
-    <linearGradient id="wr-tag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4E7C4"/><stop offset="1" stop-color="#DCC89A"/></linearGradient>
-    <filter id="wr-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .25  0 0 0 0 .17  0 0 0 0 .07  0 0 0 .55 -.18" result="g"/><feComposite in="g" in2="SourceGraphic" operator="in" result="gi"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gi"/></feMerge></filter>
+    <linearGradient id="ss-cyl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".22" stop-color="#fff" stop-opacity=".22"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+    <linearGradient id="ss-cylv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".3" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
+    <pattern id="ss-red" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#C8372A"/><path d="M4 4l1 2.2 2.2.3-1.6 1.5.4 2.2L4 9.1 2 10.2l.4-2.2L.8 6.5 3 6.2z" fill="#F7E7C4"/><path d="M13 13l.8 1.6 1.6.2-1.2 1.1.3 1.6-1.5-.8-1.5.8.3-1.6-1.2-1.1 1.6-.2z" fill="#F3C969"/></pattern>
+    <pattern id="ss-green" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#2C5A38"/><rect width="2" height="12" fill="#E7C267" opacity=".85"/><circle cx="7" cy="6" r="1.2" fill="#F2EDD2" opacity=".8"/></pattern>
+    <pattern id="ss-stripe" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="10" height="10" fill="#F2EDD2"/><rect width="5" height="10" fill="#2C6A3A"/></pattern>
+    <pattern id="ss-twine" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-62)"><rect width="6" height="6" fill="#F3E9D2"/><rect width="3" height="6" fill="#C8372A"/></pattern>
+    <linearGradient id="ss-kraft" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B98D55"/><stop offset=".2" stop-color="#CDA36A"/><stop offset=".6" stop-color="#C79C62"/><stop offset=".9" stop-color="#D2A970"/><stop offset="1" stop-color="#B08550"/></linearGradient>
+    <linearGradient id="ss-sheetshade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B2A12" stop-opacity=".4"/><stop offset=".14" stop-color="#3B2A12" stop-opacity="0"/><stop offset=".78" stop-color="#3B2A12" stop-opacity="0"/><stop offset=".9" stop-color="#FFF1D6" stop-opacity=".25"/><stop offset="1" stop-color="#3B2A12" stop-opacity=".3"/></linearGradient>
+    <linearGradient id="ss-steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5C6065"/><stop offset=".35" stop-color="#E2E4E5"/><stop offset=".6" stop-color="#9EA3A7"/><stop offset="1" stop-color="#50545A"/></linearGradient>
+    <linearGradient id="ss-steelh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6E8E9"/><stop offset=".5" stop-color="#9EA3A7"/><stop offset="1" stop-color="#555A60"/></linearGradient>
+    <linearGradient id="ss-flange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A5A2E"/><stop offset=".4" stop-color="#E0B27A"/><stop offset="1" stop-color="#7A4A22"/></linearGradient>
+    <linearGradient id="ss-plank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C08A55"/><stop offset="1" stop-color="#8A5A31"/></linearGradient>
+    <linearGradient id="ss-tag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4E7C4"/><stop offset="1" stop-color="#DCC89A"/></linearGradient>
+    <linearGradient id="ss-tape" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E7B8" stop-opacity=".9"/><stop offset="1" stop-color="#D9B866" stop-opacity=".75"/></linearGradient>
+    <filter id="ss-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 .25  0 0 0 0 .15  0 0 0 0 .05  0 0 0 .5 -.05" result="g"/><feComposite in="g" in2="SourceGraphic" operator="in" result="t"/><feBlend in="t" in2="SourceGraphic" mode="multiply"/></filter>
   </defs>
 
-  <!-- peg hooks -->
-  <g fill="none" stroke="#C9C3B4" stroke-width="3.2" stroke-linecap="round">
-    <path d="M28 22v22q0 6 6 6"/><path d="M212 22v22q0 6 -6 6"/>
-    <path d="M62 300v12"/>
-    <path d="M176 292v10q0 6 -6 6"/>
-    <path d="M130 488v10q0 6 -6 6"/>
-  </g>
-
-  <!-- kraft paper roll on a dowel, a sheet pulled down and torn off -->
+  <!-- ═ paper rack: steel brackets on the pegboard, three rolls, cutter bar ═ -->
   <g>
-    <path d="M38 64H202V214l-7 5-6-6-8 7-5-4-9 6-6-7-7 5-8-6-6 7-9-5-6 6-8-6-6 5-8-7-5 6-9-5-6 6-7-6-8 5-6-6-6 5-7-6-6 6-5-5z" fill="url(#wr-sheet)" filter="url(#wr-grain)"/>
-    <path d="M38 64H202V214l-7 5-6-6-8 7-5-4-9 6-6-7-7 5-8-6-6 7-9-5-6 6-8-6-6 5-8-7-5 6-9-5-6 6-7-6-8 5-6-6-6 5-7-6-6 6-5-5z" fill="url(#wr-sheet-v)"/>
-    <path d="M70 70l-6 140M150 72l5 138" stroke="#7A5428" stroke-opacity=".18" stroke-width="1.4" fill="none"/>
-    <path d="M71 70l-6 140" stroke="#FFF1D6" stroke-opacity=".22" stroke-width="1" fill="none" transform="translate(2 0)"/>
-    <rect x="14" y="43" width="212" height="9" rx="4.5" fill="url(#wr-dowel)"/>
-    <rect x="26" y="30" width="188" height="36" rx="5" fill="url(#wr-roll)" filter="url(#wr-grain)"/>
-    <path d="M26 40h188M26 56h188" stroke="#6E4D24" stroke-opacity=".14" stroke-width="1"/>
-    <ellipse cx="26" cy="48" rx="5" ry="18" fill="#B98D55"/>
-    <ellipse cx="26" cy="48" rx="2.6" ry="9" fill="#6B4A26"/>
-    <ellipse cx="214" cy="48" rx="5" ry="18" fill="#C9A06A"/>
-    <ellipse cx="214" cy="48" rx="2.6" ry="9" fill="#6B4A26"/>
-  </g>
-
-  <!-- spool of baker's twine, the loose end hanging down -->
-  <g>
-    <path d="M86 352c10 24 4 52-6 80-6 18-4 34 4 46" fill="none" stroke="#C8372A" stroke-width="3.2" stroke-linecap="round"/>
-    <path d="M86 352c10 24 4 52-6 80-6 18-4 34 4 46" fill="none" stroke="#F3E9D2" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="3 3"/>
-    <ellipse cx="62" cy="318" rx="27" ry="8" fill="url(#wr-spool)"/>
-    <rect x="40" y="318" width="44" height="48" fill="url(#wr-twine)"/>
-    <rect x="40" y="318" width="44" height="48" fill="url(#wr-wind)"/>
-    <ellipse cx="62" cy="366" rx="27" ry="8" fill="url(#wr-spool)"/>
-    <ellipse cx="62" cy="313" rx="27" ry="8" fill="#C8955C"/>
-    <ellipse cx="62" cy="313" rx="5" ry="2" fill="#3B2A16"/>
-  </g>
-
-  <!-- red-handled scissors -->
-  <g transform="rotate(5 170 380)">
-    <ellipse cx="160" cy="318" rx="11" ry="15" fill="none" stroke="#C8372A" stroke-width="7"/>
-    <ellipse cx="182" cy="320" rx="11" ry="15" fill="none" stroke="#A92E1F" stroke-width="7"/>
-    <ellipse cx="160" cy="316" rx="11" ry="15" fill="none" stroke="#F06A55" stroke-width="1.6" stroke-opacity=".6"/>
-    <path d="M163 333l7 22 3 0 4-22" fill="#9C2A1C"/>
-    <path d="M168 352l-4 104c0 4 4 4 4 0l8-102z" fill="url(#wr-steel)"/>
-    <path d="M175 352l-1 106c0 4 4 4 5 0l1-104z" fill="url(#wr-steel)" opacity=".92"/>
-    <circle cx="171.5" cy="356" r="4" fill="#5C6065" stroke="#D9DCDD" stroke-width="1.2"/>
-  </g>
-
-  <!-- blank gift tags on a loop of twine -->
-  <g>
-    <path d="M124 504c-14 6-22 18-24 30M124 504c12 8 18 20 20 34" fill="none" stroke="#C8372A" stroke-width="2.2"/>
-    <path d="M124 504c-14 6-22 18-24 30M124 504c12 8 18 20 20 34" fill="none" stroke="#F3E9D2" stroke-width="2.2" stroke-dasharray="2.5 2.5"/>
-    <g transform="rotate(-12 100 560)">
-      <path d="M88 534l12-10 12 10v62H88z" fill="url(#wr-tag)"/>
-      <circle cx="100" cy="535" r="4.5" fill="#E9D7A8" stroke="#B9A06A" stroke-width="1.5"/>
-      <circle cx="100" cy="535" r="2" fill="#4B3B1C"/>
+    <path d="M22 6h12v170H22z" fill="url(#ss-steel)"/><path d="M206 6h12v170h-12z" fill="url(#ss-steel)"/>
+    <circle cx="28" cy="12" r="2.2" fill="#3A3D41"/><circle cx="212" cy="12" r="2.2" fill="#3A3D41"/>
+    <circle cx="28" cy="168" r="2.2" fill="#3A3D41"/><circle cx="212" cy="168" r="2.2" fill="#3A3D41"/>
+    <g>
+      <rect x="34" y="18" width="172" height="34" fill="url(#ss-red)"/>
+      <rect x="34" y="18" width="172" height="34" fill="url(#ss-cyl)"/>
+      <ellipse cx="206" cy="35.0" rx="5" ry="17.0" fill="#E6CFA6"/>
+      <ellipse cx="34" cy="35.0" rx="5.5" ry="17.0" fill="#E6CFA6"/><ellipse cx="34" cy="35.0" rx="3.9" ry="13.8" fill="none" stroke="#000" stroke-opacity=".14" stroke-width=".8"/><ellipse cx="34" cy="35.0" rx="2.8" ry="10.6" fill="none" stroke="#000" stroke-opacity=".14" stroke-width=".8"/><ellipse cx="34" cy="35.0" rx="1.7" ry="7.4" fill="none" stroke="#000" stroke-opacity=".14" stroke-width=".8"/>
+      <ellipse cx="34" cy="35.0" rx="2.4" ry="6.8" fill="#B08A5A"/><ellipse cx="34" cy="35.0" rx="1.4" ry="4.4" fill="#3B2A16"/>
     </g>
-    <g transform="rotate(10 146 566)">
-      <path d="M133 538l13-11 13 11v64h-26z" fill="url(#wr-tag)"/>
-      <circle cx="146" cy="539" r="4.5" fill="#E9D7A8" stroke="#B9A06A" stroke-width="1.5"/>
-      <circle cx="146" cy="539" r="2" fill="#4B3B1C"/>
+    <g>
+      <rect x="34" y="60" width="172" height="34" fill="url(#ss-green)"/>
+      <rect x="34" y="60" width="172" height="34" fill="url(#ss-cyl)"/>
+      <ellipse cx="206" cy="77.0" rx="5" ry="17.0" fill="#E6CFA6"/>
+      <ellipse cx="34" cy="77.0" rx="5.5" ry="17.0" fill="#E6CFA6"/><ellipse cx="34" cy="77.0" rx="3.9" ry="13.8" fill="none" stroke="#000" stroke-opacity=".14" stroke-width=".8"/><ellipse cx="34" cy="77.0" rx="2.8" ry="10.6" fill="none" stroke="#000" stroke-opacity=".14" stroke-width=".8"/><ellipse cx="34" cy="77.0" rx="1.7" ry="7.4" fill="none" stroke="#000" stroke-opacity=".14" stroke-width=".8"/>
+      <ellipse cx="34" cy="77.0" rx="2.4" ry="6.8" fill="#B08A5A"/><ellipse cx="34" cy="77.0" rx="1.4" ry="4.4" fill="#3B2A16"/>
+    </g>
+    <!-- kraft sheet pulled down from the bottom roll over the cutter -->
+    <path d="M44 120H196V246l-4 2l-4 -2l-4 2l-4 -2l-4 2l-4 -2l-4 2l-4 -2l-4 2l-4 -2l-4 2l-4 -2l-4 2l-4 -2l-4 2l-4 -2l-4 2l-4 -2l-4 2l-4 -2l-4 2l-4 -2l-4 2l-4 -2l-4 2l-4 -2l-4 2l-4 -2l-4 2l-4 -2l-4 2l-4 -2l-4 2l-4 -2l-4 2l-4 -2l-4 2l-4 -2z" fill="url(#ss-kraft)" filter="url(#ss-grain)"/>
+    <path d="M44 120H196V246H44z" fill="url(#ss-sheetshade)"/>
+    <path d="M78 150l-3 92M160 150l3 92" stroke="#7A5428" stroke-opacity=".16" stroke-width="1.3"/>
+    <g>
+      <rect x="34" y="102" width="172" height="40" fill="url(#ss-kraft)"/>
+      <rect x="34" y="102" width="172" height="40" fill="url(#ss-cyl)"/>
+      <ellipse cx="206" cy="122.0" rx="5" ry="20.0" fill="#D9B47C"/>
+      <ellipse cx="34" cy="122.0" rx="5.5" ry="20.0" fill="#D9B47C"/><ellipse cx="34" cy="122.0" rx="3.9" ry="16.8" fill="none" stroke="#000" stroke-opacity=".14" stroke-width=".8"/><ellipse cx="34" cy="122.0" rx="2.8" ry="13.6" fill="none" stroke="#000" stroke-opacity=".14" stroke-width=".8"/><ellipse cx="34" cy="122.0" rx="1.7" ry="10.4" fill="none" stroke="#000" stroke-opacity=".14" stroke-width=".8"/>
+      <ellipse cx="34" cy="122.0" rx="2.4" ry="8.0" fill="#B08A5A"/><ellipse cx="34" cy="122.0" rx="1.4" ry="5.2" fill="#3B2A16"/>
+    </g>
+    <rect x="30" y="146" width="180" height="9" rx="2" fill="url(#ss-steelh)"/>
+    <path d="M32 155l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3l2 3 2-3" fill="#7C8186"/>
+    <path d="M30 147h180" stroke="#fff" stroke-opacity=".6"/>
+  </g>
+
+  <!-- ═ shelf of wrapped gifts and the tape dispenser ═ -->
+  <g>
+    <path d="M40 384h10v4l-6 24h-4z" fill="url(#ss-steel)"/><path d="M190 384h10v28h-4l-6-24z" fill="url(#ss-steel)"/>
+    <!-- kraft box, twine, bow -->
+    <rect x="24" y="324" width="72" height="50" fill="url(#ss-kraft)" filter="url(#ss-grain)"/>
+    <rect x="24" y="324" width="72" height="50" fill="url(#ss-cylv)" opacity=".5"/>
+    <rect x="24" y="320" width="74" height="8" fill="#CFA56C"/><rect x="24" y="327" width="74" height="1.5" fill="#000" opacity=".18"/>
+    <rect x="57" y="320" width="5" height="54" fill="url(#ss-twine)"/><rect x="24" y="345" width="74" height="4.5" fill="url(#ss-twine)"/>
+    <!-- red box on top, gold ribbon -->
+    <rect x="34" y="286" width="52" height="34" fill="#C8372A"/>
+    <rect x="34" y="286" width="52" height="34" fill="url(#ss-cylv)" opacity=".55"/>
+    <rect x="32" y="282" width="56" height="7" fill="#D9402F"/><rect x="32" y="288.5" width="56" height="1.5" fill="#000" opacity=".2"/>
+    <rect x="57" y="282" width="6" height="38" fill="#E7C267"/><rect x="58.5" y="282" width="1.5" height="38" fill="#FFF1B8" opacity=".6"/>
+    <g transform="translate(60 283) scale(1.05)">
+      <path d="M0 0c-3 -9 -15 -12 -16 -4 -1 6 8 6 16 4z" fill="#F0CF70"/><path d="M0 0c3 -9 15 -12 16 -4 1 6 -8 6 -16 4z" fill="#D9AE48"/>
+      <path d="M-2 -1c-4 -5 -9 -6 -10 -3" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="1.2"/><path d="M2 -1c4 -5 9 -6 10 -3" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="1.2"/>
+      <path d="M-1 1l-6 12 3-1 2 3 3-14zM1 1l5 12-3-1-2 3-2-14z" fill="#D9AE48"/>
+      <ellipse rx="3" ry="2.6" fill="#B8902E"/></g>
+    <g transform="translate(59.5 321) scale(0.8)">
+      <path d="M0 0c-3 -9 -15 -12 -16 -4 -1 6 8 6 16 4z" fill="#F3E9D2"/><path d="M0 0c3 -9 15 -12 16 -4 1 6 -8 6 -16 4z" fill="#E2D3B0"/>
+      <path d="M-2 -1c-4 -5 -9 -6 -10 -3" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="1.2"/><path d="M2 -1c4 -5 9 -6 10 -3" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="1.2"/>
+      <path d="M-1 1l-6 12 3-1 2 3 3-14zM1 1l5 12-3-1-2 3-2-14z" fill="#E2D3B0"/>
+      <ellipse rx="3" ry="2.6" fill="#C8372A"/></g>
+    <!-- tape dispenser -->
+    <path d="M108 374v-14c0-18 12-26 26-26 13 0 22 8 24 18l8 6v16z" fill="#8E2318"/>
+    <path d="M108 374v-14c0-18 12-26 26-26 13 0 22 8 24 18" fill="none" stroke="#E2422E" stroke-opacity=".55" stroke-width="1.6"/>
+    <circle cx="134" cy="352" r="14" fill="url(#ss-tape)"/><circle cx="134" cy="352" r="8.5" fill="#7A1D14"/><circle cx="134" cy="352" r="8.5" fill="none" stroke="#F2E2B0" stroke-width="1.4"/>
+    <path d="M147 357l17 4" stroke="#EAD28E" stroke-opacity=".8" stroke-width="2"/>
+    <path d="M163 356l4 2-1 4-4-1z" fill="#9EA3A7"/>
+    <!-- striped tall box with cream ribbon -->
+    <rect x="172" y="316" width="44" height="58" fill="url(#ss-stripe)"/>
+    <rect x="172" y="316" width="44" height="58" fill="url(#ss-cylv)" opacity=".5"/>
+    <rect x="170" y="311" width="48" height="8" fill="#F2EDD2"/><rect x="170" y="318" width="48" height="1.5" fill="#000" opacity=".2"/>
+    <rect x="191" y="311" width="6" height="63" fill="#C8372A"/>
+    <g transform="translate(194 312) scale(1)">
+      <path d="M0 0c-3 -9 -15 -12 -16 -4 -1 6 8 6 16 4z" fill="#D7372A"/><path d="M0 0c3 -9 15 -12 16 -4 1 6 -8 6 -16 4z" fill="#B92C1E"/>
+      <path d="M-2 -1c-4 -5 -9 -6 -10 -3" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="1.2"/><path d="M2 -1c4 -5 9 -6 10 -3" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="1.2"/>
+      <path d="M-1 1l-6 12 3-1 2 3 3-14zM1 1l5 12-3-1-2 3-2-14z" fill="#B92C1E"/>
+      <ellipse rx="3" ry="2.6" fill="#8E2015"/></g>
+    <!-- the plank -->
+    <rect x="14" y="374" width="212" height="10" rx="1.5" fill="url(#ss-plank)" filter="url(#ss-grain)"/>
+    <path d="M14 374.6h212" stroke="#F4D6AE" stroke-opacity=".55"/>
+    <rect x="14" y="384" width="212" height="3" fill="#000" opacity=".22"/>
+  </g>
+
+  <!-- ═ ribbon spools on a dowel, tails curling down ═ -->
+  <g>
+    <path d="M18 410v16q0 5 5 5M168 410v16q0 5-5 5" fill="none" stroke="#C9C3B4" stroke-width="3.2" stroke-linecap="round"/>
+    <rect x="14" y="431" width="160" height="7" rx="3.5" fill="url(#ss-flange)"/>
+    <ellipse cx="14" cy="434.5" rx="3" ry="3.5" fill="#6A3E1A"/>
+    <path d="M40 454c0 10 2 18 1 24 c7 2 7 9 0 9 -6 0 -5 6 0 7 c7 2 7 9 0 9 -6 0 -5 6 0 7 c7 2 7 9 0 9 -6 0 -5 6 0 7 c7 2 7 9 0 9 -6 0 -5 6 0 7" fill="none" stroke="#C8372A" stroke-width="3.2" stroke-linecap="round"/><path d="M40 454c0 10 2 18 1 24 c7 2 7 9 0 9 -6 0 -5 6 0 7 c7 2 7 9 0 9 -6 0 -5 6 0 7 c7 2 7 9 0 9 -6 0 -5 6 0 7 c7 2 7 9 0 9 -6 0 -5 6 0 7" fill="none" stroke="#FF9C8C" stroke-opacity=".45" stroke-width="1" stroke-linecap="round" transform="translate(-.6 -.6)"/>
+    <path d="M78 454c0 10 -2 18 -1 24 c-7 2 -7 9 0 9 --6 0 --5 6 0 7 c-7 2 -7 9 0 9 --6 0 --5 6 0 7 c-7 2 -7 9 0 9 --6 0 --5 6 0 7" fill="none" stroke="#E0B54E" stroke-width="3.2" stroke-linecap="round"/><path d="M78 454c0 10 -2 18 -1 24 c-7 2 -7 9 0 9 --6 0 --5 6 0 7 c-7 2 -7 9 0 9 --6 0 --5 6 0 7 c-7 2 -7 9 0 9 --6 0 --5 6 0 7" fill="none" stroke="#FFF0B8" stroke-opacity=".45" stroke-width="1" stroke-linecap="round" transform="translate(-.6 -.6)"/>
+    <path d="M116 454c0 10 2 18 1 24 c7 2 7 9 0 9 -6 0 -5 6 0 7 c7 2 7 9 0 9 -6 0 -5 6 0 7 c7 2 7 9 0 9 -6 0 -5 6 0 7 c7 2 7 9 0 9 -6 0 -5 6 0 7" fill="none" stroke="#2C6A3A" stroke-width="3.2" stroke-linecap="round"/><path d="M116 454c0 10 2 18 1 24 c7 2 7 9 0 9 -6 0 -5 6 0 7 c7 2 7 9 0 9 -6 0 -5 6 0 7 c7 2 7 9 0 9 -6 0 -5 6 0 7 c7 2 7 9 0 9 -6 0 -5 6 0 7" fill="none" stroke="#8FD19A" stroke-opacity=".45" stroke-width="1" stroke-linecap="round" transform="translate(-.6 -.6)"/>
+    <g>
+      <rect x="26" y="416" width="30" height="40" rx="2" fill="#C8372A"/>
+      <rect x="26" y="416" width="30" height="40" rx="2" fill="url(#ss-cyl)"/>
+      <path d="M26 422h30M26 428h30M26 434h30M26 440h30M26 446h30M26 452h30" stroke="#6E1A10" stroke-opacity=".35" stroke-width=".7"/>
+      <rect x="23" y="413" width="36" height="5" rx="2" fill="url(#ss-flange)"/>
+      <rect x="23" y="454" width="36" height="5" rx="2" fill="url(#ss-flange)"/>
+    </g>
+    <g>
+      <rect x="64" y="416" width="30" height="40" rx="2" fill="#E0B54E"/>
+      <rect x="64" y="416" width="30" height="40" rx="2" fill="url(#ss-cyl)"/>
+      <path d="M64 422h30M64 428h30M64 434h30M64 440h30M64 446h30M64 452h30" stroke="#7A5A1A" stroke-opacity=".35" stroke-width=".7"/>
+      <rect x="61" y="413" width="36" height="5" rx="2" fill="url(#ss-flange)"/>
+      <rect x="61" y="454" width="36" height="5" rx="2" fill="url(#ss-flange)"/>
+    </g>
+    <g>
+      <rect x="102" y="416" width="30" height="40" rx="2" fill="#2C6A3A"/>
+      <rect x="102" y="416" width="30" height="40" rx="2" fill="url(#ss-cyl)"/>
+      <path d="M102 422h30M102 428h30M102 434h30M102 440h30M102 446h30M102 452h30" stroke="#0F2A16" stroke-opacity=".35" stroke-width=".7"/>
+      <rect x="99" y="413" width="36" height="5" rx="2" fill="url(#ss-flange)"/>
+      <rect x="99" y="454" width="36" height="5" rx="2" fill="url(#ss-flange)"/>
+    </g>
+    <g>
+      <rect x="140" y="416" width="30" height="40" rx="2" fill="#F2EDD2"/>
+      <rect x="140" y="416" width="30" height="40" rx="2" fill="url(#ss-cyl)"/>
+      <path d="M140 422h30M140 428h30M140 434h30M140 440h30M140 446h30M140 452h30" stroke="#8A8060" stroke-opacity=".35" stroke-width=".7"/>
+      <rect x="137" y="413" width="36" height="5" rx="2" fill="url(#ss-flange)"/>
+      <rect x="137" y="454" width="36" height="5" rx="2" fill="url(#ss-flange)"/>
+    </g>
+  </g>
+
+  <!-- ═ scissors on a hook ═ -->
+  <g transform="rotate(7 202 470)">
+    <path d="M202 438v-10" stroke="#C9C3B4" stroke-width="3.2" stroke-linecap="round"/>
+    <ellipse cx="193" cy="452" rx="9" ry="12.5" fill="none" stroke="#C8372A" stroke-width="6"/>
+    <ellipse cx="211" cy="454" rx="9" ry="12.5" fill="none" stroke="#A92E1F" stroke-width="6"/>
+    <ellipse cx="193" cy="450.5" rx="9" ry="12.5" fill="none" stroke="#F06A55" stroke-width="1.4" stroke-opacity=".6"/>
+    <path d="M196 465l5 17h3l3-17z" fill="#9C2A1C"/>
+    <path d="M200 480l-3 82c0 3 3 3 3 0l6-80z" fill="url(#ss-steel)"/>
+    <path d="M205 480l-1 84c0 3 3 3 4 0l1-82z" fill="url(#ss-steel)" opacity=".92"/>
+    <circle cx="203" cy="484" r="3.4" fill="#5C6065" stroke="#D9DCDD" stroke-width="1.1"/>
+  </g>
+
+  <!-- ═ blank tags on a loop of twine ═ -->
+  <g>
+    <path d="M92 506v10" stroke="#C9C3B4" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M92 518c-14 6-22 16-24 28M92 518c12 8 18 18 20 30" fill="none" stroke="#C8372A" stroke-width="2.2"/>
+    <path d="M92 518c-14 6-22 16-24 28M92 518c12 8 18 18 20 30" fill="none" stroke="#F3E9D2" stroke-width="2.2" stroke-dasharray="2.5 2.5"/>
+    <g transform="rotate(-12 68 572)">
+      <path d="M56 546l12-10 12 10v52H56z" fill="url(#ss-tag)"/>
+      <circle cx="68" cy="547" r="4.5" fill="#E9D7A8" stroke="#B9A06A" stroke-width="1.5"/><circle cx="68" cy="547" r="2" fill="#4B3B1C"/>
+      <path d="M61 566h14M61 574h10" stroke="#B9A06A" stroke-width="1" stroke-opacity=".7"/>
+    </g>
+    <g transform="rotate(10 112 576)">
+      <path d="M100 550l12-10 12 10v52h-24z" fill="url(#ss-tag)"/>
+      <circle cx="112" cy="551" r="4.5" fill="#E9D7A8" stroke="#B9A06A" stroke-width="1.5"/><circle cx="112" cy="551" r="2" fill="#4B3B1C"/>
+      <path d="M105 570h14M105 578h10" stroke="#B9A06A" stroke-width="1" stroke-opacity=".7"/>
     </g>
   </g>
 </svg></div>
-  <div class="wall right" aria-hidden="true"><div class="window"><div class="panes"><span class="pane"></span><span class="pane"></span><span class="pane"></span><span class="pane"></span></div></div></div>
+  <div class="wall right" aria-hidden="true"><div class="window">
+    <svg class="win-scene" viewBox="0 0 240 320" aria-hidden="true">
+  <defs>
+    <clipPath id="wn-glass"><rect x="28" y="28" width="184" height="232"/></clipPath>
+    <linearGradient id="wn-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081526"/><stop offset=".55" stop-color="#16324F"/><stop offset="1" stop-color="#2C5774"/></linearGradient>
+    <radialGradient id="wn-halo"><stop offset="0" stop-color="#FFF6D8" stop-opacity=".55"/><stop offset=".3" stop-color="#FFF6D8" stop-opacity=".16"/><stop offset="1" stop-color="#FFF6D8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="wn-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9C0D2"/><stop offset="1" stop-color="#6F8DA6"/></linearGradient>
+    <linearGradient id="wn-near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4EEF5"/><stop offset="1" stop-color="#A9C2D4"/></linearGradient>
+    <radialGradient id="wn-lamp"><stop offset="0" stop-color="#FFC874" stop-opacity=".7"/><stop offset="1" stop-color="#FFC874" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g clip-path="url(#wn-glass)">
+    <rect x="28" y="28" width="184" height="232" fill="url(#wn-sky)"/>
+    <circle cx="44" cy="40" r="0.8" fill="#fff" opacity="0.8"/><circle cx="62" cy="58" r="0.6" fill="#fff" opacity="0.6"/><circle cx="90" cy="36" r="0.9" fill="#fff" opacity="0.9"/><circle cx="104" cy="70" r="0.6" fill="#fff" opacity="0.5"/><circle cx="132" cy="44" r="0.7" fill="#fff" opacity="0.7"/><circle cx="150" cy="92" r="0.6" fill="#fff" opacity="0.5"/><circle cx="198" cy="96" r="0.7" fill="#fff" opacity="0.6"/><circle cx="56" cy="96" r="0.6" fill="#fff" opacity="0.5"/><circle cx="140" cy="64" r="0.5" fill="#fff" opacity="0.5"/><circle cx="84" cy="110" r="0.5" fill="#fff" opacity="0.4"/><circle cx="118" cy="100" r="0.6" fill="#fff" opacity="0.45"/><circle cx="196" cy="40" r="0.6" fill="#fff" opacity="0.6"/>
+    <circle cx="176" cy="66" r="34" fill="url(#wn-halo)"/>
+    <circle cx="176" cy="66" r="10.5" fill="#FBF3DA"/>
+    <circle cx="172" cy="63" r="2.4" fill="#E6DCC0"/><circle cx="179.5" cy="70" r="1.6" fill="#E6DCC0"/><circle cx="180" cy="61" r="1.1" fill="#E6DCC0"/>
+    <!-- far ridge with a tree line -->
+    <path class="wx-far" d="M28 178C60 166 92 170 120 176s70 -14 92 -8V260H28Z" fill="url(#wn-far)"/>
+    <path d="M40 156.0L43.0 166.2H37.0Z" fill="#1A3247"/><path d="M40 161.6L44.2 170.6H35.8Z" fill="#1A3247"/><path d="M40 167.2L45.4 175.0H34.6Z" fill="#1A3247"/><rect x="38.5" y="174.8" width="3" height="2.0" fill="#2A1C12"/><path d="M48 156.0L51.0 166.2H45.0Z" fill="#1A3247"/><path d="M48 161.6L52.2 170.6H43.8Z" fill="#1A3247"/><path d="M48 167.2L53.4 175.0H42.6Z" fill="#1A3247"/><rect x="46.5" y="174.8" width="3" height="2.0" fill="#2A1C12"/><path d="M57 156.0L60.0 166.2H54.0Z" fill="#1A3247"/><path d="M57 161.6L61.2 170.6H52.8Z" fill="#1A3247"/><path d="M57 167.2L62.4 175.0H51.6Z" fill="#1A3247"/><rect x="55.5" y="174.8" width="3" height="2.0" fill="#2A1C12"/><path d="M150 156.0L153.0 166.2H147.0Z" fill="#1A3247"/><path d="M150 161.6L154.2 170.6H145.8Z" fill="#1A3247"/><path d="M150 167.2L155.4 175.0H144.6Z" fill="#1A3247"/><rect x="148.5" y="174.8" width="3" height="2.0" fill="#2A1C12"/><path d="M158 156.0L161.0 166.2H155.0Z" fill="#1A3247"/><path d="M158 161.6L162.2 170.6H153.8Z" fill="#1A3247"/><path d="M158 167.2L163.4 175.0H152.6Z" fill="#1A3247"/><rect x="156.5" y="174.8" width="3" height="2.0" fill="#2A1C12"/><path d="M166 156.0L169.0 166.2H163.0Z" fill="#1A3247"/><path d="M166 161.6L170.2 170.6H161.8Z" fill="#1A3247"/><path d="M166 167.2L171.4 175.0H160.6Z" fill="#1A3247"/><rect x="164.5" y="174.8" width="3" height="2.0" fill="#2A1C12"/><path d="M174 156.0L177.0 166.2H171.0Z" fill="#1A3247"/><path d="M174 161.6L178.2 170.6H169.8Z" fill="#1A3247"/><path d="M174 167.2L179.4 175.0H168.6Z" fill="#1A3247"/><rect x="172.5" y="174.8" width="3" height="2.0" fill="#2A1C12"/><path d="M203 156.0L206.0 166.2H200.0Z" fill="#1A3247"/><path d="M203 161.6L207.2 170.6H198.8Z" fill="#1A3247"/><path d="M203 167.2L208.4 175.0H197.6Z" fill="#1A3247"/><rect x="201.5" y="174.8" width="3" height="2.0" fill="#2A1C12"/>
+    <!-- cabin with a lit window and chimney smoke -->
+    <g>
+      <circle cx="92" cy="176" r="18" fill="url(#wn-lamp)"/>
+      <path d="M78 186V174l12-9 12 9v12z" fill="#2B2420"/>
+      <path class="wx-cap" d="M76.5 175l13.5-10.5L103.5 175l-2 .8L90 167l-11.5 8.8z" fill="#EEF4F8"/>
+      <rect x="98" y="163" width="3.5" height="7" fill="#2B2420"/>
+      <rect x="84" y="176" width="5" height="5" fill="#FFCF7A"/><rect x="92" y="176" width="5" height="5" fill="#FFCF7A"/>
+      <path class="smoke" d="M100 161c-3 -6 3 -9 0 -15s4 -9 1 -15" fill="none" stroke="#C9D6E0" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <!-- near hill and trees -->
+    <path class="wx-near" d="M28 214C58 200 96 204 128 214s62 4 84 -8V260H28Z" fill="url(#wn-near)"/>
+    <path d="M46 162.0L55.4 194.6H36.6Z" fill="#14301F"/><path class="wx-cap" d="M46 162.0L50.9 178.3q-2.4 -2 -4.9 1t-4.9 -1Z" fill="#E8F0F6"/><path d="M46 179.9L59.1 208.7H32.9Z" fill="#14301F"/><path class="wx-cap" d="M46 179.9L52.8 194.3q-3.4 -2 -6.8 1t-6.8 -1Z" fill="#E8F0F6"/><path d="M46 197.8L62.8 222.8H29.2Z" fill="#14301F"/><path class="wx-cap" d="M46 197.8L54.8 210.3q-4.4 -2 -8.8 1t-8.8 -1Z" fill="#E8F0F6"/><rect x="44.5" y="222.2" width="3" height="6.4" fill="#2A1C12"/>
+    <path d="M198 156.0L209.0 193.7H187.0Z" fill="#122B1C"/><path class="wx-cap" d="M198 156.0L203.7 174.9q-2.9 -2 -5.7 1t-5.7 -1Z" fill="#E8F0F6"/><path d="M198 176.7L213.4 210.0H182.6Z" fill="#122B1C"/><path class="wx-cap" d="M198 176.7L206.0 193.4q-4.0 -2 -8.0 1t-8.0 -1Z" fill="#E8F0F6"/><path d="M198 197.4L217.8 226.3H178.2Z" fill="#122B1C"/><path class="wx-cap" d="M198 197.4L208.3 211.9q-5.1 -2 -10.3 1t-10.3 -1Z" fill="#E8F0F6"/><rect x="196.5" y="225.6" width="3" height="7.4" fill="#2A1C12"/>
+    <path d="M176 182.0L182.1 202.4H169.9Z" fill="#18372A"/><path class="wx-cap" d="M176 182.0L179.1 192.2q-1.6 -2 -3.1 1t-3.1 -1Z" fill="#E8F0F6"/><path d="M176 193.2L184.5 211.2H167.5Z" fill="#18372A"/><path class="wx-cap" d="M176 193.2L180.4 202.2q-2.2 -2 -4.4 1t-4.4 -1Z" fill="#E8F0F6"/><path d="M176 204.4L186.9 220.0H165.1Z" fill="#18372A"/><path class="wx-cap" d="M176 204.4L181.7 212.2q-2.8 -2 -5.7 1t-5.7 -1Z" fill="#E8F0F6"/><rect x="174.5" y="219.6" width="3" height="4.0" fill="#2A1C12"/>
+    <!-- drift banked against the glass -->
+    <path class="wx-drift" d="M28 246c26 -10 50 -4 74 2s52 2 70 -6 30 -2 40 4V260H28Z" fill="#F4F8FB"/>
+  </g>
+</svg>
+    <div class="win-snow"><i class="s1"></i><i class="s2"></i><i class="s3"></i></div>
+    <svg class="win-frame" viewBox="0 0 240 320" aria-hidden="true">
+  <defs>
+    <linearGradient id="wn-wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9A6638"/><stop offset=".5" stop-color="#7E4F2A"/><stop offset="1" stop-color="#5F391D"/></linearGradient>
+    <linearGradient id="wn-sill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9744A"/><stop offset="1" stop-color="#6E4325"/></linearGradient>
+    <filter id="wn-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".02 .5" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" values="0 0 0 0 .2  0 0 0 0 .1  0 0 0 0 .04  0 0 0 .55 -.1" result="g"/><feComposite in="g" in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="multiply"/></filter>
+    <radialGradient id="wn-frost" cx="0" cy="0" r="1"><stop offset="0" stop-color="#F4FAFF" stop-opacity=".85"/><stop offset=".45" stop-color="#E4F0FA" stop-opacity=".3"/><stop offset="1" stop-color="#E4F0FA" stop-opacity="0"/></radialGradient>
+    <filter id="wn-crystal" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -.9"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <radialGradient id="wn-candle"><stop offset="0" stop-color="#FFB45A" stop-opacity=".55"/><stop offset="1" stop-color="#FFB45A" stop-opacity="0"/></radialGradient>
+    <linearGradient id="wn-wax" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D9CBA8"/><stop offset=".45" stop-color="#FBF4E2"/><stop offset="1" stop-color="#C7B790"/></linearGradient>
+    <linearGradient id="wn-brass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A5A22"/><stop offset=".4" stop-color="#F0CF7C"/><stop offset="1" stop-color="#8A6A2A"/></linearGradient>
+    <radialGradient id="wn-frostc"><stop offset="0" stop-color="#F4FAFF" stop-opacity=".6"/><stop offset=".35" stop-color="#E4F0FA" stop-opacity=".18"/><stop offset="1" stop-color="#E4F0FA" stop-opacity="0"/></radialGradient><mask id="wn-holes"><rect width="240" height="320" fill="#fff"/><rect x="28" y="28" width="184" height="232" fill="#000"/></mask>
+  </defs>
+
+  <!-- frost and reflection on the glass -->
+  <g class="frost"><defs><clipPath id="wn-p0"><rect x="28" y="28" width="89" height="113"/></clipPath><clipPath id="wn-p1"><rect x="123" y="28" width="89" height="113"/></clipPath><clipPath id="wn-p2"><rect x="28" y="147" width="89" height="113"/></clipPath><clipPath id="wn-p3"><rect x="123" y="147" width="89" height="113"/></clipPath></defs><g clip-path="url(#wn-p0)"><circle cx="28" cy="28" r="34" fill="url(#wn-frostc)"/><circle cx="117" cy="28" r="26" fill="url(#wn-frostc)"/><circle cx="28" cy="141" r="30" fill="url(#wn-frostc)"/><circle cx="117" cy="141" r="38" fill="url(#wn-frostc)"/></g><g clip-path="url(#wn-p1)"><circle cx="123" cy="28" r="34" fill="url(#wn-frostc)"/><circle cx="212" cy="28" r="26" fill="url(#wn-frostc)"/><circle cx="123" cy="141" r="30" fill="url(#wn-frostc)"/><circle cx="212" cy="141" r="38" fill="url(#wn-frostc)"/></g><g clip-path="url(#wn-p2)"><circle cx="28" cy="147" r="34" fill="url(#wn-frostc)"/><circle cx="117" cy="147" r="26" fill="url(#wn-frostc)"/><circle cx="28" cy="260" r="30" fill="url(#wn-frostc)"/><circle cx="117" cy="260" r="38" fill="url(#wn-frostc)"/></g><g clip-path="url(#wn-p3)"><circle cx="123" cy="147" r="34" fill="url(#wn-frostc)"/><circle cx="212" cy="147" r="26" fill="url(#wn-frostc)"/><circle cx="123" cy="260" r="30" fill="url(#wn-frostc)"/><circle cx="212" cy="260" r="38" fill="url(#wn-frostc)"/></g></g>
+  <path d="M40 260L120 28h22L62 260z" fill="#fff" opacity=".05"/>
+  <path d="M150 260L212 80v18L168 260z" fill="#fff" opacity=".035"/>
+
+  <!-- snow caught in the corners of each pane -->
+  <g class="wx-pile" fill="#F4F8FB">
+    <path d="M28 141v-7q6 1 12 7z"/><path d="M117 141v-6q-6 0-11 6z"/>
+    <path d="M123 141v-7q7 1 12 7z"/><path d="M212 141v-8q-8 1-13 8z"/>
+  </g>
+
+  <!-- casing, mullions, header, sill -->
+  <g filter="url(#wn-grain)">
+    <rect x="14" y="14" width="212" height="262" fill="url(#wn-wood)" mask="url(#wn-holes)"/>
+    <rect x="117" y="28" width="6" height="232" fill="#7A4C28"/>
+    <rect x="28" y="141" width="184" height="6" fill="#80512B"/>
+    <rect x="6" y="2" width="228" height="14" rx="2" fill="#8C5A31"/>
+    <rect x="2" y="0" width="236" height="5" rx="2" fill="#A06B3E"/>
+    <rect x="0" y="274" width="240" height="11" rx="2" fill="url(#wn-sill)"/>
+    <rect x="16" y="285" width="208" height="12" fill="#5F391D"/>
+  </g>
+  <rect x="28" y="28" width="184" height="232" fill="none" stroke="#3E2412" stroke-opacity=".7" stroke-width="2"/>
+  <path d="M117 28v232M28 141h184" stroke="#E9C08F" stroke-opacity=".18" stroke-width="1"/>
+  <rect x="14" y="14" width="212" height="262" fill="none" stroke="#FFD9A8" stroke-opacity=".12" stroke-width="1.5"/>
+  <path class="wx-sillsnow" d="M2 275q30-4 60-1t66-1 60 1 50-1v3H2z" fill="#F4F8FB" opacity="0"/>
+  <path d="M0 285h240" stroke="#3E2412" stroke-opacity=".5"/>
+
+  <g class="wreath">
+    <path d="M120 14v112" stroke="#B92C1E" stroke-width="3"/>
+    <circle cx="120" cy="146" r="19" fill="none" stroke="#123020" stroke-width="10"/>
+    <ellipse cx="137.6" cy="146.0" rx="4.6" ry="2" transform="rotate(66 137.6 146.0)" fill="#1F4D2C"/><ellipse cx="140.1" cy="148.3" rx="4.6" ry="2" transform="rotate(67 140.1 148.3)" fill="#2C6A3A"/><ellipse cx="138.8" cy="150.4" rx="4.6" ry="2" transform="rotate(94 138.8 150.4)" fill="#16391F"/><ellipse cx="134.5" cy="151.3" rx="4.6" ry="2" transform="rotate(111 134.5 151.3)" fill="#3C7D46"/><ellipse cx="133.7" cy="152.9" rx="4.6" ry="2" transform="rotate(112 133.7 152.9)" fill="#1F4D2C"/><ellipse cx="133.0" cy="154.5" rx="4.6" ry="2" transform="rotate(95 133.0 154.5)" fill="#2C6A3A"/><ellipse cx="134.1" cy="157.8" rx="4.6" ry="2" transform="rotate(153 134.1 157.8)" fill="#16391F"/><ellipse cx="131.0" cy="157.6" rx="4.6" ry="2" transform="rotate(117 131.0 157.6)" fill="#3C7D46"/><ellipse cx="132.0" cy="162.1" rx="4.6" ry="2" transform="rotate(175 132.0 162.1)" fill="#1F4D2C"/><ellipse cx="129.8" cy="163.0" rx="4.6" ry="2" transform="rotate(143 129.8 163.0)" fill="#2C6A3A"/><ellipse cx="129.0" cy="166.9" rx="4.6" ry="2" transform="rotate(125 129.0 166.9)" fill="#16391F"/><ellipse cx="126.3" cy="166.9" rx="4.6" ry="2" transform="rotate(149 126.3 166.9)" fill="#3C7D46"/><ellipse cx="122.8" cy="161.9" rx="4.6" ry="2" transform="rotate(143 122.8 161.9)" fill="#1F4D2C"/><ellipse cx="121.0" cy="163.4" rx="4.6" ry="2" transform="rotate(199 121.0 163.4)" fill="#2C6A3A"/><ellipse cx="119.0" cy="162.4" rx="4.6" ry="2" transform="rotate(189 119.0 162.4)" fill="#16391F"/><ellipse cx="116.5" cy="165.8" rx="4.6" ry="2" transform="rotate(181 116.5 165.8)" fill="#3C7D46"/><ellipse cx="114.4" cy="164.6" rx="4.6" ry="2" transform="rotate(166 114.4 164.6)" fill="#1F4D2C"/><ellipse cx="113.9" cy="160.2" rx="4.6" ry="2" transform="rotate(183 113.9 160.2)" fill="#2C6A3A"/><ellipse cx="109.8" cy="163.7" rx="4.6" ry="2" transform="rotate(205 109.8 163.7)" fill="#16391F"/><ellipse cx="109.5" cy="160.0" rx="4.6" ry="2" transform="rotate(223 109.5 160.0)" fill="#3C7D46"/><ellipse cx="107.2" cy="159.5" rx="4.6" ry="2" transform="rotate(209 107.2 159.5)" fill="#1F4D2C"/><ellipse cx="103.6" cy="159.7" rx="4.6" ry="2" transform="rotate(244 103.6 159.7)" fill="#2C6A3A"/><ellipse cx="105.8" cy="155.3" rx="4.6" ry="2" transform="rotate(242 105.8 155.3)" fill="#16391F"/><ellipse cx="102.8" cy="154.6" rx="4.6" ry="2" transform="rotate(270 102.8 154.6)" fill="#3C7D46"/><ellipse cx="100.4" cy="153.1" rx="4.6" ry="2" transform="rotate(235 100.4 153.1)" fill="#1F4D2C"/><ellipse cx="97.8" cy="151.3" rx="4.6" ry="2" transform="rotate(230 97.8 151.3)" fill="#2C6A3A"/><ellipse cx="101.8" cy="148.1" rx="4.6" ry="2" transform="rotate(281 101.8 148.1)" fill="#16391F"/><ellipse cx="103.8" cy="146.0" rx="4.6" ry="2" transform="rotate(269 103.8 146.0)" fill="#3C7D46"/><ellipse cx="104.8" cy="144.2" rx="4.6" ry="2" transform="rotate(288 104.8 144.2)" fill="#1F4D2C"/><ellipse cx="99.5" cy="141.1" rx="4.6" ry="2" transform="rotate(288 99.5 141.1)" fill="#2C6A3A"/><ellipse cx="99.3" cy="138.5" rx="4.6" ry="2" transform="rotate(277 99.3 138.5)" fill="#16391F"/><ellipse cx="101.6" cy="136.8" rx="4.6" ry="2" transform="rotate(303 101.6 136.8)" fill="#3C7D46"/><ellipse cx="103.6" cy="135.2" rx="4.6" ry="2" transform="rotate(300 103.6 135.2)" fill="#1F4D2C"/><ellipse cx="103.4" cy="132.0" rx="4.6" ry="2" transform="rotate(341 103.4 132.0)" fill="#2C6A3A"/><ellipse cx="107.1" cy="132.3" rx="4.6" ry="2" transform="rotate(328 107.1 132.3)" fill="#16391F"/><ellipse cx="110.8" cy="133.6" rx="4.6" ry="2" transform="rotate(337 110.8 133.6)" fill="#3C7D46"/><ellipse cx="109.9" cy="128.5" rx="4.6" ry="2" transform="rotate(365 109.9 128.5)" fill="#1F4D2C"/><ellipse cx="111.5" cy="126.2" rx="4.6" ry="2" transform="rotate(322 111.5 126.2)" fill="#2C6A3A"/><ellipse cx="114.8" cy="128.7" rx="4.6" ry="2" transform="rotate(355 114.8 128.7)" fill="#16391F"/><ellipse cx="117.4" cy="131.1" rx="4.6" ry="2" transform="rotate(347 117.4 131.1)" fill="#3C7D46"/><ellipse cx="119.0" cy="129.7" rx="4.6" ry="2" transform="rotate(330 119.0 129.7)" fill="#1F4D2C"/><ellipse cx="120.9" cy="130.6" rx="4.6" ry="2" transform="rotate(382 120.9 130.6)" fill="#2C6A3A"/><ellipse cx="122.8" cy="130.2" rx="4.6" ry="2" transform="rotate(352 122.8 130.2)" fill="#16391F"/><ellipse cx="125.2" cy="128.6" rx="4.6" ry="2" transform="rotate(403 125.2 128.6)" fill="#3C7D46"/><ellipse cx="126.2" cy="131.6" rx="4.6" ry="2" transform="rotate(380 126.2 131.6)" fill="#1F4D2C"/><ellipse cx="129.7" cy="129.2" rx="4.6" ry="2" transform="rotate(417 129.7 129.2)" fill="#2C6A3A"/><ellipse cx="132.9" cy="128.7" rx="4.6" ry="2" transform="rotate(422 132.9 128.7)" fill="#16391F"/><ellipse cx="131.8" cy="133.5" rx="4.6" ry="2" transform="rotate(397 131.8 133.5)" fill="#3C7D46"/><ellipse cx="133.7" cy="134.5" rx="4.6" ry="2" transform="rotate(437 133.7 134.5)" fill="#1F4D2C"/><ellipse cx="138.9" cy="133.5" rx="4.6" ry="2" transform="rotate(392 138.9 133.5)" fill="#2C6A3A"/><ellipse cx="134.7" cy="138.6" rx="4.6" ry="2" transform="rotate(405 134.7 138.6)" fill="#16391F"/><ellipse cx="135.8" cy="140.2" rx="4.6" ry="2" transform="rotate(429 135.8 140.2)" fill="#3C7D46"/><ellipse cx="139.2" cy="141.5" rx="4.6" ry="2" transform="rotate(420 139.2 141.5)" fill="#1F4D2C"/><ellipse cx="134.9" cy="144.3" rx="4.6" ry="2" transform="rotate(438 134.9 144.3)" fill="#2C6A3A"/><circle cx="137.4" cy="151.7" r="1.9" fill="#D7372A"/><circle cx="127.9" cy="164.8" r="1.9" fill="#D7372A"/><circle cx="110.4" cy="163.0" r="1.9" fill="#D7372A"/><circle cx="100.1" cy="148.3" r="1.9" fill="#D7372A"/><circle cx="104.5" cy="131.8" r="1.9" fill="#D7372A"/><circle cx="121.9" cy="125.3" r="1.9" fill="#D7372A"/><circle cx="135.3" cy="135.9" r="1.9" fill="#D7372A"/>
+    <g transform="translate(120 167)">
+      <path d="M0 0c-4 -8 -15 -9 -14 -1 1 6 9 4 14 1z" fill="#D7372A"/><path d="M0 0c4 -8 15 -9 14 -1 -1 6 -9 4 -14 1z" fill="#C42F22"/>
+      <path d="M-1 1l-7 15 3-1 2 3 4-16zM1 1l6 15-3-1-2 3-3-16z" fill="#B02A1E"/>
+      <ellipse rx="3" ry="2.6" fill="#9E2418"/>
+    </g>
+  </g>
+
+  <!-- candle on the sill -->
+  <g class="candle">
+    <circle cx="196" cy="236" r="40" fill="url(#wn-candle)" class="candle-glow"/>
+    <rect x="190" y="242" width="12" height="30" rx="1.5" fill="url(#wn-wax)"/>
+    <path d="M190 244q3 3 3 9 0 3 1.5 3t1-7" fill="#FBF4E2"/>
+    <path d="M196 242v-5" stroke="#2A1C12" stroke-width="1.2"/>
+    <path class="flame" d="M196 225c4 5 4.5 9 0 12.5-4.5-3.5-4-7.5 0-12.5z" fill="#FFD36E"/>
+    <path class="flame" d="M196 230c2 3 2 5 0 7-2-2-2-4 0-7z" fill="#FFF6D6"/>
+    <ellipse cx="196" cy="273" rx="13" ry="3" fill="url(#wn-brass)"/>
+    <path d="M181 272q15 7 30 0v2q-15 7-30 0z" fill="#7A5A22"/>
+    <path d="M209 268c5 0 7 5 3 7" fill="none" stroke="url(#wn-brass)" stroke-width="2.4"/>
+  </g>
+</svg>
+  </div></div>
 
   <header class="marquee" aria-hidden="true">
     <div class="trim"></div>
@@ -2269,8 +2493,14 @@
   </script>
 
   <div class="radio" role="group" aria-label="Christmas radio">
-    <button class="radio-play" type="button" aria-pressed="false"><span class="radio-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="radio-label">Christmas radio</span></button>
     <button class="radio-go" type="button" aria-label="Go to the TV"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></button>
+    <button class="radio-play" type="button" aria-pressed="false" aria-label="Play Christmas radio">
+      <span class="radio-handle" aria-hidden="true"></span>
+      <span class="radio-body" aria-hidden="true">
+        <span class="radio-grille"><span class="radio-plate">Christmas</span></span>
+        <span class="radio-face"><span class="radio-dial"><span class="radio-needle"></span></span><span class="radio-knobs"><i></i><i></i></span></span>
+      </span>
+    </button>
   </div>
 
   <dialog class="video-dialog" id="arsVideo">
@@ -2636,7 +2866,7 @@
     (function () {
       var radio = document.querySelector('.radio'), tv = document.querySelector('.tv');
       if (!radio || !tv || !window.denTV || !document.documentElement.classList.contains('holiday')) return;
-      var play = radio.querySelector('.radio-play'), go = radio.querySelector('.radio-go'), label = radio.querySelector('.radio-label');
+      var play = radio.querySelector('.radio-play'), go = radio.querySelector('.radio-go');
       var tvVisible = false, ready = false;
       function update() { radio.classList.toggle('show', ready && !tvVisible); }
       setTimeout(function () { ready = true; update(); }, 2800);
@@ -2653,7 +2883,7 @@
         var on = e.detail.on;
         radio.classList.toggle('playing', on);
         play.setAttribute('aria-pressed', String(on));
-        label.textContent = on ? 'Now playing' : 'Christmas radio';
+        play.setAttribute('aria-label', on ? 'Stop Christmas radio' : 'Play Christmas radio');
       });
     })();
   </script>
