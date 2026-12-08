@@ -1114,7 +1114,7 @@
 
 
     /* ── The neon: hand-bent script over a warm-white block, on clear acrylic ── */
-    .top { display: flex; justify-content: center; margin-top: clamp(0.5rem, 2vw, 1.5rem); }
+    .top { display: flex; justify-content: center; margin-top: clamp(-1.6rem, -2vw, -0.6rem); }
     .neon { position: relative; margin: 0; font: inherit; }
     .neon::before {
       content: '';
@@ -1234,39 +1234,78 @@
   <div class="pegboard" aria-hidden="true"></div>
   <div class="wall left" aria-hidden="true"><svg viewBox="0 0 240 600" aria-hidden="true">
   <defs>
-    <linearGradient id="ws-steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6F7378"/><stop offset=".35" stop-color="#D9DCDD"/><stop offset=".6" stop-color="#9EA3A7"/><stop offset="1" stop-color="#5C6065"/></linearGradient>
-    <linearGradient id="ws-steel-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9DCDD"/><stop offset=".5" stop-color="#9EA3A7"/><stop offset="1" stop-color="#666A6F"/></linearGradient>
-    <linearGradient id="ws-wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A4A22"/><stop offset=".4" stop-color="#C98A4B"/><stop offset=".7" stop-color="#A86B34"/><stop offset="1" stop-color="#6A3E1A"/></linearGradient>
-    <linearGradient id="ws-red" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E2418"/><stop offset=".4" stop-color="#E2513A"/><stop offset="1" stop-color="#9C2A1C"/></linearGradient>
+    <linearGradient id="wr-roll" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2BE86"/><stop offset=".35" stop-color="#CFA368"/><stop offset=".8" stop-color="#A57A45"/><stop offset="1" stop-color="#7E5A30"/></linearGradient>
+    <linearGradient id="wr-sheet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B98D55"/><stop offset=".18" stop-color="#CDA36A"/><stop offset=".55" stop-color="#C79C62"/><stop offset=".85" stop-color="#D2A970"/><stop offset="1" stop-color="#B08450"/></linearGradient>
+    <linearGradient id="wr-sheet-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B2A12" stop-opacity=".35"/><stop offset=".12" stop-color="#3B2A12" stop-opacity="0"/><stop offset=".8" stop-color="#3B2A12" stop-opacity="0"/><stop offset="1" stop-color="#3B2A12" stop-opacity=".18"/></linearGradient>
+    <linearGradient id="wr-dowel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A266"/><stop offset=".5" stop-color="#A86B34"/><stop offset="1" stop-color="#6A3E1A"/></linearGradient>
+    <linearGradient id="wr-spool" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A5A2E"/><stop offset=".4" stop-color="#D8A56A"/><stop offset="1" stop-color="#7A4A22"/></linearGradient>
+    <linearGradient id="wr-wind" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".35" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
+    <pattern id="wr-twine" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-62)"><rect width="6" height="6" fill="#F3E9D2"/><rect width="3" height="6" fill="#C8372A"/></pattern>
+    <linearGradient id="wr-steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6F7378"/><stop offset=".4" stop-color="#E2E4E5"/><stop offset=".65" stop-color="#9EA3A7"/><stop offset="1" stop-color="#5C6065"/></linearGradient>
+    <linearGradient id="wr-tag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4E7C4"/><stop offset="1" stop-color="#DCC89A"/></linearGradient>
+    <filter id="wr-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .25  0 0 0 0 .17  0 0 0 0 .07  0 0 0 .55 -.18" result="g"/><feComposite in="g" in2="SourceGraphic" operator="in" result="gi"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gi"/></feMerge></filter>
   </defs>
+
   <!-- peg hooks -->
   <g fill="none" stroke="#C9C3B4" stroke-width="3.2" stroke-linecap="round">
-    <path d="M44 30v10q0 6 6 6"/><path d="M92 30v10q0 6 -6 6"/>
-    <path d="M168 30v14q0 7 -6 7"/>
-    <path d="M60 330v12q0 6 6 6"/>
+    <path d="M28 22v22q0 6 6 6"/><path d="M212 22v22q0 6 -6 6"/>
+    <path d="M62 300v12"/>
+    <path d="M176 292v10q0 6 -6 6"/>
+    <path d="M130 488v10q0 6 -6 6"/>
   </g>
-  <!-- claw hammer, head on two pegs -->
+
+  <!-- kraft paper roll on a dowel, a sheet pulled down and torn off -->
   <g>
-    <rect x="60" y="56" width="17" height="230" rx="8" fill="url(#ws-wood)"/>
-    <rect x="60" y="232" width="17" height="54" rx="8" fill="#2F2A24" opacity=".85"/>
-    <path d="M22 46h66c8 0 12 4 12 10s-4 10-12 10H22c-4 0-6-3-6-10s2-10 6-10z" fill="url(#ws-steel-v)"/>
-    <path d="M100 50c16-2 30 6 34 22-10-8-20-10-32-8z" fill="url(#ws-steel-v)"/>
-    <rect x="14" y="44" width="10" height="24" rx="3" fill="#8D9196"/>
+    <path d="M38 64H202V214l-7 5-6-6-8 7-5-4-9 6-6-7-7 5-8-6-6 7-9-5-6 6-8-6-6 5-8-7-5 6-9-5-6 6-7-6-8 5-6-6-6 5-7-6-6 6-5-5z" fill="url(#wr-sheet)" filter="url(#wr-grain)"/>
+    <path d="M38 64H202V214l-7 5-6-6-8 7-5-4-9 6-6-7-7 5-8-6-6 7-9-5-6 6-8-6-6 5-8-7-5 6-9-5-6 6-7-6-8 5-6-6-6 5-7-6-6 6-5-5z" fill="url(#wr-sheet-v)"/>
+    <path d="M70 70l-6 140M150 72l5 138" stroke="#7A5428" stroke-opacity=".18" stroke-width="1.4" fill="none"/>
+    <path d="M71 70l-6 140" stroke="#FFF1D6" stroke-opacity=".22" stroke-width="1" fill="none" transform="translate(2 0)"/>
+    <rect x="14" y="43" width="212" height="9" rx="4.5" fill="url(#wr-dowel)"/>
+    <rect x="26" y="30" width="188" height="36" rx="5" fill="url(#wr-roll)" filter="url(#wr-grain)"/>
+    <path d="M26 40h188M26 56h188" stroke="#6E4D24" stroke-opacity=".14" stroke-width="1"/>
+    <ellipse cx="26" cy="48" rx="5" ry="18" fill="#B98D55"/>
+    <ellipse cx="26" cy="48" rx="2.6" ry="9" fill="#6B4A26"/>
+    <ellipse cx="214" cy="48" rx="5" ry="18" fill="#C9A06A"/>
+    <ellipse cx="214" cy="48" rx="2.6" ry="9" fill="#6B4A26"/>
   </g>
-  <!-- hand saw hung by its handle -->
+
+  <!-- spool of baker's twine, the loose end hanging down -->
   <g>
-    <path d="M150 112l42 0 6 330-26 22-16-10z" fill="url(#ws-steel)"/>
-    <path d="M156 454l-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12 4 0-2-12" fill="none" stroke="#5C6065" stroke-width="2"/>
-    <path d="M140 46c0-6 4-8 10-8h40c8 0 12 4 12 12v70c0 6-4 8-10 8h-46c-4 0-6-3-6-8z" fill="url(#ws-wood)"/>
-    <ellipse cx="170" cy="74" rx="12" ry="22" fill="#3B2E1E"/>
-    <circle cx="150" cy="118" r="3" fill="#E8D9A8"/><circle cx="190" cy="118" r="3" fill="#E8D9A8"/>
+    <path d="M86 352c10 24 4 52-6 80-6 18-4 34 4 46" fill="none" stroke="#C8372A" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M86 352c10 24 4 52-6 80-6 18-4 34 4 46" fill="none" stroke="#F3E9D2" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="3 3"/>
+    <ellipse cx="62" cy="318" rx="27" ry="8" fill="url(#wr-spool)"/>
+    <rect x="40" y="318" width="44" height="48" fill="url(#wr-twine)"/>
+    <rect x="40" y="318" width="44" height="48" fill="url(#wr-wind)"/>
+    <ellipse cx="62" cy="366" rx="27" ry="8" fill="url(#wr-spool)"/>
+    <ellipse cx="62" cy="313" rx="27" ry="8" fill="#C8955C"/>
+    <ellipse cx="62" cy="313" rx="5" ry="2" fill="#3B2A16"/>
   </g>
-  <!-- red-handled pliers -->
-  <g transform="rotate(-6 66 470)">
-    <path d="M58 348c-6 4-8 16-4 30l6 24h12l2-24c1-14-4-26-16-30z" fill="url(#ws-steel-v)"/>
-    <circle cx="66" cy="404" r="7" fill="#7B7F84" stroke="#4D5156" stroke-width="2"/>
-    <path d="M58 408c-6 30-10 70-8 112 0 6 10 6 10 0 1-40 3-78 6-108z" fill="url(#ws-red)"/>
-    <path d="M74 408c6 30 10 70 8 112 0 6-10 6-10 0-1-40-3-78-6-108z" fill="url(#ws-red)"/>
+
+  <!-- red-handled scissors -->
+  <g transform="rotate(5 170 380)">
+    <ellipse cx="160" cy="318" rx="11" ry="15" fill="none" stroke="#C8372A" stroke-width="7"/>
+    <ellipse cx="182" cy="320" rx="11" ry="15" fill="none" stroke="#A92E1F" stroke-width="7"/>
+    <ellipse cx="160" cy="316" rx="11" ry="15" fill="none" stroke="#F06A55" stroke-width="1.6" stroke-opacity=".6"/>
+    <path d="M163 333l7 22 3 0 4-22" fill="#9C2A1C"/>
+    <path d="M168 352l-4 104c0 4 4 4 4 0l8-102z" fill="url(#wr-steel)"/>
+    <path d="M175 352l-1 106c0 4 4 4 5 0l1-104z" fill="url(#wr-steel)" opacity=".92"/>
+    <circle cx="171.5" cy="356" r="4" fill="#5C6065" stroke="#D9DCDD" stroke-width="1.2"/>
+  </g>
+
+  <!-- blank gift tags on a loop of twine -->
+  <g>
+    <path d="M124 504c-14 6-22 18-24 30M124 504c12 8 18 20 20 34" fill="none" stroke="#C8372A" stroke-width="2.2"/>
+    <path d="M124 504c-14 6-22 18-24 30M124 504c12 8 18 20 20 34" fill="none" stroke="#F3E9D2" stroke-width="2.2" stroke-dasharray="2.5 2.5"/>
+    <g transform="rotate(-12 100 560)">
+      <path d="M88 534l12-10 12 10v62H88z" fill="url(#wr-tag)"/>
+      <circle cx="100" cy="535" r="4.5" fill="#E9D7A8" stroke="#B9A06A" stroke-width="1.5"/>
+      <circle cx="100" cy="535" r="2" fill="#4B3B1C"/>
+    </g>
+    <g transform="rotate(10 146 566)">
+      <path d="M133 538l13-11 13 11v64h-26z" fill="url(#wr-tag)"/>
+      <circle cx="146" cy="539" r="4.5" fill="#E9D7A8" stroke="#B9A06A" stroke-width="1.5"/>
+      <circle cx="146" cy="539" r="2" fill="#4B3B1C"/>
+    </g>
   </g>
 </svg></div>
   <div class="wall right" aria-hidden="true"><div class="window"><div class="panes"><span class="pane"></span><span class="pane"></span><span class="pane"></span><span class="pane"></span></div></div></div>
