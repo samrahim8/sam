@@ -51,8 +51,17 @@
 
     html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--faint) var(--ground); }
 
-    /* The light strings hang past the edges; clip them so phones can't pan sideways */
-    html, body { overflow-x: hidden; overflow-x: clip; overscroll-behavior-x: none; }
+    /* The light strings and the sign's glow hang past the screen edges. Clip them where they
+       hang, plus the root (which becomes the window), so phones can't pan sideways.
+       Never set overflow on body: with the root clipped, body would turn into a second
+       scroll area nested inside the window, and scrolling fights itself. */
+    html { overflow-x: hidden; overflow-x: clip; }
+    .marquee, .den { overflow-x: clip; }
+    @media (max-width: 700px) {
+      .top { overflow-x: clip; }
+      /* torn parcel paper flies off to the side; keep it from widening the page */
+      .list { overflow-x: clip; overflow-clip-margin: 1.25rem; }
+    }
 
     body {
       font-family: 'Nunito Sans', sans-serif;
@@ -69,7 +78,6 @@
       min-height: 100svh;
       display: flex;
       flex-direction: column;
-      overflow-x: hidden;
       caret-color: var(--accent);
     }
 
