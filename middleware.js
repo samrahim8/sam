@@ -1,10 +1,11 @@
 // Two jobs:
 // 1. Password-protects everything archived under /archive with HTTP Basic Auth.
 //    Any username works; the password is checked below.
-// 2. Link previews: Dec 1 to Jan 6, /og-image.png serves the holiday card (og-image-holiday.png).
+// 2. Link previews: Dec 1 to Jan 6, /og-image.jpg serves the holiday card (og-image-holiday.jpg).
+//    (The .png pair is the older, larger version, kept for links shared before 2026-12-10.)
 //    Link-preview crawlers don't run page scripts, so this swap has to happen on the server.
 export const config = {
-  matcher: ['/archive', '/archive.html', '/archive/:path*', '/og-image.png'],
+  matcher: ['/archive', '/archive.html', '/archive/:path*', '/og-image.png', '/og-image.jpg'],
 };
 
 const PASSWORD = 'sam';
@@ -17,9 +18,10 @@ function holidaySeason(now) {
 export default function middleware(request) {
   const url = new URL(request.url);
 
-  if (url.pathname === '/og-image.png') {
+  if (url.pathname === '/og-image.png' || url.pathname === '/og-image.jpg') {
     if (holidaySeason(new Date())) {
-      return new Response(null, { headers: { 'x-middleware-rewrite': new URL('/og-image-holiday.png', url).toString() } });
+      const holiday = url.pathname.replace('og-image', 'og-image-holiday');
+      return new Response(null, { headers: { 'x-middleware-rewrite': new URL(holiday, url).toString() } });
     }
     return new Response(null, { headers: { 'x-middleware-next': '1' } });
   }
