@@ -87,16 +87,16 @@
     "nextNote": "#1 decides if I get to either.",
     "businessesAndProducts": [
       {
+        "name": "Tru-Tone Christmas Lights",
+        "url": "https://tru-tone.com"
+      },
+      {
         "name": "Newspaper Club",
         "url": "https://www.newspaperclub.com/"
       },
       {
         "name": "Ugmonk Discbound Analog",
         "url": "https://ugmonk.com/products/discbound-analog"
-      },
-      {
-        "name": "Mustard Made",
-        "url": "https://us.mustardmade.com/collections/mustard-made-lockers"
       }
     ],
     "watching": [
