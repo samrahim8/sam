@@ -59,7 +59,7 @@ The build enforces the starred ones; the rest are on you.
 - The consulting entry (was "Provisions") reads "I work with founders + operators on whatever is standing between them and more revenue." Sam picked it 2026-11-06; settled.
 - High-agency copy pass (2026-12-01, Sam approved): active first-person verbs, same facts. Keep that voice in new copy; never go back to "helped" or "worked on".
 - Personal Effects items are real, honest things Sam is doing. Don't pad the lists or invent items. Ask him.
-- Favicon is "SR" in Bungee, chalk on ink. Rejected: a newspaper glyph, a cream +, his portrait, Instrument Serif initials.
+- Favicon is "SR" in Bungee, chalk on ink. Rejected: a newspaper glyph, a cream +, his portrait, Instrument Serif initials. In the holiday season (Dec 1 to Jan 6, Sam asked 2026-12-10) `middleware.js` serves a Christmas version at the same paths: the same SR in Bungee as red-and-white candy cane on deep green, with a Santa hat on the S like the neon sign (`favicon-holiday.ico`, `favicon-holiday-32.png`, `favicon-holiday-192.png`, `apple-touch-icon-holiday.png`; the 32px and .ico use wider stripes so they read small). Bump the `?v=` on the icon links if you change them.
 
 ## Design changes
 
@@ -92,7 +92,7 @@ Layout, CSS and JS live in `index.html`. Everything between `<!-- build:NAME -->
 | `api/arsenal-fixtures.js` | Vercel function that proxies ESPN fixtures for the Arsenal block |
 | `updates.html`, `updates/*.html` | Updates list and posts. Hand-edited, still in the old cream design. A new post is a new file in `updates/` plus a card in `updates.html` |
 | `archive.html`, `archive/` | Old designs, password-protected by `middleware.js` |
-| `middleware.js` | Archive password, plus the holiday link-preview swap |
+| `middleware.js` | Archive password, plus the holiday swaps (link-preview card and favicons) |
 | `og-image.jpg`, `og-image-holiday.jpg` | Link-preview cards (1200x630, about 200 KB each; keep them under 300 KB or WhatsApp shows no picture): the real desktop page in preview-card mode (`?og`: the neon sign centred between the left wall and the window, everything fully lit, no text or parcels). Holiday card = tree, sign, snowy window, lights; the other = wrapping station, sign, summer-night window. Tags point at `og-image.jpg?v=6` with width, height and alt tags; `middleware.js` serves the holiday card at that path Dec 1 to Jan 6. Re-render whenever the top of the page changes, with `python3 -m http.server 8000` running: render at 1440x756 (`"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --window-size=1440,756 --virtual-time-budget=9000 --screenshot=/tmp/h.png "http://localhost:8000/?holiday=on&og"`, and `holiday=off`), scale to 1200x630 into the PNGs (`sips -z 630 1200 /tmp/h.png --out og-image-holiday.png`), then `sips -s format jpeg -s formatOptions 70 og-image-holiday.png --out og-image-holiday.jpg` (same for `og-image`). Bump `?v=`. The PNGs are the sources and still serve old shares |
 | `vercel.json` | Build command, clean URLs, redirects for retired pages (`/v2`, `/orlando`, `/next`) |
 | `.vercelignore` | Repo-only files kept off the live site (this file, `CLAUDE.md`, `.claude/`) |
