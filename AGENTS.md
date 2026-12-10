@@ -24,7 +24,6 @@ All homepage copy lives in **`content.json`**. Edit that file, never the copy in
 | `meta.title`, `meta.description` | Browser tab title, search and link-preview text |
 | `bio` | The paragraph under the name. Links are written `[text](https://url)` |
 | `featureImage` | Full-width photo under the bio: `src` (file in `images/`), `alt`, `width`, `height` in pixels. Remove the field to hide it. Save new photos as WebP about 1400px wide (`cwebp -q 80 -resize 1400 0 in.png -o images/name.webp`) |
-| `currentProjects[]` | "Current Projects" section, in order: `name`, `url`, `description` |
 | `work[]` | "Work" section, newest first: `company`, `years` (use an en dash: `2021–2025`, `2026–now`), `title`, `description`, optional `link` `{label, url}`, optional `gallery` (only Street FC has one; the page has one gallery slot). Gallery clips are short muted MP4 loops in `video/` (about 320px wide, `ffmpeg -i in.gif -vf "fps=30,scale=320:-2,format=yuv420p" -c:v libx264 -crf 24 -movflags +faststart -an video/name.mp4`) each with a same-name `.webp` poster; the build checks for that |
 | `education` | Line under Work |
 | `personalEffects.intro` | First line of "Personal Effects" |
@@ -56,7 +55,7 @@ The build enforces the starred ones; the rest are on you.
 ## Settled decisions (don't re-propose)
 
 - Every section starts closed.
-- Current Projects is The Extra Times, then Newspaper Department. The Performance Review was removed again 2026-12-08 at Sam's request (also removed 2026-11-06, added back 2026-11-27); don't re-add it unless he asks.
+- There is no Current Projects section (removed 2026-12-10, Sam's call): Work leads with The Extra Times (Founder, 2026–now), which replaced the Newspaper Department entry. Newspaper Department and The Performance Review are off the site; don't re-add them unless he asks. Old `#projects` links open Work.
 - The consulting entry (was "Provisions") reads "I work with founders + operators on whatever is standing between them and more revenue." Sam picked it 2026-11-06; settled.
 - High-agency copy pass (2026-12-01, Sam approved): active first-person verbs, same facts. Keep that voice in new copy; never go back to "helped" or "worked on".
 - Personal Effects items are real, honest things Sam is doing. Don't pad the lists or invent items. Ask him.
@@ -82,7 +81,7 @@ Layout, CSS and JS live in `index.html`. Everything between `<!-- build:NAME -->
 - Christmas radio: a small red tabletop radio fixed to the bottom-right corner (holiday only; dial glows and the needle swings while it plays) that plays the den TV from anywhere on the page, with an arrow that scrolls to the TV. It appears after the lights plug in and hides while the TV itself is on screen. The TV script exposes `window.denTV` and fires a `tv:state` event the pill listens to.
 - The den sits close under the contact links so the TV's top edge peeks in near the fold on desktop.
 - Phone first. Check 390px wide before shipping a layout change.
-- Section ids are deep-link targets: `#projects`, `#work`, `#personal-effects` (old `#arsenal` links are rewritten to `#personal-effects`).
+- Section ids are deep-link targets: `#work`, `#personal-effects` (old `#arsenal` links are rewritten to `#personal-effects`, old `#projects` links to `#work`).
 
 ## Other files
 

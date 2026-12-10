@@ -4,27 +4,15 @@
     "description": "I grow businesses and build things you can hold, visit, or experience."
   },
   "bio": "I grow businesses and build things you can hold, visit, or experience. For the last decade I ran operations and growth at startups like [Street FC](https://instagram.com/streetfc), [Switchyards](https://instagram.com/switchyards) and [Guild](https://guild.com).",
-  "currentProjects": [
-    {
-      "name": "The Extra Times",
-      "url": "https://playextratimes.com",
-      "description": "A newspaper of football games, puzzles and challenges."
-    },
-    {
-      "name": "Newspaper Department",
-      "url": "https://newspaperdepartment.com",
-      "description": "Newspapers people play, made for brands."
-    }
-  ],
   "work": [
     {
-      "company": "Newspaper Department",
+      "company": "The Extra Times",
       "years": "2026–now",
       "title": "Founder",
-      "description": "I publish game newspapers and make them for brands.",
+      "description": "I publish a monthly newspaper of football games, puzzles and challenges.",
       "link": {
-        "label": "See the papers",
-        "url": "https://newspaperdepartment.com"
+        "label": "See the paper",
+        "url": "https://playextratimes.com"
       }
     },
     {

@@ -40,9 +40,6 @@ const c = content;
 lint(c.meta?.title, 'meta.title');
 lint(c.meta?.description, 'meta.description');
 lint(c.bio, 'bio'); lintLinksIn(c.bio, 'bio');
-(c.currentProjects || []).forEach((p, i) => {
-  lint(p.name, `currentProjects[${i}].name`); lintUrl(p.url, `currentProjects[${i}].url`); lint(p.description, `currentProjects[${i}].description`);
-});
 let galleries = 0;
 (c.work || []).forEach((w, i) => {
   for (const k of ['company', 'years', 'title', 'description']) lint(w[k], `work[${i}].${k}`);
@@ -99,16 +96,6 @@ const regions = {
     const f = c.featureImage;
     if (!f) return '';
     return `<figure class="feature"><img src="${esc(f.src)}" alt="${esc(f.alt)}" width="${f.width}" height="${f.height}" decoding="async" fetchpriority="high"></figure>`;
-  },
-
-  projects: () => {
-    const rows = c.currentProjects.map((p) => [
-      `${pad(16)}<div class="role">`,
-      `${pad(18)}<a class="project-link" href="${esc(p.url)}"${ext(p.url)}>${esc(p.name)}</a>`,
-      `${pad(18)}<p class="role-desc">${inline(p.description)}</p>`,
-      `${pad(16)}</div>`,
-    ].join('\n'));
-    return `<div class="roles">\n${rows.join('\n')}\n${pad(14)}</div>`;
   },
 
   work: () => {
@@ -194,7 +181,6 @@ for (const [name, render] of Object.entries(regions)) {
 // ── llms.txt: the same content as plain markdown for AI tools reading the site ──
 const md = [];
 md.push(`# ${plain(c.meta.title)}`, '', `> ${plain(c.bio)}`, '');
-md.push('## Current projects', ...c.currentProjects.map((p) => `- [${p.name}](${p.url}): ${p.description}`), '');
 md.push('## Work', ...c.work.map((w) => `- ${w.company}, ${w.title} (${w.years}): ${w.description}${w.link ? ` [${w.link.label}](${w.link.url})` : ''}`), '');
 md.push('## Education', `- ${c.education}`, '');
 md.push('## Personal effects', '');
