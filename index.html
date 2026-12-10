@@ -23,14 +23,14 @@
   <meta property="og:description" content="I grow businesses and build things you can hold, visit, or experience.">
 <!-- /build:meta -->
   <meta property="og:url" content="https://www.samrahim.com/">
-  <meta property="og:image" content="https://www.samrahim.com/og-image.jpg?v=5">
+  <meta property="og:image" content="https://www.samrahim.com/og-image.jpg?v=6">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="A red neon sign reading Sam Rahim’s Workshop on a green pegboard wall">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://www.samrahim.com/og-image.jpg?v=5">
+  <meta name="twitter:image" content="https://www.samrahim.com/og-image.jpg?v=6">
   <meta name="twitter:image:alt" content="A red neon sign reading Sam Rahim’s Workshop on a green pegboard wall">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -1232,10 +1232,19 @@
     .bio { margin-top: clamp(1.6rem, 4vw, 2.4rem); }
 
     /* ── Link-preview card (?og): just the sign on the wall, rendered at 1200x630 ── */
-    .og .bio, .og .rule, .og .list, .og .links, .og .updated, .og .den, .og .radio, .og .wall { display: none !important; }
-    .og .page { padding-top: 92px; }
-    .og .script { font-size: 8.6rem; }
-    .og .caps { font-size: 3.2rem; }
+    /* rendered at 1440x756 (then scaled to 1200x630): the sign between the tree and the window */
+    .og .bio, .og .rule, .og .list, .og .links, .og .updated, .og .den, .og .radio { display: none !important; }
+    .og .page { padding-top: 232px; }
+    .og .script { font-size: 6.6rem; }
+    .og .caps { font-size: 2.5rem; }
+    .og .wall.right { top: 236px; }
+    .og .wall.tree { top: 120px; }
+    .og .wall.station { top: 112px; }
+    .og .tree-lights .tb .hot, .og .tree-glows circle { opacity: 1 !important; animation: none !important; }
+    .og .tree-ambient, .og .tree-glow { opacity: 1 !important; transition: none !important; }
+    .og .tree-star { opacity: 1 !important; animation: none !important; }
+    .og .tree-star .halo { opacity: 0.6 !important; transition: none !important; }
+    .og .win-snow i, .og .win-frame .flame { animation-play-state: paused !important; }
     /* everything already on: no power-up timing in a screenshot */
     .og .tube .lit, .og .hat .lit-red, .og .hat .lit-white { opacity: 1 !important; animation: none !important; }
     .og .neon::before { opacity: 1 !important; }
@@ -1394,7 +1403,7 @@
     .offscreen, .offscreen *, .offscreen *::before, .offscreen *::after { animation-play-state: paused !important; }
 
     /* ── Left wall: the tree for the holidays, the wrapping station the rest of the year ── */
-    .holiday .wall.station, .offseason .wall.tree, .og .wall { display: none !important; }
+    .holiday .wall.station, .offseason .wall.tree { display: none !important; }
     .wall.tree svg { position: absolute; left: 0; top: 0; }
     .wall.tree { height: 600px; top: 110px; }
     .wall.tree .tree-lights { filter: none; }
@@ -1423,13 +1432,20 @@
     .tree-glow { position: absolute; left: -40px; right: -40px; top: 20px; height: 520px; border-radius: 50%;
       background: radial-gradient(closest-side, rgba(255, 186, 104, 0.34), rgba(255, 160, 80, 0.13) 55%, transparent); }
     @media (prefers-reduced-motion: reduce) { .tree-glows circle, .tree-lights .tb .hot, .tree-lights.star-on .tree-star { animation: none !important; } .tree-lights.star-on .tree-star { opacity: 1; } }
+
+    /* Phones and tablets: the tree stands on the den floor under the TV (no shelf) */
+    .wall.tree.in-den { position: relative !important; display: block !important; top: auto; right: auto; left: auto;
+      width: 240px; height: 541px; margin: -6px auto 0; zoom: 0.95; z-index: 1 !important; }
+    .wall.tree.in-den .tree-base { height: 541px; filter: none; }
+    .wall.tree.in-den .tree-glow { top: 0; height: 541px; }
+    .paneling:has(.in-den) { padding-bottom: 15px; }
   </style>
 </head>
 <body>
   <div class="mottle" aria-hidden="true"></div>
   <div class="warm" aria-hidden="true"></div>
   <div class="pegboard" aria-hidden="true"></div>
-<div class="wall left tree" aria-hidden="true"><div class="tree-glow"></div><img class="tree-base" data-src="/assets/tree.svg" alt="" width="240" height="600" decoding="async"><svg class="tree-lights" viewBox="0 0 240 600" aria-hidden="true">
+<div class="wall left tree" aria-hidden="true"><div class="tree-glow"></div><img class="tree-base" data-src="/assets/tree.svg" data-src-phone="/assets/tree-floor.webp" alt="" width="240" height="600" decoding="async"><svg class="tree-lights" viewBox="0 0 240 600" aria-hidden="true">
   <defs>
     <radialGradient id="tr-amb"><stop offset="0" stop-color="#FF9E4A" stop-opacity=".2"/><stop offset=".6" stop-color="#FF8A3A" stop-opacity=".06"/><stop offset="1" stop-color="#FF9A48" stop-opacity="0"/></radialGradient>
     <radialGradient id="tr-g0"><stop offset="0" stop-color="#FF8A62" stop-opacity=".88"/><stop offset=".22" stop-color="#FF8A62" stop-opacity=".42"/><stop offset=".55" stop-color="#E5402A" stop-opacity=".16"/><stop offset="1" stop-color="#E5402A" stop-opacity="0"/></radialGradient><radialGradient id="tr-g1"><stop offset="0" stop-color="#8CF0A0" stop-opacity=".88"/><stop offset=".22" stop-color="#8CF0A0" stop-opacity=".42"/><stop offset=".55" stop-color="#2E9A55" stop-opacity=".16"/><stop offset="1" stop-color="#2E9A55" stop-opacity="0"/></radialGradient><radialGradient id="tr-g2"><stop offset="0" stop-color="#8FB4FF" stop-opacity=".88"/><stop offset=".22" stop-color="#8FB4FF" stop-opacity=".42"/><stop offset=".55" stop-color="#2F62C8" stop-opacity=".16"/><stop offset="1" stop-color="#2F62C8" stop-opacity="0"/></radialGradient><radialGradient id="tr-g3"><stop offset="0" stop-color="#FFB868" stop-opacity=".88"/><stop offset=".22" stop-color="#FFB868" stop-opacity=".42"/><stop offset=".55" stop-color="#F2862A" stop-opacity=".16"/><stop offset="1" stop-color="#F2862A" stop-opacity="0"/></radialGradient><radialGradient id="tr-g4"><stop offset="0" stop-color="#FFE08A" stop-opacity=".88"/><stop offset=".22" stop-color="#FFE08A" stop-opacity=".42"/><stop offset=".55" stop-color="#F4BE3A" stop-opacity=".16"/><stop offset="1" stop-color="#F4BE3A" stop-opacity="0"/></radialGradient>
@@ -2977,28 +2993,23 @@
     })();
   </script>
 
-  <script>
-    // The tree is a big drawing: fetch it only on screens wide enough to show it, in season
-    (function () {
-      var img = document.querySelector('.tree-base');
-      if (!img || !document.documentElement.classList.contains('holiday')) return;
-      var wide = window.matchMedia('(min-width: 1240px)');
-      function load() { if (wide.matches && !img.src) img.src = img.dataset.src; }
-      load();
-      if (wide.addEventListener) wide.addEventListener('change', load);
-    })();
-  </script>
+
 
   <script>
-    // The tree powers on like the rest of the workshop: a beat after the top lights plug in,
-    // its bulbs flicker on along the strings, then the star
+    // The tree: on the left wall on wide screens, standing on the den floor under the TV on
+    // phones and tablets. Its drawing loads only where it shows, and it powers on like the rest
+    // of the workshop: bulbs flicker on along the strings, the wall warms, then the star.
     (function () {
-      var lights = document.querySelector('.tree-lights');
-      if (!lights || !document.documentElement.classList.contains('holiday')) return;
-      var wall = lights.closest('.wall');
+      var wall = document.querySelector('.wall.tree');
+      if (!wall || !document.documentElement.classList.contains('holiday')) return;
+      var img = wall.querySelector('.tree-base'), lights = wall.querySelector('.tree-lights');
       var bulbs = lights.querySelectorAll('.tb'), glows = lights.querySelectorAll('.tree-glows circle');
       var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var shown = window.matchMedia('(min-width: 1240px)').matches;
+      var wide = window.matchMedia('(min-width: 1240px)');
+      var home = { parent: wall.parentNode, next: wall.nextSibling };
+      var paneling = document.querySelector('.den .paneling'), tv = document.querySelector('.den .tv');
+      var powered = false, watcher = null;
+
       function light(i, flick) {
         [bulbs[i], glows[i]].forEach(function (el) {
           if (!el) return;
@@ -3006,17 +3017,42 @@
           if (flick) { el.classList.add('flick'); setTimeout(function () { el.classList.remove('flick'); }, 800); }
         });
       }
-      if (still || !shown) {
-        for (var i = 0; i < bulbs.length; i++) light(i, false);
-        lights.classList.add('lit', 'star-on'); wall.classList.add('lit');
-        return;
+      function power(delay) {
+        if (powered) return; powered = true;
+        if (still) {
+          for (var i = 0; i < bulbs.length; i++) light(i, false);
+          lights.classList.add('lit', 'star-on'); wall.classList.add('lit'); return;
+        }
+        setTimeout(function () {
+          wall.classList.add('lit');
+          for (var i = 0; i < bulbs.length; i++) (function (i) { setTimeout(function () { light(i, true); }, i * 26 + Math.random() * 70); })(i);
+          setTimeout(function () { lights.classList.add('lit'); }, 350);
+          setTimeout(function () { lights.classList.add('star-on'); }, bulbs.length * 26 + 300);
+        }, delay);
       }
-      setTimeout(function () {
-        wall.classList.add('lit');
-        for (var i = 0; i < bulbs.length; i++) (function (i) { setTimeout(function () { light(i, true); }, i * 26 + Math.random() * 70); })(i);
-        setTimeout(function () { lights.classList.add('lit'); }, 350);
-        setTimeout(function () { lights.classList.add('star-on'); }, bulbs.length * 26 + 300);
-      }, 1500);
+
+      function place() {
+        if (watcher) { watcher.disconnect(); watcher = null; }
+        if (wide.matches) {
+          if (wall.classList.contains('in-den')) { wall.classList.remove('in-den'); home.parent.insertBefore(wall, home.next); }
+          img.src = img.dataset.src;
+          power(1500);
+          return;
+        }
+        if (!paneling || !tv) return;
+        if (!wall.classList.contains('in-den')) { wall.classList.add('in-den'); tv.after(wall); }
+        if (!('IntersectionObserver' in window)) { img.src = img.dataset.srcPhone; power(0); return; }
+        // fetch the picture as the den gets close; power on once the tree is in view
+        watcher = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting && !img.getAttribute('src')) img.src = img.dataset.srcPhone;
+            if (e.intersectionRatio >= 0.35) power(200);
+          });
+        }, { rootMargin: '900px 0px 0px 0px', threshold: [0, 0.35] });
+        watcher.observe(wall);
+      }
+      place();
+      if (wide.addEventListener) wide.addEventListener('change', function () { img.removeAttribute('src'); place(); });
     })();
   </script>
 </body>
