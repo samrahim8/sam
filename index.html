@@ -1369,6 +1369,9 @@
     .radio-go svg { width: 16px; height: 16px; fill: none; stroke: #F2EDD2; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
     .radio-go:hover svg { transform: translateY(2px); transition: transform 0.2s ease; }
 
+    /* phones: a smaller set, so it doesn't cover the parcels */
+    @media (max-width: 700px) { .radio { zoom: 0.72; } }
+
     @media (prefers-reduced-motion: reduce) {
       .radio.playing .radio-grille { animation: none; }
       .radio-needle { transition: none; }
