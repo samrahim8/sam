@@ -56,7 +56,7 @@ The build enforces the starred ones; the rest are on you.
 
 - Every section starts closed.
 - There is no Current Projects section (removed 2026-12-10, Sam's call): Work leads with The Extra Times (Founder, 2026–now), which replaced the Newspaper Department entry. Newspaper Department and The Performance Review are off the site; don't re-add them unless he asks. Old `#projects` links open Work.
-- The consulting entry (was "Provisions") reads "I work with founders + operators on whatever is standing between them and more revenue." Sam picked it 2026-11-06; settled.
+- The consulting entry (was "Provisions") reads "I work with founders + operators on their biggest revenue challenges." (Sam's wording 2026-12-14, replacing his 2026-11-06 line); settled.
 - High-agency copy pass (2026-12-01, Sam approved): active first-person verbs, same facts. Keep that voice in new copy; never go back to "helped" or "worked on".
 - Personal Effects items are real, honest things Sam is doing. Don't pad the lists or invent items. Ask him.
 - Favicon is "SR" in Bungee, chalk on ink. Rejected: a newspaper glyph, a cream +, his portrait, Instrument Serif initials. In the holiday season (Dec 1 to Jan 6, Sam asked 2026-12-10) `middleware.js` serves a Christmas version at the same paths: the same SR in Bungee as red-and-white candy cane on deep green, with a Santa hat on the S like the neon sign (`favicon-holiday.ico`, `favicon-holiday-32.png`, `favicon-holiday-192.png`, `apple-touch-icon-holiday.png`; the 32px and .ico use wider stripes so they read small). Bump the `?v=` on the icon links if you change them.
