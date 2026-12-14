@@ -27,7 +27,9 @@ function lint(text, path) {
   if (/\p{Extended_Pictographic}/u.test(prose)) problems.push(`${path}: emoji. No emojis in site copy.`);
   if (/<\/?[a-z]/i.test(prose)) problems.push(`${path}: raw HTML. Write plain text; links are [text](https://url).`);
   if (/(^|[\s(])(\*|_)[^*_\s][^*_]*\2(?=[\s.,!?)]|$)/.test(prose)) problems.push(`${path}: italics/emphasis markup. No italics in site copy.`);
-  if (/!/.test(prose.replace(/\[[^\]]*\]/g, ''))) problems.push(`${path}: exclamation mark. Keep the voice plain.`);
+  // Sam's own wording, approved with the mark (2026-12-14); every other line stays plain
+  const samsExclamations = ['Being a first-time dad!'];
+  if (!samsExclamations.includes(text) && /!/.test(prose.replace(/\[[^\]]*\]/g, ''))) problems.push(`${path}: exclamation mark. Keep the voice plain.`);
 }
 function lintUrl(url, path) {
   if (typeof url !== 'string' || !/^(https?:\/\/|mailto:)/.test(url)) problems.push(`${path}: needs a full https:// URL`);

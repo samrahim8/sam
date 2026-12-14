@@ -43,7 +43,7 @@ An empty `currently`, `next`, `businessesAndProducts` or `watching` list hides t
 The build enforces the starred ones; the rest are on you.
 
 - \* No em dashes (—), and no spaced hyphens used as dashes. Rewrite the sentence.
-- \* No emojis. No exclamation marks.
+- \* No emojis. No exclamation marks. One exception, Sam's own line: "Being a first-time dad!" (Currently #1, 2026-12-14), allowed by name in `build.mjs`.
 - \* No italics or emphasis.
 - No monospace text anywhere.
 - When Sam gives you wording, use it word for word. Fix only what he names.
