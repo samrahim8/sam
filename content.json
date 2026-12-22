@@ -75,6 +75,23 @@
     }
   ],
   "education": "University of California, Irvine",
+  "kindWords": [
+    {
+      "quote": "Sam is a legend.",
+      "name": "Dennis Crowley",
+      "role": "Co-Founder of Foursquare"
+    },
+    {
+      "quote": "I can’t speak highly enough of Sam. He’s high agency, accountable, and incredibly strategic.",
+      "name": "Stephen Francis",
+      "role": "COO at Proximity Ventures"
+    },
+    {
+      "quote": "I’ve had the pleasure of working with hundreds of people over the decades, and Sam is without doubt amongst the very best of the best.",
+      "name": "Tom Dunmore",
+      "role": "VP of Marketing at The Snow League"
+    }
+  ],
   "personalEffects": {
     "intro": "What I’m doing now and a few things I like.",
     "currently": [

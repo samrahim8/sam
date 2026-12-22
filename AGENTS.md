@@ -26,6 +26,7 @@ All homepage copy lives in **`content.json`**. Edit that file, never the copy in
 | `featureImage` | Full-width photo under the bio: `src` (file in `images/`), `alt`, `width`, `height` in pixels. Remove the field to hide it. Save new photos as WebP about 1400px wide (`cwebp -q 80 -resize 1400 0 in.png -o images/name.webp`) |
 | `work[]` | "Work" section, newest first: `company`, `years` (use an en dash: `2021–2025`, `2026–now`), `title`, `description`, optional `link` `{label, url}`, optional `gallery` (only Street FC has one; the page has one gallery slot). Gallery clips are short muted MP4 loops in `video/` (about 320px wide, `ffmpeg -i in.gif -vf "fps=30,scale=320:-2,format=yuv420p" -c:v libx264 -crf 24 -movflags +faststart -an video/name.mp4`) each with a same-name `.webp` poster; the build checks for that |
 | `education` | Line under Work |
+| `kindWords[]` | "Kind Words" section: `quote` (no quote marks, the build adds them), `name`, `role`. The first one is set large, so keep it short. Real quotes, word for word |
 | `personalEffects.intro` | First line of "Personal Effects" |
 | `personalEffects.currently[]` | "Currently" list. Numbered automatically from 1 |
 | `personalEffects.next[]`, `nextNote` | "Next on the list". Numbering continues after Currently; `nextNote` is the small line under it (optional) |
@@ -57,6 +58,7 @@ The build enforces the starred ones; the rest are on you.
 - Every section starts closed.
 - There is no Current Projects section (removed 2026-12-10, Sam's call): Work leads with The Extra Times (Founder, 2026–now), which replaced the Newspaper Department entry. Newspaper Department and The Performance Review are off the site; don't re-add them unless he asks. Old `#projects` links open Work.
 - The consulting entry (was "Provisions") reads "I work with founders + operators on their biggest revenue challenges." (Sam's wording 2026-12-14, replacing his 2026-11-06 line); settled.
+- Kind Words (2026-12-22, Sam asked for the provisions.work testimonials here): a third parcel between Work and Personal Effects, closed like the others. No headshots, logos, stars or carousel.
 - High-agency copy pass (2026-12-01, Sam approved): active first-person verbs, same facts. Keep that voice in new copy; never go back to "helped" or "worked on".
 - Personal Effects items are real, honest things Sam is doing. Don't pad the lists or invent items. Ask him.
 - Favicon is "SR" in Bungee, chalk on ink. Rejected: a newspaper glyph, a cream +, his portrait, Instrument Serif initials. In the holiday season (Dec 1 to Jan 6, Sam asked 2026-12-10) `middleware.js` serves a Christmas version at the same paths: the same SR in Bungee as red-and-white candy cane on deep green, with a Santa hat on the S like the neon sign (`favicon-holiday.ico`, `favicon-holiday-32.png`, `favicon-holiday-192.png`, `apple-touch-icon-holiday.png`; the 32px and .ico use wider stripes so they read small). Bump the `?v=` on the icon links if you change them.
@@ -83,7 +85,7 @@ Layout, CSS and JS live in `index.html`. Everything between `<!-- build:NAME -->
 - Christmas radio: a small red tabletop radio fixed to the bottom-right corner (holiday only; shown at 72% size on phones so it doesn't cover the parcels; dial glows and the needle swings while it plays) that plays the den TV from anywhere on the page, with an arrow that scrolls to the TV. It appears after the lights plug in and hides while the TV itself is on screen. The TV script exposes `window.denTV` and fires a `tv:state` event the pill listens to.
 - The den sits close under the contact links so the TV's top edge peeks in near the fold on desktop.
 - Phone first. Check 390px wide before shipping a layout change.
-- Section ids are deep-link targets: `#work`, `#personal-effects` (old `#arsenal` links are rewritten to `#personal-effects`, old `#projects` links to `#work`).
+- Section ids are deep-link targets: `#work`, `#kind-words`, `#personal-effects` (old `#arsenal` links are rewritten to `#personal-effects`, old `#projects` links to `#work`).
 
 ## Other files
 

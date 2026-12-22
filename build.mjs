@@ -57,6 +57,8 @@ if (c.featureImage) {
   else if (!existsSync(join(root, f.src.replace(/^\//, '')))) problems.push(`featureImage.src: ${f.src} not found in the repo`);
 }
 lint(c.education, 'education');
+if (!c.kindWords?.length) problems.push('kindWords: needs at least one quote (the section is always on the page)');
+(c.kindWords || []).forEach((q, i) => { for (const k of ['quote', 'name', 'role']) lint(q[k], `kindWords[${i}].${k}`); });
 const pe = c.personalEffects || {};
 lint(pe.intro, 'personalEffects.intro');
 (pe.currently || []).forEach((t, i) => lint(t, `personalEffects.currently[${i}]`));
@@ -119,6 +121,17 @@ const regions = {
       return out.join('\n');
     });
     return `<div class="roles">\n${rows.join('\n')}\n${pad(14)}</div>\n${pad(14)}<p class="edu"><strong>Education</strong> &nbsp;${esc(c.education)}</p>`;
+  },
+
+  // The first quote is set large; the rest follow at reading size
+  'kind-words': () => {
+    const rows = c.kindWords.map((q) => [
+      `${pad(16)}<figure class="kind">`,
+      `${pad(18)}<blockquote>“${esc(q.quote)}”</blockquote>`,
+      `${pad(18)}<figcaption><strong>${esc(q.name)}</strong><span>${esc(q.role)}</span></figcaption>`,
+      `${pad(16)}</figure>`,
+    ].join('\n'));
+    return `<div class="kinds">\n${rows.join('\n')}\n${pad(14)}</div>`;
   },
 
   'personal-effects': () => {
@@ -185,6 +198,7 @@ const md = [];
 md.push(`# ${plain(c.meta.title)}`, '', `> ${plain(c.bio)}`, '');
 md.push('## Work', ...c.work.map((w) => `- ${w.company}, ${w.title} (${w.years}): ${w.description}${w.link ? ` [${w.link.label}](${w.link.url})` : ''}`), '');
 md.push('## Education', `- ${c.education}`, '');
+md.push('## Kind words', ...c.kindWords.map((q) => `- "${q.quote}" ${q.name}, ${q.role}`), '');
 md.push('## Personal effects', '');
 if (pe.currently?.length) md.push('Currently:', ...pe.currently.map((t) => `- ${t}`), '');
 if (pe.next?.length) md.push('Next on the list:', ...pe.next.map((t) => `- ${t}`), '');
