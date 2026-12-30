@@ -540,7 +540,7 @@ const printer = {
 /* ---------- Personal Effects: the to-do list, and who runs it ---------- */
 const INK = '#1d2a27', LCD = '#a3b8a4', MID = '#6f8a7c';
 const list = {
-  id:'newton', ar:1.603, tall:2, layout:a => a < 1.15 ? { wide:.68, y:.085 } : { wide:.52, y:.115 }, bg:'signal', bands:['disk','paper','tab','toner'], tail:[.24,-.24,.55], from:[.75,-.75], cur:'hand',
+  id:'newton', ar:1.603, tall:2, layout:a => a < 1.15 ? { wide:.68, y:.085 } : a < 1.42 ? { wide:.52, y:.115 } : { wide:.5, y:.15 }, bg:'signal', bands:['disk','paper','tab','toner'], tail:[.24,-.24,.55], from:[.75,-.75], cur:'hand',
   setup(st, m) {
     const names = (st.box.dataset.list || 'Dad,Garage,Patio').split(',');
     const W = 320, H = 490, g = m.g = st.screen(m, W, H, [[.206,.1245],[.795,.0705],[.7435,.679],[.1285,.7095]], 'lcd-tall');
@@ -563,9 +563,9 @@ const list = {
 
 /* ---------- Start ---------- */
 const heroBox = $('.hero-art-box'), hero = new Stage(heroBox, [{ ...ibm, still:$('.hero-art') }]); $('.hero-art').classList.remove('hero-art');
-const open = [hero, ...[['.show-printer', printer], ['.show-list', list], ['.show-mac', letter]].map(([q, m]) => new Stage($(q), [{ ...m, still:$('img', $(q)) }]))];
+const open = [hero, ...[['.show-printer', printer], ['.show-list', list], ['.show-mac', letter], ['.show-tabs', window.Lab.tabs]].map(([q, m]) => new Stage($(q), [{ ...m, still:$('img', $(q)) }]))];
 stages.letter = open[3];
-const tapped = st => e => { if (!e.target.closest('.motion')) st.m.tap ? (st.started && st.m.tap()) : st.replay(); };
+const tapped = st => e => { if (!e.target.closest('.motion')) st.m.tap ? (st.started && st.m.tap(e)) : st.replay(); };
 open.forEach(st => st.box.addEventListener('click', tapped(st)));
 const jobs = { 'the-extra-times':paper, advisory:advice, switchyards:labels, 'street-fc':tv, 'guild-education':caps, 'the-walt-disney-company':camera, 'lokal-travel':world };
 /* the newspaper handles its own presses and drags */

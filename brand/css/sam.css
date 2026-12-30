@@ -84,16 +84,19 @@
 .said button:focus-visible{outline:3px solid var(--cl-toner);outline-offset:-3px}
 html:not(.js) .said button{display:none}
 
-/* Personal Effects */
+/* Open Tabs: the Newton's list and the Osborne's links, side by side */
 .effects{padding-block:clamp(48px,7vw,104px);display:grid;gap:clamp(28px,3vw,44px)}
 .show-list{background:var(--cl-signal)}
-.effects .intro{font-size:clamp(1.125rem,1.6vw,1.5rem);margin-top:-.2em}
+.effects .intro{font-size:clamp(1.125rem,1.6vw,1.5rem);margin-top:-.4em}
+.show-tabs{cursor:pointer}
+.screen.tiny{border-radius:22px}
+.led{position:absolute;width:.8%;aspect-ratio:1;margin:-.4% 0 0 -.4%;border-radius:50%;background:#ff3a1c;box-shadow:0 0 6px 2px rgba(255,58,28,.8);opacity:0}
 .effects h3{margin-top:1.7em}
 .effects ol,.effects ul{list-style:none;margin:.35em 0 0;padding:0;font-size:clamp(1.125rem,1.6vw,1.5rem);line-height:1.36}
 .effects li{display:flex;gap:.7em}
 .effects li span{text-wrap:balance}
 .effects li + li{margin-top:.3em}
-.effects ul a{padding-block:.16em;text-underline-offset:.2em;text-decoration-thickness:1.5px}
+.effects ul a{background:linear-gradient(var(--cl-signal),var(--cl-signal)) 0 100%/calc(var(--p,0)*100%) 5px no-repeat;padding-block:.16em;text-underline-offset:.2em;text-decoration-thickness:1.5px}
 .effects li b{font-family:var(--cl-display);color:var(--cl-disk);letter-spacing:-.03em}
 .effects .note{margin-top:.6em}
 .pair{display:grid;column-gap:32px}
@@ -129,8 +132,8 @@ html:not(.js) .write{display:none}
   .jobs summary .plus{grid-column:5;grid-row:1}
   .jobs .inside{grid-template-columns:minmax(0,7fr) minmax(0,5fr);padding-left:0}
   .effects{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:4vw;align-items:start}
-  .effects>.h2{grid-column:1/-1}
-  .show-list{aspect-ratio:auto;height:100%;min-height:520px}
+  .effects>:is(.h2,.intro){grid-column:1/-1}
+  .desk .show{aspect-ratio:3/2;max-height:620px;width:100%}
   .pair{grid-template-columns:1fr 1fr}
 }
 @media (max-width:819px){
@@ -138,6 +141,7 @@ html:not(.js) .write{display:none}
   /* The projects sit right under the screen that acts them out */
   .jobs .inside:has([data-scene]) .show{aspect-ratio:5/4}
   .show-mac{aspect-ratio:3/2}
+  .show-tabs{aspect-ratio:5/4}
   .jobs .inside:has([data-scene]){gap:18px}
   .jobs .inside:has([data-scene]) .about{display:contents}
   .jobs .inside:has([data-scene]) .about>p:first-child{order:-1}

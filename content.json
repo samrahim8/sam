@@ -124,29 +124,35 @@
     "businessesAndProducts": [
       {
         "name": "Tru-Tone Christmas Lights",
-        "url": "https://tru-tone.com"
+        "url": "https://tru-tone.com",
+        "scene": "bulbs"
       },
       {
         "name": "Newspaper Club",
-        "url": "https://www.newspaperclub.com/"
+        "url": "https://www.newspaperclub.com/",
+        "scene": "press"
       },
       {
         "name": "Ugmonk Discbound Analog",
-        "url": "https://ugmonk.com/products/discbound-analog"
+        "url": "https://ugmonk.com/products/discbound-analog",
+        "scene": "cards"
       }
     ],
     "watching": [
       {
         "name": "Joshua Weissman",
-        "url": "https://www.youtube.com/@JoshuaWeissman"
+        "url": "https://www.youtube.com/@JoshuaWeissman",
+        "scene": "dough"
       },
       {
         "name": "Marcus Milione",
-        "url": "https://www.youtube.com/@marcusmilione1"
+        "url": "https://www.youtube.com/@marcusmilione1",
+        "scene": "runner"
       },
       {
         "name": "Orenmeetsworld",
-        "url": "https://www.youtube.com/@orenmeetsworld"
+        "url": "https://www.youtube.com/@orenmeetsworld",
+        "scene": "label"
       }
     ]
   },

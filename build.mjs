@@ -61,7 +61,7 @@ if (pe.device?.length !== 3 || pe.device.some((t) => typeof t !== 'string' || !t
 (pe.next || []).forEach((t, i) => lint(t, `personalEffects.next[${i}]`));
 if (pe.nextNote) lint(pe.nextNote, 'personalEffects.nextNote');
 for (const key of ['businessesAndProducts', 'watching']) {
-  (pe[key] || []).forEach((l, i) => { lint(l.name, `personalEffects.${key}[${i}].name`); lintUrl(l.url, `personalEffects.${key}[${i}].url`); });
+  (pe[key] || []).forEach((l, i) => { lint(l.name, `personalEffects.${key}[${i}].name`); if (l.scene && !['bulbs', 'press', 'cards', 'dough', 'runner', 'label'].includes(l.scene)) problems.push(`personalEffects.${key}[${i}].scene: must be bulbs, press, cards, dough, runner or label (drawn in brand/js/tabs.js), or left out`); lintUrl(l.url, `personalEffects.${key}[${i}].url`); });
 }
 if (!/^[^@\s]+@[^@\s]+\.[a-z]+$/i.test(c.contact?.email || '')) problems.push('contact.email: not an email address');
 lintUrl(c.contact?.linkedin, 'contact.linkedin');
@@ -137,12 +137,17 @@ const regions = {
   'personal-effects': () => {
     const cur = pe.currently || [], next = pe.next || [];
     const numbered = (heading, items, start, note) => items.length ? [`<h3>${heading}</h3>`, `<ol${start > 1 ? ` start="${start}"` : ''}>${items.map((t, i) => `<li><b aria-hidden="true">${start + i}</b><span>${inline(t)}</span></li>`).join('')}</ol>`, ...(note ? [`<p class="note">${inline(note)}</p>`] : [])] : [];
-    const links = (heading, items) => items?.length ? `<div><h3>${heading}</h3><ul>${items.map((l) => `<li><a href="${esc(l.url)}"${ext(l.url)}>${esc(l.name)}</a></li>`).join('')}</ul></div>` : '';
+    // Each link is a tab on the Osborne's screen; `scene` picks what that tab acts out
+    const links = (heading, items) => items?.length ? `<div><h3>${heading}</h3><ul>${items.map((l) => `<li><a href="${esc(l.url)}" data-tab="${esc(l.scene || '')}"${ext(l.url)}>${esc(l.name)}</a></li>`).join('')}</ul></div>` : '';
     return [
-      `<div class="show show-list" data-list="${esc(pe.device.join(','))}"><img src="/brand/objects/newton.webp" width="1200" height="1924" loading="lazy" alt="An Apple Newton showing a to-do list that a waking baby keeps interrupting."></div>`,
-      `<div class="lists">`,
-      ...[`<p class="intro">${inline(pe.intro)}</p>`, ...numbered('Currently', cur, 1), ...numbered('Next on the list', next, cur.length + 1, pe.nextNote),
-        `<div class="pair">${links('Businesses &amp; Products', pe.businessesAndProducts)}${links('Watching', pe.watching)}</div>`].map((l) => pad(2) + l),
+      `<p class="intro">${inline(pe.intro)}</p>`,
+      `<div class="desk">`,
+      `  <div class="show show-list" data-list="${esc(pe.device.join(','))}"><img src="/brand/objects/newton.webp" width="1200" height="1924" loading="lazy" alt="An Apple Newton showing a to-do list that a waking baby keeps interrupting."></div>`,
+      ...[...numbered('Currently', cur, 1), ...numbered('Next on the list', next, cur.length + 1, pe.nextNote)].map((l) => pad(1) + l),
+      `</div>`,
+      `<div class="desk">`,
+      `  <div class="show show-tabs"><img src="/brand/objects/osborne.webp" width="2300" height="1702" loading="lazy" alt="An Osborne 1 portable computer with too many browser tabs open on its tiny screen."></div>`,
+      `  <div class="pair">${links('Businesses &amp; Products', pe.businessesAndProducts)}${links('Watching', pe.watching)}</div>`,
       `</div>`,
     ].join('\n' + pad(2));
   },

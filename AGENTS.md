@@ -30,7 +30,7 @@ All homepage copy lives in **`content.json`**. Edit that file, never the copy in
 | `personalEffects.currently[]` | "Currently" list. Numbered automatically from 1 |
 | `personalEffects.next[]`, `nextNote` | "Next on the list". Numbering continues after Currently; `nextNote` is the small line under it (optional) |
 | `personalEffects.device[]` | The to-do list on the Newton's screen: exactly 3 short words (9 letters or fewer) standing for the first Currently item and the first two Next items. Change it when those lists change |
-| `personalEffects.businessesAndProducts[]`, `watching[]` | Link lists: `name`, `url` |
+| `personalEffects.businessesAndProducts[]`, `watching[]` | Link lists: `name`, `url`, and an optional `scene` (`bulbs`, `press`, `cards`, `dough`, `runner`, `label`). Each link is a tab on the Osborne's screen and the scene is what that tab acts out (drawn in `brand/js/tabs.js`). With no scene, the tab types out the link's name |
 | `contact.email`, `contact.linkedin` | Under the message form: two matching text links (the email address, then "LinkedIn") |
 
 The "Updated December 1, 2026" line under the contact links is not in `content.json`. `node build.mjs` stamps the build date (Orlando time), so on Vercel it is the deploy date; `--check` ignores it.
@@ -56,6 +56,7 @@ The build enforces the starred ones; the rest are on you.
 ## Settled decisions (don't re-propose)
 
 - Section names (Sam, 2026-12-29): Work, Human Feedback (was Kind Words), Open Tabs (was Personal Effects). The links match the names (Sam, 2026-12-30): `#work`, `#human-feedback`, `#open-tabs`, `#contact`; `#arsenal` goes to the Arsenal block. Old `#kind-words`, `#personal-effects` and `#projects` links forward to the new ones (script at the bottom of `index.html`); keep that.
+- Open Tabs has two computers side by side (Sam, 2026-12-30): the Newton with the to-do list, and an Osborne 1 whose tiny screen has all six links open as tabs. Pointing at a link opens its tab; clicking a link always goes to the site. Left alone, tabs pile up until "Too many tabs", it crashes, and Reset starts it over. The runner on the Marcus Milione tab is a plain silhouette on purpose; don't draw real people.
 - There is no Current Projects section. Work leads with Advisory (was Consulting; Sam picked both the name and the order, 2026-12-29), then The Extra Times. The first job is open by default. Newspaper Department and The Performance Review are off the site; don't re-add them unless he asks.
 - The Advisory entry reads "I work with founders + operators on their biggest revenue opportunities." Settled.
 - High-agency copy (2026-12-01): active first-person verbs, same facts. Never go back to "helped" or "worked on".
@@ -71,7 +72,7 @@ Everything between `<!-- build:NAME -->` and `<!-- /build:NAME -->` in `index.ht
 - Design "Machines" (2026-12-29; replaced Santa's workshop, archived at `archive/santas-workshop.html`). Each job is an old machine that acts out what the job was. Shares its look with Computer Lab.
 - Colors: paper `#FCF3DF`, toner `#11110F`, signal `#FF480C`, disk `#123BC6`, tab `#FFBC13`. Fonts: Inter 700 for headings and labels, DM Sans for text, Jersey 10 only on machine screens. All self-hosted.
 - `brand/css/`: `identity.css` (colors, fonts, buttons), `site.css` and `lab.css` (shared layout), `sam.css` (this page).
-- `brand/js/`: `stage.js` (the engine: stage, striped ribbon, pixel hand, screens), `book.js` (the page flip, WebGL), `sam.js` (what each machine does), `arsenal.js` (song, fixtures, table).
+- `brand/js/`: `stage.js` (the engine: stage, striped ribbon, pixel hand, screens), `book.js` (the page flip, WebGL), `tabs.js` (the Osborne and its six tabs), `sam.js` (what each machine does), `arsenal.js` (song, fixtures, table).
 - Machines are matched to jobs by company name: photo, size, color and alt text in `MACHINES` in `build.mjs`, motion in `jobs` at the end of `sam.js`. A new company with no machine still gets a plain row. If you rename a company, update both. The Switchyards labels say eight clubs, matching its description.
 - The hero is done; Sam loves it. Don't change it without being asked.
 - The Extra Times pages are Sam's real Issue 02 mockups, "Full Time: 2026" (`brand/objects/extra-times-02-*.webp`), with the page 7 answers blurred. Never publish that page unblurred. For a new issue: same five files (cover, three spreads, back) under a new number, then change the prefix in `sam.js` and the alt text in `build.mjs`.

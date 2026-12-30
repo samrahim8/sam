@@ -209,7 +209,7 @@ class Stage {
   screen(m, w, h, quad, cls = '') {
     const cv = make('canvas', 'screen ' + cls, m.front, { width:w, height:h }), prev = m.fit;
     if (strips) {
-      const flat = make('canvas', '', null, { width:w, height:h }); let W, H; m.lay = () => W && lay(cv, flat, quad, W, H, { mono:12, crt:34, tube:34 }[cls]); cv.style.borderRadius = 0;
+      const flat = make('canvas', '', null, { width:w, height:h }); let W, H; m.lay = () => W && lay(cv, flat, quad, W, H, { mono:12, crt:34, tube:34, tiny:22 }[cls]); cv.style.borderRadius = 0;
       m.fit = (a, b) => { prev?.(a, b); W = a; H = b; m.lay(); }; return flat.getContext('2d');
     }
     cv.style.width = w+'px'; cv.style.height = h+'px';
