@@ -542,7 +542,7 @@ const INK = '#1d2a27', LCD = '#a3b8a4', MID = '#6f8a7c';
 const list = {
   id:'newton', ar:1.603, tall:2, layout:a => a < 1.15 ? { wide:.68, y:.085 } : { wide:.52, y:.115 }, bg:'signal', bands:['disk','paper','tab','toner'], tail:[.24,-.24,.55], from:[.75,-.75], cur:'hand',
   setup(st, m) {
-    const names = (st.box.dataset.list || 'Dad,Patio,Tortillas').split(',');
+    const names = (st.box.dataset.list || 'Dad,Garage,Tortillas').split(',');
     const W = 320, H = 490, g = m.g = st.screen(m, W, H, [[.206,.1245],[.795,.0705],[.7435,.679],[.1285,.7095]], 'lcd-tall');
     m.t = 0; m.tick2 = [0,0,0]; m.alert = 0; m.at = 1;
     m.draw = () => {
