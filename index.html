@@ -40,7 +40,7 @@
   <header class="wrap">
     <a class="mark" href="#top" aria-label="Sam Rahim, top of the page"><img src="/brand/marks/logo-sam.svg" alt=""></a>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
-    <nav id="menu" aria-label="Main"><div><a href="#work">Work</a><a href="#kind-words">Human Feedback</a><a href="#personal-effects">Open Tabs</a><a href="#contact">Contact</a></div></nav>
+    <nav id="menu" aria-label="Main"><div><a href="#work">Work</a><a href="#human-feedback">Human Feedback</a><a href="#open-tabs">Open Tabs</a><a href="#contact">Contact</a></div></nav>
   </header>
   <section class="hero">
     <div class="hero-copy wrap">
@@ -110,7 +110,7 @@
   <!-- /build:work -->
 </section>
 
-<section class="words wrap" id="kind-words">
+<section class="words wrap" id="human-feedback">
   <h2 class="h2">Human Feedback</h2>
   <!-- build:kind-words -->
   <div class="show show-printer"><img src="/brand/objects/imagewriter.webp" width="1604" height="1169" loading="lazy" alt="An Apple ImageWriter II printing what people have said about Sam."></div>
@@ -122,7 +122,7 @@
   <!-- /build:kind-words -->
 </section>
 
-<section class="effects wrap" id="personal-effects">
+<section class="effects wrap" id="open-tabs">
   <h2 class="h2">Open Tabs</h2>
   <!-- build:personal-effects -->
   <div class="show show-list" data-list="Dad,Patio,Tortillas"><img src="/brand/objects/newton.webp" width="1200" height="1924" loading="lazy" alt="An Apple Newton showing a to-do list that a waking baby keeps interrupting."></div>
@@ -191,10 +191,13 @@
 </footer>
 <dialog class="ars-video" id="ars-video" aria-label="Arsenal video"><video playsinline controls preload="none" data-src="/ArsenalVideo_SamRahim.mp4"></video><button class="cl-button" type="button">Close</button></dialog>
 <script>
-// Old #projects links land on Work. Links straight to a job, like #street-fc, open that row.
-if(location.hash==='#projects')history.replaceState(null,'','#work');
-function openRow(){var d=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+// Links to a section's old name land on its new one. Links straight to a job, like #street-fc, open that row.
+function renamed(){var to={'#projects':'work','#kind-words':'human-feedback','#personal-effects':'open-tabs'}[location.hash];if(to){history.replaceState(null,'','#'+to);document.getElementById(to).scrollIntoView({behavior:'instant'})}}
+renamed();addEventListener('hashchange',renamed);
+function openRow(){var d=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView({behavior:'instant'})}}
 addEventListener('hashchange',openRow);openRow();
+// Safari can drop that first jump while the page is still loading, so go again if it is still at the top
+addEventListener('load',function(){var d=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(d&&!scrollY)d.scrollIntoView({behavior:'instant'})});
 </script>
 <script>
 // Phone menu

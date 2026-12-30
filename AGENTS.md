@@ -55,7 +55,7 @@ The build enforces the starred ones; the rest are on you.
 
 ## Settled decisions (don't re-propose)
 
-- Section names (Sam, 2026-12-29): Work, Human Feedback (was Kind Words), Open Tabs (was Personal Effects). The ids stay `#work`, `#kind-words`, `#personal-effects`; `#arsenal` goes to the Arsenal block and old `#projects` links go to Work.
+- Section names (Sam, 2026-12-29): Work, Human Feedback (was Kind Words), Open Tabs (was Personal Effects). The links match the names (Sam, 2026-12-30): `#work`, `#human-feedback`, `#open-tabs`, `#contact`; `#arsenal` goes to the Arsenal block. Old `#kind-words`, `#personal-effects` and `#projects` links forward to the new ones (script at the bottom of `index.html`); keep that.
 - There is no Current Projects section. Work leads with Advisory (was Consulting; Sam picked both the name and the order, 2026-12-29), then The Extra Times. The first job is open by default. Newspaper Department and The Performance Review are off the site; don't re-add them unless he asks.
 - The Advisory entry reads "I work with founders + operators on their biggest revenue opportunities." Settled.
 - High-agency copy (2026-12-01): active first-person verbs, same facts. Never go back to "helped" or "worked on".
