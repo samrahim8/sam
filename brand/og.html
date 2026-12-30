@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- Link preview card. Open at 1200x630 and screenshot it to make og-image.jpg (steps in AGENTS.md). Not deployed. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Link preview</title>
+<link rel="stylesheet" href="/brand/css/identity.css"><link rel="stylesheet" href="/brand/css/site.css"><link rel="stylesheet" href="/brand/css/lab.css"><link rel="stylesheet" href="/brand/css/sam.css">
+<style>html,body{height:630px;overflow:hidden}.og{display:grid;grid-template-columns:560px 640px;height:612px}.og h1{align-self:center;margin:0 0 0 48px!important;font-size:168px!important;line-height:.84!important}.og h1 span{display:block!important}.og .hero-art-box{min-height:0;padding:0}.motion,.cur,.ring{display:none!important}</style></head>
+<body class="cl-surface sam"><div class="stripes"></div><div class="og"><h1>Sam <span>Rahim</span></h1><div class="hero-art-box"><img class="hero-art" src="/brand/objects/ibm-pc.webp" width="2000" height="1324" alt=""></div></div>
+<script src="/brand/js/stage.js"></script><script src="/brand/js/book.js"></script>
+<script>
+const {Stage,machines,$}=window.Lab;
+new Stage($('.hero-art-box'),[{...machines.ibm,bg:'disk',bands:['signal','paper','tab','toner'],still:$('.hero-art'),done(st,m){m.p=1;m.text='I build things\nyou can\nhold.';m.draw()}}]);
+</script></body></html>

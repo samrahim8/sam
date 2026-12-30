@@ -1,0 +1,26 @@
+{
+ "name": "Sam Rahim",
+ "short_name": "Sam Rahim",
+ "display": "browser",
+ "start_url": "/",
+ "background_color": "#FCF3DF",
+ "theme_color": "#FCF3DF",
+ "icons": [
+  {
+   "src": "/brand/marks/home-sam-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/brand/marks/home-sam-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/brand/marks/home-sam-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

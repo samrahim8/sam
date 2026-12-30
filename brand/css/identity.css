@@ -1,0 +1,16 @@
+/* Computer Lab. Preserve the relative paths when deploying this folder. */
+@font-face{font-family:"Inter";src:url("../fonts/inter.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("../fonts/dm-sans.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+:root{
+  --cl-paper:#FCF3DF; --cl-toner:#11110F; --cl-signal:#FF480C;
+  --cl-disk:#123BC6; --cl-tab:#FFBC13;
+  --cl-display:"Inter",Arial,sans-serif;
+  --cl-body:"DM Sans",Arial,sans-serif;
+  --cl-rule:1.5px solid var(--cl-toner);
+  --cl-gutter:clamp(16px,3.5vw,56px);
+}
+.cl-surface{background:var(--cl-paper);color:var(--cl-toner);font:400 1.125rem/1.38 var(--cl-body);letter-spacing:-.018em}
+.cl-display{font:700 clamp(48px,7vw,108px)/.98 var(--cl-display);letter-spacing:-.061em;text-wrap:balance}
+.cl-button{display:inline-flex;align-items:center;justify-content:space-between;gap:2em;min-height:48px;box-sizing:border-box;padding:.7em 1em;background:var(--cl-signal);color:var(--cl-toner);font:700 1.125rem/1.1 var(--cl-display);letter-spacing:-.035em;border:0;border-radius:0;text-decoration:none;cursor:pointer}
+.cl-button:hover{background:var(--cl-disk);color:var(--cl-paper)}
+.cl-button:focus-visible{outline:3px solid var(--cl-toner);outline-offset:4px;box-shadow:0 0 0 4px var(--cl-paper)}

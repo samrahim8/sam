@@ -45,22 +45,18 @@ lint(c.bio, 'bio'); lintLinksIn(c.bio, 'bio');
 let galleries = 0;
 (c.work || []).forEach((w, i) => {
   for (const k of ['company', 'years', 'title', 'description']) lint(w[k], `work[${i}].${k}`);
+  (w.now || []).forEach((t, j) => lint(t, `work[${i}].now[${j}]`));
   if (w.link) { lint(w.link.label, `work[${i}].link.label`); lintUrl(w.link.url, `work[${i}].link.url`); }
   if (w.gallery) { galleries++; w.gallery.forEach((g, j) => { lint(g.src, `work[${i}].gallery[${j}].src`); lint(g.alt, `work[${i}].gallery[${j}].alt`); }); }
 });
 (c.work || []).forEach((w, i) => (w.gallery || []).forEach((g, j) => { if (!/^video\/[\w-]+\.mp4$/.test(g.src)) problems.push(`work[${i}].gallery[${j}].src: must be an .mp4 in video/ with a matching .webp poster`); }));
 if (galleries > 1) problems.push('work: only one entry can have a gallery (the page has one montage slot).');
-if (c.featureImage) {
-  const f = c.featureImage;
-  lint(f.src, 'featureImage.src'); lint(f.alt, 'featureImage.alt');
-  if (!(f.width > 0 && f.height > 0)) problems.push('featureImage: needs width and height in pixels');
-  else if (!existsSync(join(root, f.src.replace(/^\//, '')))) problems.push(`featureImage.src: ${f.src} not found in the repo`);
-}
 lint(c.education, 'education');
 if (!c.kindWords?.length) problems.push('kindWords: needs at least one quote (the section is always on the page)');
 (c.kindWords || []).forEach((q, i) => { for (const k of ['quote', 'name', 'role']) lint(q[k], `kindWords[${i}].${k}`); });
 const pe = c.personalEffects || {};
 lint(pe.intro, 'personalEffects.intro');
+if (pe.device?.length !== 3 || pe.device.some((t) => typeof t !== 'string' || !t || t.length > 9 || t.includes(','))) problems.push('personalEffects.device: needs exactly 3 short words (9 letters or fewer), the to-do list on the Newton screen');
 (pe.currently || []).forEach((t, i) => lint(t, `personalEffects.currently[${i}]`));
 (pe.next || []).forEach((t, i) => lint(t, `personalEffects.next[${i}]`));
 if (pe.nextNote) lint(pe.nextNote, 'personalEffects.nextNote');
@@ -83,8 +79,23 @@ const inline = (s) => esc(s)
   .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${u}"${ext(u)}>${t}</a>`)
   .replace(/ \+ /g, '&nbsp;+&nbsp;');
 const plain = (s) => String(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '$1');
-const ARROW = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const pad = (n) => ' '.repeat(n);
+const plus = '<span aria-hidden="true">+</span>';
+
+// Each job's machine: photo in brand/objects/, its size, the colour behind it, alt text and any
+// extra control under the description. The motion for each one is in brand/js/sam.js, matched by
+// the row's id (the company name in lower case with hyphens). A company that isn't listed here
+// still gets a row, without a machine.
+const MACHINES = {
+  'The Extra Times': { id: 'selectric', w: 1500, h: 1176, bg: 'disk', alt: 'A green IBM Selectric typewriter printing Issue 02 of The Extra Times, which then opens page by page.', extra: () => '<p class="hint">Drag a page to turn it.</p>' },
+  'Advisory': { id: 'apple-iic', w: 1500, h: 1547, bg: 'tab', alt: 'An Apple IIc with a revenue chart on its screen.', extra: () => `<div class="try"><label><span>Type yours</span><input type="text" enterkeyhint="send" maxlength="80" autocomplete="off" spellcheck="false"></label><a class="cl-button" href="mailto:${esc(c.contact.email)}?subject=${encodeURIComponent('My biggest revenue opportunity')}">Email it to Sam ${plus}</a></div>` },
+  'Switchyards': { id: 'dymo', w: 1300, h: 1189, bg: 'disk', alt: 'A label maker printing eight labels, one for each club, that say sold out.' },
+  'Street FC': { id: 'vt100', w: 1700, h: 1426, bg: 'signal', alt: 'A VT100 terminal playing Street FC clips.' },
+  'Guild Education': { id: 'mac-portable', w: 1600, h: 1005, bg: 'tab', alt: 'A Macintosh Portable showing graduates throwing their caps.', extra: () => '<p class="hint">Press the screen to throw the caps again.</p>' },
+  'The Walt Disney Company': { id: 'sx70', w: 886, h: 857, bg: 'tab', alt: 'A Polaroid SX-70 printing travel photos.', extra: () => '<p class="hint">Press the camera for another photo.</p>' },
+  'Lokal Travel': { id: 'trackman', w: 1500, h: 1283, bg: 'disk', alt: 'A trackball mouse whose ball is a spinning globe.', extra: () => '<p class="hint">Drag the globe to spin it.</p>' },
+};
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const regions = {
   meta: () => [
@@ -92,83 +103,54 @@ const regions = {
     `<meta name="description" content="${esc(c.meta.description)}">`,
     `<meta property="og:title" content="${esc(c.meta.title)}">`,
     `<meta property="og:description" content="${esc(c.meta.description)}">`,
-  ].join('\n' + pad(2)),
+  ].join('\n'),
 
-  bio: () => `<p class="bio">${inline(c.bio)}</p>`,
-
-  feature: () => {
-    const f = c.featureImage;
-    if (!f) return '';
-    return `<figure class="feature"><img src="${esc(f.src)}" alt="${esc(f.alt)}" width="${f.width}" height="${f.height}" decoding="async" fetchpriority="high"></figure>`;
-  },
+  bio: () => `<p>${inline(c.bio)}</p>`,
 
   work: () => {
-    const rows = c.work.map((w) => {
-      const out = [
-        `${pad(16)}<div class="role">`,
-        `${pad(18)}<div class="role-head"><span class="role-co">${esc(w.company)}</span><span class="role-years">${esc(w.years)}</span></div>`,
-        `${pad(18)}<p class="role-title">${inline(w.title)}</p>`,
-        `${pad(18)}<p class="role-desc">${inline(w.description)}</p>`,
-      ];
-      if (w.link) out.push(`${pad(18)}<a class="more" href="${esc(w.link.url)}"${ext(w.link.url)}>${esc(w.link.label)} ${ARROW}</a>`);
-      if (w.gallery) {
-        out.push(`${pad(18)}<div class="montage" id="montage">`);
-        // Short muted loops; src and poster load only when Work opens (see the montage script in index.html)
-        w.gallery.forEach((g, i) => out.push(`${pad(20)}<video data-src="${esc(g.src)}" data-poster="${esc(g.src.replace(/\.mp4$/, '.webp'))}" aria-label="${esc(g.alt)}" muted loop playsinline preload="none"${i === 0 ? ' class="active"' : ''}></video>`));
-        out.push(`${pad(18)}</div>`);
-      }
-      out.push(`${pad(16)}</div>`);
-      return out.join('\n');
+    const rows = c.work.map((w, i) => {
+      const m = MACHINES[w.company];
+      const about = [`<p>${inline(w.description).replace('locally-run', '<span class="nb">locally-run</span>')}</p>`];
+      if (w.now?.length) about.push(`<div class="now"><h4>Right now</h4><ul>${w.now.map((t) => `<li>${inline(t)}</li>`).join('')}</ul></div>`);
+      if (w.link) about.push(`<a class="cl-button" href="${esc(w.link.url)}"${ext(w.link.url)}>${esc(w.link.label)} ${plus}</a>`);
+      if (w.gallery) about.push(`<div class="try"><div class="apps">${w.gallery.map((g, j) => `<button type="button" data-clip="${esc(g.src.replace(/^video\/|\.mp4$/g, ''))}" aria-pressed="${!j}">${esc(g.alt)}</button>`).join('')}</div></div>`);
+      if (m?.extra) about.push(m.extra());
+      return [
+        `<details name="job" id="${slug(w.company)}"${i ? '' : ' open'}>`,
+        `${pad(4)}<summary><span class="years label">${esc(w.years)}</span><h3>${esc(w.company)}</h3>${m ? `<img class="thumb" src="/brand/objects/thumb-${m.id}.webp" height="240" alt="">` : ''}<span class="role label">${inline(w.title)}</span><span class="plus" aria-hidden="true"></span></summary>`,
+        `${pad(4)}<div class="inside${m ? '' : ' plain'}">`,
+        ...(m ? [`${pad(6)}<div class="show" style="background:var(--cl-${m.bg})"><img src="/brand/objects/${m.id}.webp" width="${m.w}" height="${m.h}" loading="lazy" alt="${esc(m.alt)}"></div>`] : []),
+        `${pad(6)}<div class="about">${about.join('')}</div>`,
+        `${pad(4)}</div>`,
+        `${pad(2)}</details>`,
+      ].join('\n');
     });
-    return `<div class="roles">\n${rows.join('\n')}\n${pad(14)}</div>\n${pad(14)}<p class="edu"><strong>Education</strong> &nbsp;${esc(c.education)}</p>`;
+    return `${rows.join('\n' + pad(2))}\n${pad(2)}<p class="school"><b>Education</b> ${esc(c.education)}</p>`;
   },
 
-  // The first quote is set large; the rest follow at reading size
+  // The first quote is set large beside the phone; the rest follow at reading size
   'kind-words': () => {
-    const rows = c.kindWords.map((q) => [
-      `${pad(16)}<figure class="kind">`,
-      `${pad(18)}<blockquote>“${esc(q.quote)}”</blockquote>`,
-      `${pad(18)}<figcaption><strong>${esc(q.name)}</strong><span>${esc(q.role)}</span></figcaption>`,
-      `${pad(16)}</figure>`,
-    ].join('\n'));
-    return `<div class="kinds">\n${rows.join('\n')}\n${pad(14)}</div>`;
+    const [lead, ...rest] = c.kindWords.map((q, i) => `<figure${i ? '' : ' class="lead"'}><blockquote>“${esc(q.quote)}”</blockquote><figcaption><b>${esc(q.name)}</b>${esc(q.role)}</figcaption></figure>`);
+    return [`<div class="call">${lead}<div class="show show-phone"><img src="/brand/objects/phone.webp" width="1700" height="1481" loading="lazy" alt="A black rotary phone. Its dial turns when you press a number."></div></div>`, ...rest].join('\n' + pad(2));
   },
 
   'personal-effects': () => {
-    const out = [`<p class="collection-intro">${inline(pe.intro)}</p>`];
-    const numbered = (id, heading, items, start, note) => {
-      if (!items || !items.length) return;
-      out.push(`<section class="collection-row" aria-labelledby="${id}">`);
-      out.push(`${pad(2)}<h3 id="${id}">${heading}</h3>`);
-      out.push(`${pad(2)}<ol class="current-list numbered"${start > 1 ? ` start="${start}"` : ''}>`);
-      items.forEach((t, i) => out.push(`${pad(4)}<li><span class="n" aria-hidden="true">${start + i}</span>${inline(t)}</li>`));
-      out.push(`${pad(2)}</ol>`);
-      if (note) out.push(`${pad(2)}<p class="list-note">${inline(note)}</p>`);
-      out.push(`</section>`);
-    };
-    const links = (id, heading, items) => {
-      if (!items || !items.length) return;
-      out.push(`<section class="collection-row" aria-labelledby="${id}">`);
-      out.push(`${pad(2)}<h3 id="${id}">${heading}</h3>`);
-      out.push(`${pad(2)}<ul class="creator-list">`);
-      items.forEach((l) => out.push(`${pad(4)}<li><a href="${esc(l.url)}"${ext(l.url)}>${esc(l.name)}</a></li>`));
-      out.push(`${pad(2)}</ul>`);
-      out.push(`</section>`);
-    };
-    const cur = pe.currently || [];
-    numbered('currently-heading', 'Currently', cur, 1);
-    numbered('next-heading', 'Next on the list', pe.next, cur.length + 1, pe.nextNote);
-    links('businesses-heading', 'Businesses &amp; Products', pe.businessesAndProducts);
-    links('reading-heading', 'Watching', pe.watching);
-    return out.join('\n' + pad(14));
+    const cur = pe.currently || [], next = pe.next || [];
+    const numbered = (heading, items, start, note) => items.length ? [`<h3>${heading}</h3>`, `<ol${start > 1 ? ` start="${start}"` : ''}>${items.map((t, i) => `<li><b aria-hidden="true">${start + i}</b><span>${inline(t)}</span></li>`).join('')}</ol>`, ...(note ? [`<p class="note">${inline(note)}</p>`] : [])] : [];
+    const links = (heading, items) => items?.length ? `<div><h3>${heading}</h3><ul>${items.map((l) => `<li><a href="${esc(l.url)}"${ext(l.url)}>${esc(l.name)}</a></li>`).join('')}</ul></div>` : '';
+    return [
+      `<div class="show show-list" data-list="${esc(pe.device.join(','))}"><img src="/brand/objects/newton.webp" width="1200" height="1924" loading="lazy" alt="An Apple Newton showing a to-do list that a waking baby keeps interrupting."></div>`,
+      `<div class="lists">`,
+      ...[`<p class="intro">${inline(pe.intro)}</p>`, ...numbered('Currently', cur, 1), ...numbered('Next on the list', next, cur.length + 1, pe.nextNote),
+        `<div class="pair">${links('Businesses &amp; Products', pe.businessesAndProducts)}${links('Watching', pe.watching)}</div>`].map((l) => pad(2) + l),
+      `</div>`,
+    ].join('\n' + pad(2));
   },
 
   contact: () => [
-    `<nav class="links" aria-label="Contact">`,
-    `  <a href="mailto:${esc(c.contact.email)}">${esc(c.contact.email)}</a>`,
-    `  <a href="${esc(c.contact.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`,
-    `</nav>`,
-  ].join('\n' + pad(4)),
+    `<a href="mailto:${esc(c.contact.email)}">${esc(c.contact.email)}</a>`,
+    `<a href="${esc(c.contact.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`,
+  ].join('\n' + pad(2)),
 };
 
 const htmlPath = join(root, 'index.html');
@@ -196,7 +178,7 @@ for (const [name, render] of Object.entries(regions)) {
 // ── llms.txt: the same content as plain markdown for AI tools reading the site ──
 const md = [];
 md.push(`# ${plain(c.meta.title)}`, '', `> ${plain(c.bio)}`, '');
-md.push('## Work', ...c.work.map((w) => `- ${w.company}, ${w.title} (${w.years}): ${w.description}${w.link ? ` [${w.link.label}](${w.link.url})` : ''}`), '');
+md.push('## Work', ...c.work.map((w) => `- ${w.company}, ${w.title} (${w.years}): ${w.description}${w.now?.length ? ` Right now: ${w.now.join(' ')}` : ''}${w.link ? ` [${w.link.label}](${w.link.url})` : ''}`), '');
 md.push('## Education', `- ${c.education}`, '');
 md.push('## Kind words', ...c.kindWords.map((q) => `- "${q.quote}" ${q.name}, ${q.role}`), '');
 md.push('## Personal effects', '');

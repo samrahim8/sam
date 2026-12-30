@@ -6,6 +6,17 @@
   "bio": "I grow businesses and build things you can hold, visit, or experience. For the last decade, I ran operations and growth at startups like [Street FC](https://instagram.com/streetfc) + [Switchyards](https://instagram.com/switchyards).",
   "work": [
     {
+      "company": "Advisory",
+      "years": "2026–now",
+      "title": "Independent Advisor",
+      "description": "I work with founders + operators on their biggest revenue opportunities.",
+      "now": [
+        "Bringing a professional sports team to market.",
+        "Taking a major marketing agency’s newsletter and turning it into a newspaper.",
+        "Customer acquisition + GTM for membership businesses."
+      ]
+    },
+    {
       "company": "The Extra Times",
       "years": "2026–now",
       "title": "Founder",
@@ -14,12 +25,6 @@
         "label": "See the paper",
         "url": "https://playextratimes.com"
       }
-    },
-    {
-      "company": "Consulting",
-      "years": "2026–now",
-      "title": "Independent Consultant",
-      "description": "I work with founders + operators on their biggest revenue challenges."
     },
     {
       "company": "Switchyards",
@@ -107,6 +112,11 @@
       "Perfecting a thin, chewy homemade tortilla for breakfast burritos."
     ],
     "nextNote": "#1 decides if I get to either.",
+    "device": [
+      "Dad",
+      "Patio",
+      "Tortillas"
+    ],
     "businessesAndProducts": [
       {
         "name": "Tru-Tone Christmas Lights",
