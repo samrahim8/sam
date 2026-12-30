@@ -420,31 +420,121 @@ const world = {
   async act(st, m) { if (st.user) return m.look(.8); await st.point(.2, .45, .8); await st.click(); st.tw(.45, t => { st.c.u = .2 + t*.1; m.v = 7*t; }, E.out); await st.wait(.4); st.leave(); await m.look(1.2); m.go = true; await st.wait(2); },
 };
 
-/* ---------- Kind Words: a rotary phone that dials S A M ---------- */
-const REST = [-51.6,-81.3,-111.3,-140.5,-170.7,-201.2,-231.6,-259.9,-287.9,-321.4].map(a => a*Math.PI/180);
-const phone = {
-  id:'phone', ar:.8711, wide:.84, tall:.84, big:1.5, bg:'tab', bands:['disk','paper','signal','toner'], y:.03, tail:[-.24,-.26,.5], from:[-.75,-.7], cur:'hand',
+/* ---------- Human Feedback: a dot-matrix printer prints what people said. Tap a name to print theirs, tap or pull the paper to tear it off ---------- */
+/* The printer's voice, made from filtered noise. Off until someone turns it on. */
+const noise = (() => {
+  let ac, bus, hiss; const n = { on:false };
+  const boot = () => { ac = new (window.AudioContext || window.webkitAudioContext)(); bus = ac.createDynamicsCompressor(); const v = ac.createGain(); v.gain.value = .5; bus.connect(v); v.connect(ac.destination); hiss = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = hiss.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random()*2 - 1; };
+  const burst = (at, len, hz, q, vol, end = hz) => { const s = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = hiss; s.loop = true; b.type = 'bandpass'; b.Q.value = q; b.frequency.setValueAtTime(hz, at); b.frequency.linearRampToValueAtTime(end, at+len); g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(vol, at+.006); g.gain.setValueAtTime(vol, at + Math.max(.007, len-.015)); g.gain.linearRampToValueAtTime(0, at+len); s.connect(b); b.connect(g); s.start(at, Math.random()*.5); s.stop(at+len+.02); return g; };
+  const ok = () => n.on && ac?.state === 'running';
+  n.toggle = () => { n.on = !n.on; if (!ac) boot(); n.on ? ac.resume() : ac.suspend(); };
+  /* pins hammering: a buzz whose pitch depends on which way the head is going */
+  n.pass = (len, dir) => { if (!ok()) return; const t = ac.currentTime, chop = ac.createGain(), o = ac.createOscillator(), depth = ac.createGain(); chop.gain.value = .5; o.type = 'square'; o.frequency.value = dir > 0 ? 208 : 184; depth.gain.value = .5; o.connect(depth); depth.connect(chop.gain); burst(t, len, 2500, 1.1, .75).connect(chop); burst(t, len, 5200, 2, .3).connect(chop); chop.connect(bus); o.start(t); o.stop(t+len+.03);
+    const w = ac.createOscillator(), wg = ac.createGain(); w.type = 'triangle'; w.frequency.value = dir > 0 ? 415 : 368; wg.gain.setValueAtTime(.09, t); wg.gain.linearRampToValueAtTime(0, t+len); w.connect(wg); wg.connect(bus); w.start(t); w.stop(t+len+.02); burst(t+len, .022, 320, 1, .8).connect(bus); };
+  n.feed = len => { if (!ok()) return; const t = ac.currentTime; for (let i = 0; i < 14; i++) burst(t + i*len/14, .014, 900, 3, .55).connect(bus); };
+  n.tick = () => { if (ok()) burst(ac.currentTime, .02, 3400, 2, .6).connect(bus); };
+  n.rip = len => { if (ok()) burst(ac.currentTime, len, 1500, .6, .8, 5200).connect(bus); };
+  document.addEventListener('visibilitychange', () => { if (ac && n.on) document.hidden ? ac.suspend() : ac.resume(); });
+  return n;
+})();
+const PW = 640, UP = 980, PH = 576, SLOT = 85, BAND = 24, INKED = 1.5;
+const printer = {
+  id:'imagewriter', ar:.7288, wide:.84, tall:.6, big:2.2, bg:'tab', bands:['disk','paper','signal','toner'], y:.16, r:.05, tail:[-.24,-.3,.5], from:[-.75,-.7], cur:'hand',
   setup(st, m) {
-    m.turn = 0; m.said = ''; const w = .0647;
-    m.holes = REST.map((_, i) => { const e = make('i', 'hole', m.front); e.style.cssText = `width:${w*100}%;height:${w/.8711*100}%;background-position:${i/9*100}% 0`; return e; });
-    const stop = make('img', 'stop', m.front, { src:'/brand/objects/phone-stop.webp', alt:'' }); stop.style.cssText = 'left:76.99%;top:63.45%;width:10.97%;height:6.51%';
-    m.card = make('b', 'card', m.front);
-    m.draw = () => { m.holes.forEach((e, i) => { const a = REST[i] + m.turn; e.style.left = (.6919 + .1201*Math.cos(a) - w/2)*100 + '%'; e.style.top = (.6235 + .12164*Math.sin(a) - w/.8711/2)*100 + '%'; }); m.card.textContent = m.said || 'Sam'; };
-    m.dial = async n => { const i = n ? n-1 : 9, max = .06 - REST[i]; await st.tw(.2 + max*.09, t => { m.turn = max*t; m.draw(); if (st.c.o) { const a = REST[i] + m.turn; st.c.u = .6919 + .1201*Math.cos(a); st.c.v = .6235 + .12164*Math.sin(a); } }, E.io); m.said = m.said.length > 2 || m.said === '' ? String(n) : m.said + n; st.live = st.c.o ? 1 : 0; await st.tw(.15 + max*.11, t => { m.turn = max*(1-t); m.draw(); }, E.lin); };
-    m.ring = async () => { for (let k = 0; k < 2; k++) { await st.tw(.75, t => { st.s.r = t < 1 ? Math.sin(t*95)*.022 : 0; }, E.lin); await st.wait(.4); } };
-    st.box.addEventListener('pointerdown', e => {
-      if (calm || e.button || (st.user && st.q.length)) return; const b = m.el.getBoundingClientRect(), x = ((e.clientX-b.left)/b.width - .6919)/.1201, y = ((e.clientY-b.top)/b.height - .6235)/.12164; if (st.s.k > .9 === false) return;
-      let best = 1, d = 9; REST.forEach((a, i) => { const q = Math.hypot(x-Math.cos(a), y-Math.sin(a)); if (q < d) { d = q; best = (i+1) % 10; } });
-      if (!st.user) { st.user = true; m.said = ''; } st.c.o = 0; st.s.r = 0;
-      st.run(async () => { m.turn = 0; const r = st.rest(m); Object.assign(st.s, { x:r.x, y:r.y, k:1, tx:r.tx, ty:r.ty, tk:r.tk, sway:1 }); if (d < 1) await m.dial(best); if (d >= 1 || m.said.length === 3) await m.ring(); });
+    const figs = [...$('.said').querySelectorAll('figure')], btns = figs.map(f => $('button', f));
+    const sheet = cls => make('canvas', 'fan ' + cls, m.front, { width:PW*INKED, height:(UP+44)*INKED });
+    const cv = sheet(''), g = cv.getContext('2d'), torn = sheet('torn'), tg = torn.getContext('2d'); torn.hidden = true;
+    const lineY = x => 305 - (x-133)*.2067, X0 = 290, A = 720/PW, B = -.2067*A, D = 1.12; let f = 1;
+    /* pivot: 0 left end of the tear line, .5 middle, 1 right end */
+    const place = (e, dx = 0, dy = 0, r = 0, pivot = .5, lean = 0) => { const X = X0*f, Y = (lineY(X0) + SLOT*D - UP*D)*f, px = PW*pivot*A*f, py = (UP-SLOT)*D*f + PW*pivot*B*f; e.style.transform = `translate(${X+dx+px}px,${Y+dy+py}px) rotate(${r}rad) translate(${-px - lean*(UP-SLOT)*f}px,${-py}px) matrix(${A*f},${B*f},${lean*f},${D*f},0,0)`; };
+    /* the same pose, described from the middle instead of from one end */
+    const loose = way => { const r = way*RIP, x = way*PW*.5*A*f, y = way*PW*.5*B*f; return [x - (x*Math.cos(r) - y*Math.sin(r)), y - (x*Math.sin(r) + y*Math.cos(r)), r]; }, RIP = .2;
+    m.lean = m.vl = 0;
+    m.fit = W => { f = W/1604; m.sway(m.lean); };
+    m.sway = v => place(cv, 0, 0, 0, .5, -v);
+
+    /* each quote set as large as it will go, and where its ink is, so the head only travels where it has to */
+    const wrap = (s, z, w) => { g.font = px(z); const out = []; let l = ''; for (const t of s.split(' ')) { const q = l ? l+' '+t : t; if (l && g.measureText(q).width > w) { out.push(l); l = t; } else l = q; } return [...out, l]; };
+    const typeset = fig => {
+      const quote = $('blockquote', fig).textContent.trim(), name = $('b', fig).textContent, role = $('figcaption span', fig).textContent, ink = make('canvas', '', null, { width:PW*INKED, height:PH*INKED }), k = ink.getContext('2d'); k.scale(INKED, INKED);
+      const page = figs.indexOf(fig) + 1;
+      g.setTransform(1,0,0,1,0,0); let z = 148, l; do l = wrap(quote, z -= 2, 520); while (z > 30 && (l.length*z*.8 > 262 || Math.max(...l.map(t => { g.font = px(z); return g.measureText(t).width; })) > 520));
+      const rows = l.map((t, i) => [t, z, 156 + z*.42 + i*z*.8]), y = 156 + l.length*z*.8 + 32; rows.unshift(['Human Feedback', 34, 114], [`Page ${page} of ${figs.length}`, 34, 114, 'right']); rows.push([name, 52, y+22], [role, 40, y+60]);
+      const marks = rows.map(([t, z, y, al]) => { k.font = px(z); const w = k.measureText(t).width, x = al ? PW-60-w : 60; say(k, t, x, y, z, '#17171a'); return [y - z*.42, y + z*.42, x, x+w]; });
+      /* pins, not ink: letters are made of dots, and the ribbon is a little uneven from pass to pass */
+      const dot = make('canvas', '', null, { width:6, height:6 }), o = dot.getContext('2d'); o.arc(3, 3, 3.35, 0, 7); o.fill();
+      k.setTransform(1,0,0,1,0,0); k.globalCompositeOperation = 'destination-in'; k.fillStyle = k.createPattern(dot, 'repeat'); k.fillRect(0,0,ink.width,ink.height); k.globalCompositeOperation = 'destination-out';
+      for (let y = 0; y < PH; y += BAND) { k.fillStyle = `rgba(0,0,0,${.02 + ((y*37) % 100)/650})`; k.fillRect(0, y*INKED, ink.width, BAND*INKED); }
+      return { ink, span:y => { const r = marks.filter(a => a[0] < y+BAND && a[1] > y); return r.length ? [Math.min(...r.map(a => a[2])), Math.max(...r.map(a => a[3]))] : null; } };
+    };
+    let set = null; m.n = figs.length; m.q = 0;
+    m.clear = () => { m.p = SLOT + 60; m.top = 0; m.pages = []; m.hx = 60; m.dir = 1; m.half = null; };
+
+    m.draw = () => {
+      const cy = y => y - m.p + UP, top = Math.max(m.top, m.p - UP), t = cy(top); g.setTransform(INKED,0,0,INKED,0,0); g.clearRect(0,0,PW,UP+44);
+      g.fillStyle = '#fffdf6'; g.fillRect(0, t, PW, UP-t); g.save(); g.beginPath(); g.rect(0, t, PW, UP-t); g.clip();
+      g.fillStyle = 'rgba(18,59,198,.11)'; for (let y = Math.floor(top/96)*96; y < m.p; y += 96) g.fillRect(46, cy(y), PW-92, 48);
+      g.fillStyle = 'rgba(17,17,15,.22)'; for (let y = Math.floor(top/12)*12; y < m.p; y += 12) { g.fillRect(45, cy(y), 1.5, 6); g.fillRect(PW-46, cy(y), 1.5, 6); }
+      for (const a of m.pages) {
+        const e = a.y0 + PH; for (let x = 0; x < PW; x += 14) g.fillRect(x, cy(e)-1, 8, 2); if (e < top) continue;
+        const part = (x, y, w, h) => h > 0 && w > 0 && g.drawImage(a.set.ink, x*INKED, y*INKED, w*INKED, h*INKED, x, cy(a.y0 + y), w, h);
+        part(0, 0, PW, a.rev); if (a === m.pages.at(-1) && m.half) { const [x0, x1] = m.half; part(x0, a.rev, x1-x0, BAND); }
+      }
+      /* the sprocket holes are real holes */
+      g.globalCompositeOperation = 'destination-out'; g.fillStyle = '#000'; g.beginPath(); for (let y = Math.floor(top/36)*36 + 18; y < m.p; y += 36) for (const x of [22, PW-22]) { g.moveTo(x+7, cy(y)); g.arc(x, cy(y), 7, 0, 7); } g.fill();
+      /* shade where it curves over the roller, then the smoked cover in front of it */
+      g.globalCompositeOperation = 'source-atop'; let s = g.createLinearGradient(0, UP-SLOT-90, 0, UP-SLOT); s.addColorStop(0, 'rgba(17,17,15,0)'); s.addColorStop(1, 'rgba(17,17,15,.2)'); g.fillStyle = s; g.fillRect(0, UP-SLOT-90, PW, 90);
+      s = g.createLinearGradient(0, UP-SLOT, 0, UP); s.addColorStop(0, 'rgba(24,23,21,.62)'); s.addColorStop(.3, 'rgba(24,23,21,.42)'); s.addColorStop(1, 'rgba(24,23,21,.7)'); g.fillStyle = s; g.fillRect(0, UP-SLOT, PW, SLOT); g.restore();
+      const h = m.hx; g.fillStyle = '#0d0d0c'; g.fillRect(h-42, UP-20, 84, 58); g.fillStyle = '#4b4945'; g.fillRect(h-42, UP-20, 84, 4); g.fillStyle = C.signal; g.fillRect(h-42, UP-6, 84, 7); g.fillStyle = '#8b877e'; g.fillRect(h-7, UP-30, 14, 12);
+      m.img.style.transform = `translateX(${(h/PW-.5)*3*f}px)`;
+    };
+    m.mark = p => btns.forEach((b, i) => { b.setAttribute('aria-pressed', i === m.q && p > 0); b.style.setProperty('--p', i === m.q ? p : 0); });
+    /* the page fills most of the stage, with the printer under it */
+    m.aim = () => { const s = m.w/1604, k = Math.min(.57*st.H/(PH*D*s), .78*st.W/(720*s)), r = .1, du = (650-802)*s*k, dv = (lineY(650) - PH*D/2 - 584.5)*s*k, x = .01 - (du*Math.cos(r) - dv*Math.sin(r))/st.W, y = -.13 - (du*Math.sin(r) + dv*Math.cos(r))/st.H; return { x, y, k, r, tx:x-.18, ty:y-.3, tk:.6 }; };
+
+    m.print = async q => {
+      set ||= figs.map(typeset); m.q = q; const a = { set:set[q], y0:m.p - SLOT, rev:96 }; m.pages = [...m.pages.slice(-2), a]; m.half = null; m.mark(.01);
+      const feed = (to, d, e = E.out) => { const p = m.p; return st.tw(d, t => { m.p = lerp(p, to, t); m.draw(); }, e); };
+      for (; a.rev < PH - 36; a.rev += BAND) {
+        const w = a.set.span(a.rev); await feed(a.y0 + a.rev + BAND, w ? .045 : .03); if (!w) continue;
+        const [l, r] = w, go = m.dir > 0 ? r+12 : l-12, from = m.dir > 0 ? l : r, x = m.hx; if (Math.abs(x-from) > 90) await st.tw(.04, t => { m.hx = lerp(x, from, t); m.draw(); }, E.lin);
+        const long = .05 + (r-l)/PW*.24; noise.pass(long, m.dir); m.kick = m.dir; await st.tw(long, t => { m.hx = lerp(from, go, t); m.half = m.dir > 0 ? [l-4, m.hx] : [m.hx, r+4]; m.draw(); }, E.lin); m.half = null; m.dir *= -1; m.mark(Math.min(1, a.rev/(PH-80)));
+      }
+      a.rev = PH; m.kick = 0; noise.feed(.4); await feed(a.y0 + PH + SLOT, .4, E.io); m.mark(1);
+    };
+    m.put = q => { set ||= figs.map(typeset); m.q = q; m.clear(); m.pages = [{ set:set[q], y0:60, rev:PH }]; m.p = 60 + PH + SLOT; m.draw(); m.mark(1); };
+
+    /* tearing: what is above the cover comes away, what is under it stays */
+    m.cut = () => { tg.setTransform(1,0,0,1,0,0); tg.clearRect(0,0,torn.width,torn.height); const h = Math.round((UP-SLOT)*INKED); tg.drawImage(cv, 0, 0, cv.width, h, 0, 0, cv.width, h); tg.globalCompositeOperation = 'destination-out'; for (let x = 0; x < PW; x += 14) tg.fillRect(x*INKED, h-4, 7*INKED, 5); tg.globalCompositeOperation = 'source-over'; torn.hidden = false; place(torn); m.top = m.p - SLOT; m.pages = []; m.half = null; m.draw(); };
+    m.fling = async (dx = 0, dy = 0, r = 0, way = 1) => { const u = 1604*f; try { await st.tw(.6, t => place(torn, dx + way*u*.7*t, dy - u*.55*t + u*.5*t*t, r + way*.9*t), t => t*(.45+.55*t)); } catch { return; } /* interrupted by the next tap, which reuses the sheet */ torn.hidden = true; };
+    const out = () => m.p - SLOT - m.top > 90;
+    const print = (q, off) => {
+      m.hold = true; if (calm) return m.put(q); st.user = true; st.c.o = 0;
+      st.run(async () => { torn.hidden = !off; if (off) m.fling(...off); else if (out()) { const way = q % 2 ? -1 : 1; m.cut(); noise.rip(.24); await st.tw(.22, t => place(torn, 0, 0, way*RIP*t, (way+1)/2), E.in); m.fling(...loose(way), way); } await st.to(.45, { ...m.aim(), sway:1 }, E.out); await m.print(q); });
+      const top = st.box.getBoundingClientRect().top; if (innerWidth < 820 && top < 0) scrollBy({ top:top - 12, behavior:'smooth' });
+    };
+    btns.forEach((b, i) => b.addEventListener('click', () => print(i)));
+    let d = null, dragged = false; m.tap = () => { if (dragged) { dragged = false; return; } print((m.q+1) % m.n); };
+    const loc = e => { const k = st.s.k/m.big; return [(e.clientX-d.x)/k, (e.clientY-d.y)/k]; };
+    st.box.addEventListener('pointerdown', e => { dragged = false; if (calm || e.button || !st.started || !out()) return; d = { x:e.clientX, y:e.clientY, id:e.pointerId, on:false }; });
+    st.box.addEventListener('pointermove', e => {
+      if (!d || e.pointerId !== d.id) return; const [dx, dy] = loc(e);
+      if (!d.on) { if (Math.hypot(e.clientX-d.x, e.clientY-d.y) < 8) return; d.on = dragged = true; d.way = dx < 0 ? -1 : 1; d.a = 0; try { st.box.setPointerCapture(d.id); } catch {} st.user = true; st.run(async () => {}); st.c.o = 0; m.cut(); st.box.classList.add('held'); }
+      /* it gives way along the perforation from one side, then comes free and follows the hand */
+      if (!d.free) { const a = clamp((Math.max(dx*d.way, -dy) || 0)/(1604*f)*1.5, d.a, RIP); if (a - d.a > .012) noise.tick(); d.a = a; if (a < RIP) return place(torn, 0, 0, d.way*a, (d.way+1)/2); d.free = [dx, dy]; noise.rip(.1); navigator.vibrate?.(12); }
+      const [lx, ly, r] = loose(d.way), hx = dx - d.free[0], hy = dy - d.free[1]; d.pose = [lx + hx, ly + hy, r + clamp(hx/(1604*f), -.5, .5)*.7]; place(torn, ...d.pose);
     });
-    m.tap = () => {};
+    const drop = e => { if (!d || e.pointerId !== d.id) return; const q = d; if (q.on) { st.box.classList.remove('held'); const pose = q.pose || loose(q.way); if (!q.free) noise.rip(.14); print((m.q+1) % m.n, [...pose, q.way]); } d = null; };
+    st.box.addEventListener('pointerup', drop); st.box.addEventListener('pointercancel', drop);
+    m.stop = () => { torn.hidden = true; }; m.clear(); m.draw();
+    if (!calm) { const b = make('button', 'loud', st.box, { type:'button' }), paint = () => { b.setAttribute('aria-pressed', noise.on); b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/>${noise.on ? '<path d="M16 8.5q3.5 3.5 0 7M18.5 5.5q6.5 6.5 0 13" fill="none" stroke="currentColor" stroke-width="2"/>' : '<path d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2"/>'}</svg><span>Sound</span>`; };
+      b.addEventListener('click', e => { e.stopPropagation(); noise.toggle(); paint(); if (noise.on && !(st.q.length > 1)) print(m.q); }); b.addEventListener('pointerdown', e => e.stopPropagation()); paint(); }
   },
-  reset(st, m) { m.turn = 0; m.said = ''; m.draw(); }, done(st, m) { m.said = ''; m.draw(); },
-  async act(st, m) {
-    m.said = ''; for (const n of [7, 2, 6]) { const a = REST[n-1]; await st.point(.6919 + .1201*Math.cos(a), .6235 + .12164*Math.sin(a), n === 7 ? .8 : .35); await m.dial(n); }
-    st.leave(); await st.wait(.3); await m.ring(); m.said = ''; m.draw();
-  },
+  reset(st, m) { if (m.hold) return; m.stop(); m.clear(); m.draw(); m.mark(0); },
+  done(st, m) { m.put(m.q); Object.assign(st.s, m.aim()); },
+  /* the sheet is loose at the top: it rocks with the head and leans away from the mouse */
+  tick(dt, st, m) { const goal = (st.q.length ? m.kick || 0 : 0)*.022 + st.mx*.05, a = (goal - m.lean)*120 - m.vl*7; m.vl += a*dt; m.lean += m.vl*dt; m.sway(m.lean); },
+  async act(st, m) { await st.point(.913, .44, .8); await st.click(); st.leave(); st.to(1.2, m.aim(), E.io); for (let q = 0;; q = (q+1) % m.n) { await m.print(q); await st.wait(3.4); } },
 };
 
 /* ---------- Personal Effects: the to-do list, and who runs it ---------- */
@@ -473,7 +563,7 @@ const list = {
 
 /* ---------- Start ---------- */
 const heroBox = $('.hero-art-box'), hero = new Stage(heroBox, [{ ...ibm, still:$('.hero-art') }]); $('.hero-art').classList.remove('hero-art');
-const open = [hero, ...[['.show-phone', phone], ['.show-list', list], ['.show-mac', letter]].map(([q, m]) => new Stage($(q), [{ ...m, still:$('img', $(q)) }]))];
+const open = [hero, ...[['.show-printer', printer], ['.show-list', list], ['.show-mac', letter]].map(([q, m]) => new Stage($(q), [{ ...m, still:$('img', $(q)) }]))];
 stages.letter = open[3];
 const tapped = st => e => { if (!e.target.closest('.motion')) st.m.tap ? (st.started && st.m.tap()) : st.replay(); };
 open.forEach(st => st.box.addEventListener('click', tapped(st)));

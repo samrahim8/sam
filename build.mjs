@@ -128,10 +128,10 @@ const regions = {
     return `${rows.join('\n' + pad(2))}\n${pad(2)}<p class="school"><b>Education</b> ${esc(c.education)}</p>`;
   },
 
-  // The first quote is set large beside the phone; the rest follow at reading size
+  // The printer prints each quote; the list beside it is the same words, and picks which one prints
   'kind-words': () => {
-    const [lead, ...rest] = c.kindWords.map((q, i) => `<figure${i ? '' : ' class="lead"'}><blockquote>“${esc(q.quote)}”</blockquote><figcaption><b>${esc(q.name)}</b>${esc(q.role)}</figcaption></figure>`);
-    return [`<div class="call">${lead}<div class="show show-phone"><img src="/brand/objects/phone.webp" width="1700" height="1481" loading="lazy" alt="A black rotary phone. Its dial turns when you press a number."></div></div>`, ...rest].join('\n' + pad(2));
+    const said = c.kindWords.map((q) => `<figure><blockquote>“${esc(q.quote)}”</blockquote><figcaption><b>${esc(q.name)}</b><span>${esc(q.role)}</span></figcaption><button type="button" aria-pressed="false" aria-label="Print what ${esc(q.name)} said"></button></figure>`);
+    return [`<div class="show show-printer"><img src="/brand/objects/imagewriter.webp" width="1604" height="1169" loading="lazy" alt="An Apple ImageWriter II printing what people have said about Sam."></div>`, `<div class="said">`, ...said.map((s) => '  ' + s), `</div>`].join('\n' + pad(2));
   },
 
   'personal-effects': () => {
