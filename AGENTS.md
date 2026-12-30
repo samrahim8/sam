@@ -50,7 +50,7 @@ The build enforces the starred ones; the rest are on you.
 - When Sam gives you wording, use it word for word. Fix only what he names.
 - Don't rewrite copy Sam didn't ask you to change, even on a "polish it" request.
 - Don't add links, projects or sections he didn't ask for. He curates this site tightly; a project existing is not a reason to list it here.
-- `+` is a mark, not a word. It only appears where it already is (the bio, the Advisory line and the Switchyards title). Use "and" in new copy.
+- `+` is a mark, not a word. It only appears where it already is (the bio, the Advisory line, the Switchyards title and the garage line in Open Tabs). Use "and" in new copy.
 - Plain, short, spoken sentences. No buzzwords, no narrator voice, no "Not X. Not Y. But Z." patterns.
 
 ## Settled decisions (don't re-propose)

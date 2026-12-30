@@ -91,6 +91,7 @@ html:not(.js) .said button{display:none}
 .effects h3{margin-top:1.7em}
 .effects ol,.effects ul{list-style:none;margin:.35em 0 0;padding:0;font-size:clamp(1.125rem,1.6vw,1.5rem);line-height:1.36}
 .effects li{display:flex;gap:.7em}
+.effects li span{text-wrap:balance}
 .effects li + li{margin-top:.3em}
 .effects ul a{padding-block:.16em;text-underline-offset:.2em;text-decoration-thickness:1.5px}
 .effects li b{font-family:var(--cl-display);color:var(--cl-disk);letter-spacing:-.03em}
