@@ -77,6 +77,19 @@ class Ribbon {
   }
 }
 
+/* Safari draws tilted elements a little off, so there the screen is drawn flat out of sight and laid onto the photo in thin strips. All iPhone browsers are Safari inside. */
+const strips = /AppleWebKit/.test(navigator.userAgent) && !/Chrom|Android/.test(navigator.userAgent);
+function lay(cv, flat, q, W, H, round) {
+  const P = q.map(p => [p[0]*W, p[1]*H]), xs = P.map(p => p[0]), ys = P.map(p => p[1]), l = Math.min(...xs)-1, t = Math.min(...ys)-1, bw = Math.max(...xs)+1-l, bh = Math.max(...ys)+1-t;
+  const k = Math.min(1.5, 1100/bw), cw = Math.round(bw*k), ch = Math.round(bh*k); if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
+  Object.assign(cv.style, { left:l+'px', top:t+'px', width:bw+'px', height:bh+'px' });
+  const [A, B, D, F] = P, e1 = [B[0]-D[0], B[1]-D[1]], e2 = [F[0]-D[0], F[1]-D[1]], s = [A[0]-B[0]+D[0]-F[0], A[1]-B[1]+D[1]-F[1]], d = e1[0]*e2[1] - e2[0]*e1[1], g = (s[0]*e2[1] - e2[0]*s[1])/d, h = (e1[0]*s[1] - s[0]*e1[1])/d;
+  const at = (u, v) => { const z = g*u + h*v + 1; return [0, 1].map(i => (((B[i]-A[i]+g*B[i])*u + (F[i]-A[i]+h*F[i])*v + A[i])/z - (i ? t : l))*k); };
+  const w = flat.width, hh = flat.height, x = cv.getContext('2d'), N = 48; x.setTransform(1,0,0,1,0,0); x.clearRect(0,0,cw,ch); x.imageSmoothingQuality = 'high';
+  if (round) { const f = flat.getContext('2d'); f.save(); f.setTransform(1,0,0,1,0,0); f.globalAlpha = 1; f.globalCompositeOperation = 'destination-in'; f.fillStyle = '#000'; f.beginPath(); f.roundRect(0,0,w,hh,round); f.fill(); f.restore(); }
+  for (let i = 0; i < N; i++) { const a = at(i/N, 0), b = at((i+1)/N, 0), c = at(i/N, 1), sx = i*w/N, sw = Math.min(w/N + 1.5, w - sx), n = w/N; x.setTransform((b[0]-a[0])/n, (b[1]-a[1])/n, (c[0]-a[0])/hh, (c[1]-a[1])/hh, a[0], a[1]); x.drawImage(flat, sx, 0, sw, hh, 0, 0, sw, hh); }
+}
+
 /* Map a flat element onto four corners of a photo, like a screen seen at an angle */
 function pin(el, w, h, q, W, H) {
   const [x0,y0,x1,y1,x2,y2,x3,y3] = q.flatMap(p => [p[0]*W, p[1]*H]);
@@ -112,6 +125,7 @@ class Stage {
     m.el.style.visibility = 'hidden';
     m.big = m.big || 1;
     m.setup?.(this, m);
+    if (m.lay) { const d = m.draw; m.draw = () => { d(); m.lay(); }; m.lay(); }
   }
   get m() { return this.cast[this.i]; }
   fit() {
@@ -194,6 +208,10 @@ class Stage {
   }
   screen(m, w, h, quad, cls = '') {
     const cv = make('canvas', 'screen ' + cls, m.front, { width:w, height:h }), prev = m.fit;
+    if (strips) {
+      const flat = make('canvas', '', null, { width:w, height:h }); let W, H; m.lay = () => W && lay(cv, flat, quad, W, H, { mono:12, crt:34, tube:34 }[cls]); cv.style.borderRadius = 0;
+      m.fit = (a, b) => { prev?.(a, b); W = a; H = b; m.lay(); }; return flat.getContext('2d');
+    }
     cv.style.width = w+'px'; cv.style.height = h+'px';
     m.fit = (W, H) => { prev?.(W, H); pin(cv, w, h, quad, W, H); };
     return cv.getContext('2d');

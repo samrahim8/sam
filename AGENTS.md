@@ -23,7 +23,7 @@ All homepage copy lives in **`content.json`**. Edit that file, never the copy in
 |---|---|
 | `meta.title`, `meta.description` | Browser tab title, search and link-preview text |
 | `bio` | The paragraph under the name. Links are written `[text](https://url)` |
-| `work[]` | "Work" section, newest first: `company`, `years` (use an en dash: `2021–2025`, `2026–now`), `title`, `description`, optional `link` `{label, url}`, optional `now[]` (short lines under "Right now"; Advisory uses it for current clients, never named: Sam needs to be discreet while he works with them), optional `gallery` (only Street FC has one; it plays on the terminal screen). Gallery clips are short muted MP4 loops in `video/` (about 320px wide, `ffmpeg -i in.gif -vf "fps=30,scale=320:-2,format=yuv420p" -c:v libx264 -crf 24 -movflags +faststart -an video/name.mp4`) each with a same-name `.webp` poster; the build checks for that |
+| `work[]` | "Work" section, newest first: `company`, `years` (use an en dash: `2021–2025`, `2026–now`), `title`, `description`, optional `link` `{label, url}`, optional `now[]` (lines under "Right now": `text`, optional `scene`. Advisory uses it for current clients, never named: Sam needs to be discreet while he works with them. `scene` is what the computer acts out when the line is tapped: `stadium`, `newspaper` or `members`, drawn in `sam.js`), optional `gallery` (only Street FC has one; it plays on the terminal screen). Gallery clips are short muted MP4 loops in `video/` (about 320px wide, `ffmpeg -i in.gif -vf "fps=30,scale=320:-2,format=yuv420p" -c:v libx264 -crf 24 -movflags +faststart -an video/name.mp4`) each with a same-name `.webp` poster; the build checks for that |
 | `education` | Line under Work |
 | `kindWords[]` | "Human Feedback" section: `quote` (no quote marks, the build adds them), `name`, `role`. The first one is set large, so keep it short. Real quotes, word for word |
 | `personalEffects.intro` | First line of "Open Tabs" |
@@ -31,7 +31,7 @@ All homepage copy lives in **`content.json`**. Edit that file, never the copy in
 | `personalEffects.next[]`, `nextNote` | "Next on the list". Numbering continues after Currently; `nextNote` is the small line under it (optional) |
 | `personalEffects.device[]` | The to-do list on the Newton's screen: exactly 3 short words (9 letters or fewer) standing for the first Currently item and the first two Next items. Change it when those lists change |
 | `personalEffects.businessesAndProducts[]`, `watching[]` | Link lists: `name`, `url` |
-| `contact.email`, `contact.linkedin` | Bottom of the page: two matching text links (the email address, then "LinkedIn") |
+| `contact.email`, `contact.linkedin` | Under the message form: two matching text links (the email address, then "LinkedIn") |
 
 The "Updated December 1, 2026" line under the contact links is not in `content.json`. `node build.mjs` stamps the build date (Orlando time), so on Vercel it is the deploy date; `--check` ignores it.
 
@@ -78,7 +78,9 @@ Everything between `<!-- build:NAME -->` and `<!-- /build:NAME -->` in `index.ht
 - Machine photos are from Wikimedia Commons. Anything added or removed must also change in `credits.html`; the licenses require it.
 - Reduced motion shows finished stills; without JavaScript the photos and all copy still show. Keep both working.
 - Header (Sam, 2026-12-29): SR mark upper left (`brand/marks/logo-sam.svg`). Under 820px the links are a hamburger menu; wider screens show them.
-- On phones the Advisory text box sits right under the computer, and the page scrolls to keep both above the keyboard. Keep it that way.
+- Advisory shows the work and asks for nothing (Sam, 2026-12-29): the computer acts out each current project, by itself or when tapped. Keep the stadium generic, no sport or team clues. Its one button, "Message me", goes to the bottom of the page.
+- Contact is a message form on a Macintosh Plus: typing shows on its screen, Send flies the message off in stripes. `deliver()` in `sam.js` is how it reaches Sam. On phones the page keeps the box just above the keyboard with the screen over it.
+- Safari draws CSS perspective slightly wrong, so `stage.js` lays screens onto the photos in strips there (`lay`). Check any new screen in Safari and Chrome.
 - Phone first. Check 390px wide, and Safari, before shipping a layout change. Preview with a server, never file://. Plain `python3 -m http.server` does not run `/api`, so the Arsenal block shows its "unavailable" text there, and it caches scripts, so hard-refresh.
 
 ## Other files

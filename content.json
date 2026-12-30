@@ -11,9 +11,18 @@
       "title": "Independent Advisor",
       "description": "I work with founders + operators on their biggest revenue opportunities.",
       "now": [
-        "Bringing a professional sports team to market.",
-        "Taking a major marketing agency’s newsletter and turning it into a newspaper.",
-        "Customer acquisition + GTM for membership businesses."
+        {
+          "text": "Bringing a professional sports team to market.",
+          "scene": "stadium"
+        },
+        {
+          "text": "Taking a major marketing agency’s newsletter and turning it into a newspaper.",
+          "scene": "newspaper"
+        },
+        {
+          "text": "Customer acquisition + GTM for membership businesses.",
+          "scene": "members"
+        }
       ]
     },
     {
@@ -36,7 +45,7 @@
       "company": "Street FC",
       "years": "2021–2025",
       "title": "Head of Operations",
-      "description": "Venture-backed global football brand. Grew it to millions in revenue, with Nike, Adidas, and EA Sports as partners. Fundamentally changed the way soccer looks in the United States.",
+      "description": "Venture-backed global soccer brand. Grew it to millions in revenue, with Nike, Adidas, and EA Sports as partners. Fundamentally changed the way soccer looks in the United States.",
       "gallery": [
         {
           "src": "video/streetfc-secreto.mp4",

@@ -45,7 +45,7 @@ lint(c.bio, 'bio'); lintLinksIn(c.bio, 'bio');
 let galleries = 0;
 (c.work || []).forEach((w, i) => {
   for (const k of ['company', 'years', 'title', 'description']) lint(w[k], `work[${i}].${k}`);
-  (w.now || []).forEach((t, j) => lint(t, `work[${i}].now[${j}]`));
+  (w.now || []).forEach((t, j) => { lint(t.text, `work[${i}].now[${j}].text`); if (t.scene && !['stadium', 'newspaper', 'members'].includes(t.scene)) problems.push(`work[${i}].now[${j}].scene: must be stadium, newspaper or members (drawn in brand/js/sam.js), or left out`); });
   if (w.link) { lint(w.link.label, `work[${i}].link.label`); lintUrl(w.link.url, `work[${i}].link.url`); }
   if (w.gallery) { galleries++; w.gallery.forEach((g, j) => { lint(g.src, `work[${i}].gallery[${j}].src`); lint(g.alt, `work[${i}].gallery[${j}].alt`); }); }
 });
@@ -88,7 +88,7 @@ const plus = '<span aria-hidden="true">+</span>';
 // still gets a row, without a machine.
 const MACHINES = {
   'The Extra Times': { id: 'selectric', w: 1500, h: 1176, bg: 'disk', alt: 'A green IBM Selectric typewriter printing Issue 02 of The Extra Times, which then opens page by page.', extra: () => '<p class="hint">Drag a page to turn it.</p>' },
-  'Advisory': { id: 'apple-iic', w: 1500, h: 1547, bg: 'tab', alt: 'An Apple IIc with a revenue chart on its screen.', extra: () => `<div class="try"><label><span>Type yours</span><input type="text" enterkeyhint="send" maxlength="80" autocomplete="off" spellcheck="false"></label><a class="cl-button" href="mailto:${esc(c.contact.email)}?subject=${encodeURIComponent('My biggest revenue opportunity')}">Email it to Sam ${plus}</a></div>` },
+  'Advisory': { id: 'apple-iic', w: 1500, h: 1547, bg: 'tab', alt: 'An Apple IIc acting out each project: a stadium filling up, an email becoming a newspaper, new members walking into a club.', extra: () => `<a class="cl-button" href="#contact">Message me ${plus}</a>` },
   'Switchyards': { id: 'dymo', w: 1300, h: 1189, bg: 'disk', alt: 'A label maker printing eight labels, one for each club, that say sold out.' },
   'Street FC': { id: 'vt100', w: 1700, h: 1426, bg: 'signal', alt: 'A VT100 terminal playing Street FC clips.' },
   'Guild Education': { id: 'mac-portable', w: 1600, h: 1005, bg: 'tab', alt: 'A Macintosh Portable showing graduates throwing their caps.', extra: () => '<p class="hint">Press the screen to throw the caps again.</p>' },
@@ -111,7 +111,7 @@ const regions = {
     const rows = c.work.map((w, i) => {
       const m = MACHINES[w.company];
       const about = [`<p>${inline(w.description).replace('locally-run', '<span class="nb">locally-run</span>')}</p>`];
-      if (w.now?.length) about.push(`<div class="now"><h4>Right now</h4><ul>${w.now.map((t) => `<li>${inline(t)}</li>`).join('')}</ul></div>`);
+      if (w.now?.length) about.push(`<div class="now"><h4>Right now</h4><ul>${w.now.map((t) => `<li>${t.scene ? `<button type="button" data-scene="${t.scene}" aria-pressed="false">${esc(t.text)}</button>` : inline(t.text)}</li>`).join('')}</ul></div>`);
       if (w.link) about.push(`<a class="cl-button" href="${esc(w.link.url)}"${ext(w.link.url)}>${esc(w.link.label)} ${plus}</a>`);
       if (w.gallery) about.push(`<div class="try"><div class="apps">${w.gallery.map((g, j) => `<button type="button" data-clip="${esc(g.src.replace(/^video\/|\.mp4$/g, ''))}" aria-pressed="${!j}">${esc(g.alt)}</button>`).join('')}</div></div>`);
       if (m?.extra) about.push(m.extra());
@@ -148,8 +148,10 @@ const regions = {
   },
 
   contact: () => [
-    `<a href="mailto:${esc(c.contact.email)}">${esc(c.contact.email)}</a>`,
-    `<a href="${esc(c.contact.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`,
+    `<div class="links">`,
+    `  <a href="mailto:${esc(c.contact.email)}">${esc(c.contact.email)}</a>`,
+    `  <a href="${esc(c.contact.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`,
+    `</div>`,
   ].join('\n' + pad(2)),
 };
 
@@ -178,7 +180,7 @@ for (const [name, render] of Object.entries(regions)) {
 // ── llms.txt: the same content as plain markdown for AI tools reading the site ──
 const md = [];
 md.push(`# ${plain(c.meta.title)}`, '', `> ${plain(c.bio)}`, '');
-md.push('## Work', ...c.work.map((w) => `- ${w.company}, ${w.title} (${w.years}): ${w.description}${w.now?.length ? ` Right now: ${w.now.join(' ')}` : ''}${w.link ? ` [${w.link.label}](${w.link.url})` : ''}`), '');
+md.push('## Work', ...c.work.map((w) => `- ${w.company}, ${w.title} (${w.years}): ${w.description}${w.now?.length ? ` Right now: ${w.now.map((t) => t.text).join(' ')}` : ''}${w.link ? ` [${w.link.label}](${w.link.url})` : ''}`), '');
 md.push('## Education', `- ${c.education}`, '');
 md.push('## Kind words', ...c.kindWords.map((q) => `- "${q.quote}" ${q.name}, ${q.role}`), '');
 md.push('## Personal effects', '');

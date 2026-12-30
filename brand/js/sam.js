@@ -134,39 +134,145 @@ const paper = {
   },
 };
 
-/* ---------- Advisory: type the opportunity, watch the chart move ---------- */
-const chart = {
+/* ---------- Advisory: each current project acted out. Tap one in the list, or let it play through ---------- */
+const GR = '#a6ffb8', gr = a => `rgba(150,255,172,${a})`;
+const rnd = (() => { let s = 7; return () => (s = (s*16807) % 2147483647)/2147483647; })();
+const box4 = (g, x, y, w, h) => g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+
+/* An empty stadium fills up, seat by seat, then does the wave */
+const crowd = []; for (let r = 0; r < 9; r++) { const z = 8 + r*.95, step = z*1.95, n = Math.ceil(560/step); for (let i = 0; i < n; i++) { const x = 256 + (i - (n-1)/2)*step + (r % 2)*step*.5, c = (x-256)/256; crowd.push({ x, y:92 + r*21.5 - c*c*(30 - r*2.4), z, at:.7 + rnd()*2.9 + Math.abs(c)*.4, f:rnd()*60 }); } }
+function stadium(g, t) {
+  const on = t < .12 ? 0 : t < .2 ? 1 : t < .3 ? .2 : 1;
+  for (const s of [-1, 1]) { const x = 256 + s*226; g.fillStyle = gr(.35); box4(g, x-2, 40, 4, 250);
+    g.fillStyle = gr(.1*on); g.beginPath(); g.moveTo(x-18, 30); g.lineTo(x+18, 30); g.lineTo(256 - s*150, 384); g.lineTo(256 + s*60, 384); g.fill();
+    for (let i = 0; i < 6; i++) { g.fillStyle = on ? gr(.25 + .75*on) : gr(.2); box4(g, x-19 + (i % 3)*13, 14 + (i > 2)*12, 11, 9); } }
+  const wave = t > 4.1 ? ((t - 4.1)*330) % 900 - 90 : -999;
+  for (const p of crowd) {
+    g.fillStyle = gr(.2); box4(g, p.x - p.z*.45, p.y + p.z*.7, p.z*.9, p.z*.35); if (t < p.at) continue;
+    const k = E.back(clamp((t - p.at)/.28)), d = Math.abs(p.x - wave), up = d < 62 ? Math.cos(d/62*Math.PI/2) : 0, y = p.y - up*p.z*.9 + (1-k)*p.z;
+    g.fillStyle = up > .25 ? '#eafff0' : gr(.78); box4(g, p.x - p.z*.24, y - p.z*.55, p.z*.5, p.z*.5*k); box4(g, p.x - p.z*.42, y, p.z*.86, p.z*.82*k);
+    if (up > .25) { box4(g, p.x - p.z*.56, y - p.z*.75, p.z*.2, p.z*.9); box4(g, p.x + p.z*.38, y - p.z*.75, p.z*.2, p.z*.9); }
+    if (t > 2.2 && (t*9 + p.f*7.3) % 60 < .35) { g.fillStyle = '#fff'; box4(g, p.x - 7, y - 3, 14, 3); box4(g, p.x - 1.5, y - 8.500, 3, 14); }
+  }
+  g.fillStyle = '#0c1a11'; g.beginPath(); g.moveTo(-10, 384); g.lineTo(-10, 262); g.quadraticCurveTo(256, 332, 522, 262); g.lineTo(522, 384); g.fill();
+  g.fillStyle = gr(.13 + .12*on); g.fill(); g.strokeStyle = GR; g.lineWidth = 5; g.beginPath(); g.moveTo(-10, 262); g.quadraticCurveTo(256, 332, 522, 262); g.stroke();
+}
+
+/* An email spins away and comes back as a front page, then the press runs */
+function email(g, t) {
+  g.fillStyle = GR; box4(g, -180, -132, 360, 264); g.fillStyle = '#0d2015'; box4(g, -175, -100, 350, 227);
+  say(g, 'Newsletter', -166, -115, 34, '#0d2015'); for (let i = 0; i < 3; i++) box4(g, 118 + i*18, -121, 12, 12);
+  const k = i => clamp((t - .35 - i*.09)/.25); g.fillStyle = GR;
+  box4(g, -154, -80, 190*k(0), 20); [[-46,300],[-30,280],[-14,306]].forEach(([y, w], i) => box4(g, -154, y, w*k(i+1), 7));
+  g.fillStyle = gr(.35); box4(g, -154, 8, 142*k(5), 100); g.fillStyle = GR; [12,28,44].forEach((y, i) => box4(g, 6, y, [146,120,138][i]*k(6+i), 7)); box4(g, 6, 74, 104*k(9), 32);
+  if (k(9) === 1) say(g, 'Read more', 58, 91, 26, '#0d2015', 'center');
+}
+function front(g) {
+  g.fillStyle = '#c9ffd4'; box4(g, -128, -166, 256, 332); const D = '#0d2015'; g.fillStyle = D; box4(g, -116, -154, 232, 3); say(g, 'The Newsletter', 0, -130, 46, D, 'center'); g.fillStyle = D; box4(g, -116, -109, 232, 5); box4(g, -116, -100, 232, 2);
+  box4(g, -116, -88, 232, 18); box4(g, -116, -64, 176, 18);
+  box4(g, -116, -36, 148, 100); g.fillStyle = '#c9ffd4'; for (let y = 0; y < 10; y++) for (let x = 0; x < 15; x++) { const z = clamp(1 - Math.hypot(x-10, y-3.5)/7)*8; if (z > 1) box4(g, -111 + x*9.6 + (8-z)/2, -31 + y*9.4 + (8-z)/2, z, z); }
+  g.fillStyle = D; for (let i = 0; i < 13; i++) box4(g, 42, -36 + i*8, i % 5 === 4 ? 46 : 74, 3); for (let c = 0; c < 3; c++) for (let i = 0; i < 11; i++) box4(g, -116 + c*79, 76 + i*8, (i + c) % 6 === 5 ? 44 : 74, 3);
+}
+function newspaper(g, t) {
+  g.save(); const turn = clamp((t - 1.75)/1.7), out = turn < .5;
+  if (t < 3.45) {
+    for (let i = 0; i < 18 && turn; i++) { const a = i/18*Math.PI*2 + turn*2, q = (turn*2.4 + i*.37) % 1; g.strokeStyle = gr(.35*Math.sin(turn*Math.PI)); g.lineWidth = 3; g.beginPath(); g.moveTo(256 + Math.cos(a)*(60 + q*180), 192 + Math.sin(a)*(60 + q*180)); g.lineTo(256 + Math.cos(a)*(100 + q*220), 192 + Math.sin(a)*(100 + q*220)); g.stroke(); }
+    const z = out ? E.out(clamp(t/.35))*(1 - .92*E.in(turn*2)) : .08 + .97*E.out((turn-.5)*2); g.translate(256, 192); g.rotate(out ? E.in(turn*2)*Math.PI*3 : (1 - E.out((turn-.5)*2))*-Math.PI*3); g.scale(z, z); out ? email(g, t) : front(g);
+  } else {
+    const q = E.io(clamp((t - 4)/.6)), z = lerp(1.05, .8, q), n = Math.max(0, Math.min(11, Math.floor((t - 4.6)/.2))), dn = clamp(((t - 4.6)/.2) % 1), hit = t < 3.7 ? Math.sin((t-3.45)*70)*5*(1 - (t-3.45)/.25) : 0;
+    g.translate(256 + hit, 192 + 4*q); g.scale(z, z);
+    for (let i = 0; i < n; i++) { const o = (n - i)*4.5; g.fillStyle = i % 2 ? gr(.75) : gr(.4); box4(g, -128 + o, -166 + o - n*2, 256, 332); g.fillStyle = '#0d2015'; g.fillRect(-128 + o + 254, -166 + o - n*2, 2, 332); }
+    g.translate(0, -n*2); front(g); if (t > 4.6 && n < 11) { g.translate(0, -430*(1 - dn*dn)); front(g); }
+  }
+  g.restore();
+}
+
+/* New members walk in, and the lights come on */
+const WIN = []; for (let f = 0; f < 3; f++) for (let c = 0; c < 6; c++) WIN.push([112 + c*49, 74 + f*56]);
+const ORDER = [13,4,8,16,1,11,6,15,3,9,17,0,12,7,5,14,2,10];
+function members(g, t) {
+  const FL = 338, DX = 256, GAP = .24, WALK = 1.35; g.fillStyle = gr(.8); g.fillRect(0, FL, 512, 4);
+  for (let i = 0; i < 26; i++) { g.fillStyle = gr(.25 + .3*Math.sin(t*2 + i)**2); box4(g, (i*97) % 512, 8 + (i*41) % 46, 3, 3); }
+  g.fillStyle = '#12301d'; box4(g, 92, 56, 328, FL-56); g.strokeStyle = GR; g.lineWidth = 4; g.strokeRect(92, 56, 328, FL-56); g.fillStyle = GR; box4(g, 82, 48, 348, 9);
+  const inside = clamp((t - .3 - WALK)/GAP, 0, 99);
+  WIN.forEach(([x, y], i) => { const k = ORDER.indexOf(i), a = clamp((inside - k)*2.2), blink = a > 0 && a < .5 ? .5 : a; g.fillStyle = a ? gr(.18 + .72*blink) : '#0a1a10'; box4(g, x, y, 41, 42); g.strokeStyle = gr(.55); g.lineWidth = 2; g.strokeRect(x, y, 41, 42);
+    if (a) { const b = Math.abs(Math.sin(t*4.2 + i*1.7))*4*a, h = 24 - (i % 3)*2; g.fillStyle = '#0c2114'; box4(g, x + 14, y + 42 - h - b, 13, 12); box4(g, x + 9, y + 42 - h + 13 - b, 23, h - 13 + b); } });
+  const near = Math.max(0, ...Array.from({ length:19 }, (_, i) => { const q = (t - .3 - i*GAP)/WALK; return q > .72 && q < 1.12 ? 1 : 0; })); members.open = lerp(members.open || 0, near, .25);
+  g.fillStyle = gr(.92); box4(g, DX-33, 266, 66, FL-266); g.fillStyle = '#12301d'; const dw = 31*(1 - .85*members.open); box4(g, DX-32, 268, dw, FL-268); box4(g, DX+32-dw, 268, dw, FL-268); g.strokeStyle = GR; g.lineWidth = 3; g.strokeRect(DX-33, 266, 66, FL-266);
+  g.fillStyle = GR; box4(g, DX-62, 238, 124, 26); say(g, 'Members', DX, 252, 34, '#0d2015', 'center');
+  for (let i = 0; i < 18; i++) { const q = (t - .3 - i*GAP)/WALK; if (q < 0 || q > 1) continue; const s = i % 2 ? 1 : -1, x = DX + s*(290*(1-q)), leg = Math.sin(t*17 + i)*6, b = Math.abs(Math.sin(t*17 + i))*2, y = FL - 2; g.fillStyle = '#eafff0'; g.globalAlpha = clamp((1-q)*9); box4(g, x-7, y-50-b, 14, 13); box4(g, x-10, y-35-b, 20, 20); box4(g, x-5+leg-3, y-16, 7, 16); box4(g, x+2-leg-3, y-16, 7, 16); g.globalAlpha = 1; }
+}
+const SCENES = { stadium:[stadium, 7.6], newspaper:[newspaper, 8], members:[members, 8] };
+const advice = {
   id:'apple-iic', ar:1.0316, wide:.84, tall:.9, big:1.9, bg:'tab', bands:['disk','paper','signal','toner'], x:.02, y:.02, tail:[.24,-.24,.5], from:[.75,-.7], cur:'hand',
   setup(st, m) {
-    const W = 512, H = 384, g = m.g = st.screen(m, W, H, [[.211,.103],[.624,.073],[.655,.397],[.249,.449]], 'crt'), GR = '#9dffb0';
-    m.lv = 0; m.goal = 0; m.t = 0; m.text = '';
+    const W = 512, H = 384, g = m.g = st.screen(m, W, H, [[.211,.103],[.624,.073],[.655,.397],[.249,.449]], 'crt'), glow = make('canvas', '', null, { width:128, height:96 }), k = glow.getContext('2d');
+    const list = [...st.row.querySelectorAll('[data-scene]')], names = list.length ? list.map(b => b.dataset.scene) : ['stadium'];
+    m.at = 0; m.s = 0; m.p = 0; m.hold = false;
     m.draw = () => {
-      g.shadowBlur = 0; g.fillStyle = '#0c1a11'; g.fillRect(0,0,W,H); const r = g.createRadialGradient(W/2,H/2,20,W/2,H/2,340); r.addColorStop(0,'rgba(60,150,86,.5)'); r.addColorStop(1,'rgba(10,30,16,.2)'); g.fillStyle = r; g.fillRect(0,0,W,H);
-      g.shadowColor = 'rgba(120,255,150,.7)'; g.shadowBlur = 10;
-      const words = (m.text || 'Revenue').split(/\s+/), z = m.text ? 44 : 64, ls = []; let l = ''; g.font = px(z);
-      for (const w of words) { const n = l ? l+' '+w : w; if (g.measureText(n).width > W-88 && l) { ls.push(l); l = w; } else l = n; } ls.push(l);
-      const vis = ls.slice(-2); vis.forEach((s, i) => say(g, s, 40, 58 + i*42, z, GR));
-      const end = vis[vis.length-1]; g.font = px(z); if (m.t % 1 < .55) g.fillRect(46 + g.measureText(end).width, 58 + (vis.length-1)*42 - 16, 16, 32);
-      const base = 340, n = 12; g.fillStyle = GR; g.fillRect(40, base, W-80, 4);
-      for (let i = 0; i < n; i++) { const flat = 26 + [0,6,-4,3,-6,2,-2,5,-5,1,-3,0][i], up = 30 + 178*((i+1)/n)**1.7, k = E.io(clamp(m.lv*1.6 - i*.05)); g.fillRect(44 + i*36, base - 6 - lerp(flat, up, k), 26, lerp(flat, up, k)); }
-      g.shadowBlur = 0; scan(g, W, H);
+      g.setTransform(1,0,0,1,0,0); g.globalAlpha = 1; g.fillStyle = '#0a150e'; g.fillRect(0,0,W,H); const r = g.createRadialGradient(W/2,H/2,20,W/2,H/2,340); r.addColorStop(0,'rgba(60,150,86,.42)'); r.addColorStop(1,'rgba(10,30,16,.15)'); g.fillStyle = r; g.fillRect(0,0,W,H);
+      if (!m.p) return scan(g, W, H);
+      const h = H*m.p; g.save(); g.beginPath(); g.rect(0, (H-h)/2, W, h); g.clip(); SCENES[names[m.at]][0](g, m.s); g.restore();
+      k.drawImage(g.canvas, 0, 0, 128, 96); g.globalCompositeOperation = 'lighter'; g.globalAlpha = .38; g.drawImage(glow, -4, -4, W+8, H+8); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+      if (m.p < 1) { g.fillStyle = gr(1 - m.p); g.fillRect(0, (H-h)/2, W, h); } scan(g, W, H, .22);
     };
+    m.mark = () => list.forEach((b, i) => { b.setAttribute('aria-pressed', i === m.at && m.p > 0); b.style.setProperty('--p', i === m.at ? (m.hold || calm ? 1 : clamp(m.s/SCENES[names[i]][1])) : 0); });
+    m.go = i => { m.at = i; m.s = calm ? 6.4 : 0; m.p = calm ? 1 : .02; m.draw(); m.mark(); };
     m.look = d => st.zoom(d, .435, .255, 1.75);
-    const f = $('input', st.row), a = $('.cl-button', st.row), to = a.href;
-    f.addEventListener('keydown', e => { if (e.key === 'Enter' && m.text) a.click(); });
-    /* phones: when the keyboard opens, keep the box just above it with the screen in view over it */
-    const vv = window.visualViewport, sit = () => { if (document.activeElement !== f || innerWidth > 819 || !matchMedia('(pointer:coarse)').matches) return; scrollBy({ top:f.getBoundingClientRect().bottom - (vv.offsetTop + vv.height - 12), behavior:'instant' }); };
-    if (vv) { vv.addEventListener('resize', sit); f.addEventListener('focus', () => setTimeout(sit, 350)); }
-    f.addEventListener('input', () => {
-      m.text = f.value.trim(); m.goal = clamp(m.text.length/22); m.draw();
-      a.href = m.text ? to + '&body=' + encodeURIComponent(m.text) : to;
-      if (calm) { m.lv = m.goal; m.draw(); } else if (!st.user) { st.user = true; m.lv = 0; st.c.o = 0; st.run(() => m.look(.6)); }
-    });
+    m.next = () => m.go((m.at+1) % names.length);
+    const take = i => { m.hold = true; if (!calm && !st.user) { st.user = true; st.c.o = 0; st.run(() => m.look(.6)); } m.go(i); const top = st.box.getBoundingClientRect().top; if (innerWidth < 820 && top < 0) scrollBy({ top:top - 12, behavior:calm ? 'auto' : 'smooth' }); };
+    list.forEach((b, i) => b.addEventListener('click', () => take(i))); m.tap = () => take((m.at+1) % names.length); m.end = () => SCENES[names[m.at]][1];
   },
-  reset(st, m) { if (!m.text) m.lv = m.goal = 0; m.draw(); }, done(st, m) { m.lv = m.goal = 1; m.draw(); },
-  tick(dt, st, m) { m.t += dt; m.lv += (m.goal - m.lv)*(1 - Math.exp(-dt*2.2)); m.draw(); },
-  async act(st, m) { if (m.text) return m.look(.8); await st.wait(.4); await st.point(.62, .86, .8); await st.click(); st.leave(); await m.look(1.1); m.goal = 1; await st.wait(1.5); },
+  reset(st, m) { if (!m.hold) { m.at = 0; m.s = 0; m.p = 0; } m.draw(); m.mark(); }, done(st, m) { m.go(m.at); },
+  tick(dt, st, m) { if (!m.p) return; m.p = Math.min(1, m.p + dt*4.5); m.s += dt; if (m.s > m.end() && !m.hold) m.next(); m.draw(); m.mark(); },
+  async act(st, m) { if (st.user) { if (!m.p) m.go(m.at); return m.look(.8); } await st.wait(.3); await st.point(.62, .86, .8); await st.click(); st.leave(); m.go(m.at); await m.look(1.1); },
 };
+
+/* ---------- Message me: what you type shows up on the Macintosh, and Send sends it off in stripes ---------- */
+const note = $('#note'), area = note.elements.message, mail = note.elements.email, status = $('.sent', note);
+const letter = {
+  id:'mac-plus', ar:1.079, wide:.8, tall:.94, big:3, bg:'tab', bands:['signal','paper','disk','toner'], y:.01, tail:[-.24,-.18,.5], from:[-.75,.7], cur:'hand',
+  setup(st, m) {
+    const W = 512, H = 342, g = m.g = st.screen(m, W, H, [[.482,.105],[.814,.114],[.8,.334],[.472,.316]], 'mono'), K = '#000';
+    const grey = (() => { const c = make('canvas', '', null, { width:4, height:4 }), k = c.getContext('2d'); k.fillStyle = K; k.fillRect(0,0,2,2); k.fillRect(2,2,2,2); return g.createPattern(c, 'repeat'); })();
+    m.t = 0; m.open = 0; m.hi = ''; m.say = ''; m.fold = 0;
+    const wrap = (s, z) => { g.font = px(z); const out = []; for (const line of s.split('\n')) { let l = ''; for (let w of line.split(' ')) { while (g.measureText(w).width > 424) { let n = w.length; while (g.measureText(w.slice(0, n)).width > 424) n--; if (l) out.push(l); l = ''; out.push(w.slice(0, n)); w = w.slice(n); } const q = l ? l+' '+w : w; if (g.measureText(q).width > 424 && l) { out.push(l); l = w; } else l = q; } out.push(l); } return out; };
+    m.draw = () => {
+      g.fillStyle = '#fff'; g.fillRect(0,0,W,H); g.fillStyle = grey; g.fillRect(0,0,W,H);
+      if (m.say) { g.fillStyle = K; g.fillRect(56,98,400,146); g.fillStyle = '#fff'; g.fillRect(60,102,392,138); g.fillStyle = K; g.fillRect(65,107,382,128); g.fillStyle = '#fff'; g.fillRect(67,109,378,124); const l = m.say.split('\n'); l.forEach((s, i) => say(g, s, 256, 173 + (i - (l.length-1)/2)*42, 50, K, 'center')); return; }
+      const o = E.out(m.open)*(1 - m.fold); if (o <= .01) return; g.save(); g.translate(256*(1-o), 171*(1-o)); g.scale(o, o);
+      g.fillStyle = K; g.fillRect(14,12,486,322); g.fillStyle = '#fff'; g.fillRect(17,15,478,314); g.fillStyle = K; for (let i = 0; i < 6; i++) g.fillRect(22, 20+i*5, 468, 2); g.fillRect(17,51,478,3); g.fillStyle = '#fff'; g.fillRect(186,17,140,33); say(g, 'To: Sam', 256, 34, 38, K, 'center');
+      const s = area.value || m.hi; let z = 64, l = wrap(s, z), fit = q => Math.floor(262/(q*.8)); while (z > 38 && l.length > fit(z)) l = wrap(s, z -= 4); const show = l.slice(-fit(z));
+      show.forEach((q, i) => say(g, q, 36, 60 + z*.5 + i*z*.8, z, K)); g.font = px(z); if (m.t % 1 < .55) g.fillRect(40 + g.measureText(show[show.length-1]).width, 60 + z*.5 + (show.length-1)*z*.8 - z*.34, 5, z*.66);
+      g.restore();
+    };
+    const cv = make('canvas', 'fly', st.box), x = cv.getContext('2d'); m.air = 0;
+    const at = t => { const P = [[.5,.46],[.12,.95],[.3,-.35],[1.25,.02]], u = 1-t, f = i => u*u*u*P[0][i] + 3*u*u*t*P[1][i] + 3*u*t*t*P[2][i] + t*t*t*P[3][i]; return [f(0)*st.W, f(1)*st.H]; };
+    m.sky = () => {
+      const q = Math.min(devicePixelRatio || 1, 2); if (cv.width !== Math.round(st.W*q) || cv.height !== Math.round(st.H*q)) { cv.width = Math.round(st.W*q); cv.height = Math.round(st.H*q); } x.setTransform(q,0,0,q,0,0); x.clearRect(0,0,st.W,st.H); if (!m.air) return;
+      const b = Math.max(9, st.W*.024), a = Math.max(0, m.air - .62), z = Math.min(1, m.air), N = 60; ['signal','paper','disk','toner'].forEach((c, i) => { x.strokeStyle = C[c]; x.lineWidth = b + .8; x.lineJoin = 'round'; x.beginPath(); for (let n = 0; n <= N; n++) { const t = lerp(a, z, n/N), [X, Y] = at(t), [X2, Y2] = at(t + .002), L = Math.hypot(X2-X, Y2-Y) || 1, o = (i - 1.5)*b; x.lineTo(X - (Y2-Y)/L*o, Y + (X2-X)/L*o); } x.stroke(); });
+      const [X, Y] = at(z), [X2, Y2] = at(z + .002), w = Math.max(74, st.W*.19)*Math.min(1, .35 + m.air*3), h = w*.66; let r = Math.atan2(Y2-Y, X2-X); x.save(); x.translate(X, Y); x.rotate(Math.cos(r) < 0 ? r + Math.PI : r); x.fillStyle = '#fffdf6'; x.strokeStyle = C.toner; x.lineWidth = w*.035; x.lineJoin = 'miter'; x.fillRect(-w/2,-h/2,w,h); x.strokeRect(-w/2,-h/2,w,h); x.beginPath(); x.moveTo(-w/2,-h/2); x.lineTo(0,h*.12); x.lineTo(w/2,-h/2); x.stroke(); x.restore();
+    };
+    m.look = d => st.zoom(d, .643, .217, Math.min(.56*st.W/(.337*m.w), .62*st.H/(.236*m.h)), .07, -.01);
+    m.write = () => { if (m.say) { m.say = ''; m.fold = 0; status.textContent = ''; } m.open = 1; m.draw(); if (!calm && !st.user) { st.user = true; st.c.o = 0; m.hi = ''; st.run(() => m.look(.6)); } };
+    area.addEventListener('input', m.write); area.addEventListener('focus', m.write); m.tap = () => area.focus();
+    m.send = async text => { m.write(); if (calm) { m.say = text; return m.draw(); } await new Promise(ok => { st.run(async () => { await m.look(.25); await st.tw(.35, t => { m.fold = t; m.draw(); }, E.in); m.say = ''; await st.tw(1.5, t => { m.air = Math.max(.001, t*1.62); m.sky(); }, t => t*t*(3-2*t)*.6 + t*.4); m.air = 0; m.sky(); m.say = text; m.draw(); ok(); }); setTimeout(ok, 4000); }); };
+  },
+  reset(st, m) { if (!st.user) { m.open = 0; m.hi = ''; } m.draw(); }, done(st, m) { m.open = 1; m.hi = 'Hi Sam,'; m.draw(); },
+  tick(dt, st, m) { m.t += dt; m.draw(); },
+  async act(st, m) { if (st.user) { m.open = 1; return m.look(.8); } await st.point(.6, .24, .7); await st.click(); st.leave(); st.tw(.4, t => m.open = t, E.lin); await m.look(1.2); for (const c of 'Hi Sam,') { m.hi += c; m.t = 0; await st.wait(.09); } },
+};
+/* How a message gets to Sam. For now it opens the visitor's own email app, filled in. */
+const deliver = (text, from) => { location.href = `mailto:${$('.links a[href^=mailto]').getAttribute('href').slice(7)}?subject=${encodeURIComponent('A message from your site')}&body=${encodeURIComponent(`${text}\n\n${from}`)}`; };
+note.addEventListener('submit', async e => {
+  e.preventDefault(); const go = $('button', note); if (go.disabled) return; go.disabled = true; document.activeElement?.blur();
+  const st = stages.letter; if (st.started) { if (matchMedia('(max-width:819px)').matches) st.box.scrollIntoView({ block:'center', behavior:'smooth' }); await st.m.send('Now press send in\nyour email app.'); }
+  status.textContent = 'Your email app should be open with your message in it. Press send there.'; deliver(area.value.trim(), mail.value.trim()); go.disabled = false;
+});
+/* phones: when the keyboard opens, keep the message box just above it with the screen in view over it */
+const vv = window.visualViewport, sit = () => { const f = document.activeElement; if ((f !== area && f !== mail) || innerWidth > 819 || !matchMedia('(pointer:coarse)').matches) return; scrollBy({ top:f.getBoundingClientRect().bottom - (vv.offsetTop + vv.height - 12), behavior:'instant' }); };
+if (vv) { vv.addEventListener('resize', sit); for (const f of [area, mail]) f.addEventListener('focus', () => setTimeout(sit, 350)); }
+const stages = {};
 
 /* ---------- Switchyards: eight clubs, eight labels ---------- */
 const labels = {
@@ -367,10 +473,11 @@ const list = {
 
 /* ---------- Start ---------- */
 const heroBox = $('.hero-art-box'), hero = new Stage(heroBox, [{ ...ibm, still:$('.hero-art') }]); $('.hero-art').classList.remove('hero-art');
-const open = [hero, ...[['.show-phone', phone], ['.show-list', list]].map(([q, m]) => new Stage($(q), [{ ...m, still:$('img', $(q)) }]))];
+const open = [hero, ...[['.show-phone', phone], ['.show-list', list], ['.show-mac', letter]].map(([q, m]) => new Stage($(q), [{ ...m, still:$('img', $(q)) }]))];
+stages.letter = open[3];
 const tapped = st => e => { if (!e.target.closest('.motion')) st.m.tap ? (st.started && st.m.tap()) : st.replay(); };
 open.forEach(st => st.box.addEventListener('click', tapped(st)));
-const jobs = { 'the-extra-times':paper, advisory:chart, switchyards:labels, 'street-fc':tv, 'guild-education':caps, 'the-walt-disney-company':camera, 'lokal-travel':world };
+const jobs = { 'the-extra-times':paper, advisory:advice, switchyards:labels, 'street-fc':tv, 'guild-education':caps, 'the-walt-disney-company':camera, 'lokal-travel':world };
 /* the newspaper handles its own presses and drags */
 for (const [id, m] of Object.entries(jobs)) {
   const row = document.getElementById(id), box = row && $('.show', row); let st = null; if (!box) continue; /* job renamed or removed in content.json */
